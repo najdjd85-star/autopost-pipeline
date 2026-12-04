@@ -1,71 +1,83 @@
 {
- "updated": "2026-12-03 18:04",
- "date": "2026-12-02",
+ "updated": "2026-12-04 18:04",
+ "date": "2026-12-03",
  "source": "네이버 데이터랩 검색어 트렌드(일별 지수)로 추정한 하루 검색량",
  "items": [
   {
    "slug": "kimbap",
-   "est": 6847,
-   "avg7": 7794,
-   "up": 0.88
+   "est": 7116,
+   "avg7": 7787,
+   "up": 0.91
   },
   {
    "slug": "shabu-shabu",
-   "est": 5930,
-   "avg7": 7633,
-   "up": 0.78
-  },
-  {
-   "slug": "beef-radish-soup",
-   "est": 5053,
-   "avg7": 5789,
-   "up": 0.87
-  },
-  {
-   "slug": "mala-tang",
-   "est": 4874,
-   "avg7": 5459,
-   "up": 0.89
-  },
-  {
-   "slug": "samgyetang",
-   "est": 3313,
-   "avg7": 2325,
-   "up": 1.43,
-   "rising": true
-  },
-  {
-   "slug": "parae-muchim",
-   "est": 1452,
-   "avg7": 1211,
-   "up": 1.2,
-   "rising": true
-  },
-  {
-   "slug": "bomdong-bibimbap",
-   "est": 1295,
-   "avg7": 1059,
-   "up": 1.22,
-   "rising": true
-  },
-  {
-   "slug": "kkomak-bibimbap",
-   "est": 1021,
-   "avg7": 794,
-   "up": 1.29,
-   "rising": true
+   "est": 6491,
+   "avg7": 7618,
+   "up": 0.85
   },
   {
    "slug": "kalguksu",
-   "est": 4360,
-   "avg7": 6039,
-   "up": 0.72
+   "est": 5324,
+   "avg7": 5980,
+   "up": 0.89
+  },
+  {
+   "slug": "mala-tang",
+   "est": 5053,
+   "avg7": 5452,
+   "up": 0.93
+  },
+  {
+   "slug": "yurinki",
+   "est": 2053,
+   "avg7": 1118,
+   "up": 1.84,
+   "rising": true
+  },
+  {
+   "slug": "ojingeo-bokkeum",
+   "est": 2767,
+   "avg7": 2333,
+   "up": 1.19,
+   "rising": true
+  },
+  {
+   "slug": "kodari-jorim",
+   "est": 2228,
+   "avg7": 1890,
+   "up": 1.18,
+   "rising": true
+  },
+  {
+   "slug": "galbi-jjim-pork",
+   "est": 1650,
+   "avg7": 1316,
+   "up": 1.25,
+   "rising": true
+  },
+  {
+   "slug": "beef-radish-soup",
+   "est": 5038,
+   "avg7": 5796,
+   "up": 0.87
   },
   {
    "slug": "gamjatang",
-   "est": 3760,
-   "avg7": 4492,
-   "up": 0.84
+   "est": 4023,
+   "avg7": 4477,
+   "up": 0.9
+  },
+  {
+   "slug": "dakgalbi",
+   "est": 3560,
+   "avg7": 3672,
+   "up": 0.97
+  },
+  {
+   "slug": "budae-jjigae",
+   "est": 3525,
+   "avg7": 3778,
+   "up": 0.93
   },
   {
    "slug": "tteokbokki",
@@ -74,3106 +86,3142 @@
    "up": 1.0
   },
   {
-   "slug": "dakgalbi",
-   "est": 3463,
-   "avg7": 3672,
-   "up": 0.94
-  },
-  {
-   "slug": "budae-jjigae",
-   "est": 3298,
-   "avg7": 3798,
-   "up": 0.87
+   "slug": "dakdoritang",
+   "est": 3290,
+   "avg7": 3015,
+   "up": 1.09
   },
   {
    "slug": "soft-tofu-stew",
-   "est": 3040,
-   "avg7": 3393,
-   "up": 0.9
-  },
-  {
-   "slug": "dakdoritang",
-   "est": 3000,
-   "avg7": 3016,
-   "up": 0.99
-  },
-  {
-   "slug": "galbitang",
-   "est": 2789,
-   "avg7": 3212,
-   "up": 0.87
-  },
-  {
-   "slug": "jokbal",
-   "est": 2746,
-   "avg7": 3363,
-   "up": 0.82
-  },
-  {
-   "slug": "seasoned-bean-sprouts",
-   "est": 2706,
-   "avg7": 2768,
-   "up": 0.98
+   "est": 3265,
+   "avg7": 3378,
+   "up": 0.97
   },
   {
    "slug": "sundae-guk",
-   "est": 2678,
-   "avg7": 3430,
-   "up": 0.78
+   "est": 3166,
+   "avg7": 3401,
+   "up": 0.93
   },
   {
-   "slug": "ojingeo-bokkeum",
-   "est": 2619,
-   "avg7": 2321,
-   "up": 1.13
+   "slug": "jokbal",
+   "est": 3115,
+   "avg7": 3348,
+   "up": 0.93
   },
   {
-   "slug": "braised-tofu",
-   "est": 2429,
-   "avg7": 2357,
-   "up": 1.03
+   "slug": "galbitang",
+   "est": 2942,
+   "avg7": 3203,
+   "up": 0.92
   },
   {
    "slug": "jjamppong",
-   "est": 2411,
-   "avg7": 2871,
-   "up": 0.84
-  },
-  {
-   "slug": "baechu-doenjang-guk",
-   "est": 2312,
-   "avg7": 2080,
-   "up": 1.11
-  },
-  {
-   "slug": "ganjang-gejang",
-   "est": 2160,
-   "avg7": 2154,
-   "up": 1.0
-  },
-  {
-   "slug": "kimchi-jjigae",
-   "est": 2141,
-   "avg7": 2456,
-   "up": 0.87
-  },
-  {
-   "slug": "kodari-jorim",
-   "est": 2093,
-   "avg7": 1876,
-   "up": 1.12
-  },
-  {
-   "slug": "quail-egg-jangjorim",
-   "est": 2075,
-   "avg7": 2227,
-   "up": 0.93
-  },
-  {
-   "slug": "bomdong-geotjeori",
-   "est": 2034,
-   "avg7": 2169,
-   "up": 0.94
-  },
-  {
-   "slug": "miyeok-julgi-bokkeum",
-   "est": 1947,
-   "avg7": 1888,
-   "up": 1.03
-  },
-  {
-   "slug": "bean-sprout-soup",
-   "est": 1935,
-   "avg7": 2132,
-   "up": 0.91
-  },
-  {
-   "slug": "ojingeo-muguk",
-   "est": 1899,
-   "avg7": 1898,
-   "up": 1.0
-  },
-  {
-   "slug": "jinmichae-bokkeum",
-   "est": 1869,
-   "avg7": 2178,
-   "up": 0.86
-  },
-  {
-   "slug": "godeungeo-mu-jorim",
-   "est": 1814,
-   "avg7": 1861,
-   "up": 0.97
-  },
-  {
-   "slug": "dakgangjeong",
-   "est": 1790,
-   "avg7": 1738,
-   "up": 1.03
-  },
-  {
-   "slug": "bossam",
-   "est": 1716,
-   "avg7": 2110,
-   "up": 0.81
-  },
-  {
-   "slug": "beef-seaweed-soup",
-   "est": 1658,
-   "avg7": 1757,
-   "up": 0.94
-  },
-  {
-   "slug": "gul-gukbap",
-   "est": 1654,
-   "avg7": 1870,
-   "up": 0.88
-  },
-  {
-   "slug": "steamed-egg",
-   "est": 1643,
-   "avg7": 1694,
-   "up": 0.97
-  },
-  {
-   "slug": "ppyeo-haejangguk",
-   "est": 1636,
-   "avg7": 1841,
-   "up": 0.89
-  },
-  {
-   "slug": "jjukkumi-bokkeum",
-   "est": 1629,
-   "avg7": 1794,
-   "up": 0.91
-  },
-  {
-   "slug": "kids-mini-gimbap",
-   "est": 1602,
-   "avg7": 1809,
-   "up": 0.89
-  },
-  {
-   "slug": "dakbal",
-   "est": 1596,
-   "avg7": 1609,
-   "up": 0.99
-  },
-  {
-   "slug": "financier",
-   "est": 1571,
-   "avg7": 1851,
-   "up": 0.85
-  },
-  {
-   "slug": "tuna-kimchi-stew",
-   "est": 1557,
-   "avg7": 1599,
-   "up": 0.97
-  },
-  {
-   "slug": "jjajangmyeon",
-   "est": 1489,
-   "avg7": 1717,
-   "up": 0.87
-  },
-  {
-   "slug": "sukju-namul",
-   "est": 1468,
-   "avg7": 1399,
-   "up": 1.05
-  },
-  {
-   "slug": "galbi-jjim-pork",
-   "est": 1447,
-   "avg7": 1310,
-   "up": 1.1
-  },
-  {
-   "slug": "hotteok",
-   "est": 1417,
-   "avg7": 1580,
-   "up": 0.9
-  },
-  {
-   "slug": "seolleongtang",
-   "est": 1412,
-   "avg7": 1867,
-   "up": 0.76
-  },
-  {
-   "slug": "chapssal-tteok",
-   "est": 1375,
-   "avg7": 2009,
-   "up": 0.68
-  },
-  {
-   "slug": "takoyaki",
-   "est": 1321,
-   "avg7": 1377,
-   "up": 0.96
-  },
-  {
-   "slug": "spicy-pork",
-   "est": 1282,
-   "avg7": 1359,
-   "up": 0.94
-  },
-  {
-   "slug": "dakgomtang-simple",
-   "est": 1279,
-   "avg7": 1192,
-   "up": 1.07
-  },
-  {
-   "slug": "gul-jjim",
-   "est": 1271,
-   "avg7": 1472,
-   "up": 0.86
-  },
-  {
-   "slug": "pyogo-beoseot-bokkeum",
-   "est": 1206,
-   "avg7": 1228,
-   "up": 0.98
-  },
-  {
-   "slug": "myeolchi-bokkeum",
-   "est": 1197,
-   "avg7": 1247,
-   "up": 0.96
-  },
-  {
-   "slug": "yurinki",
-   "est": 1196,
-   "avg7": 1114,
-   "up": 1.07
-  },
-  {
-   "slug": "galchi-jorim",
-   "est": 1190,
-   "avg7": 1422,
-   "up": 0.84
-  },
-  {
-   "slug": "kimchi-jjim",
-   "est": 1170,
-   "avg7": 1324,
-   "up": 0.88
-  },
-  {
-   "slug": "arong-satae-suyuk",
-   "est": 1148,
-   "avg7": 1258,
-   "up": 0.91
-  },
-  {
-   "slug": "baechu-jeon",
-   "est": 1119,
-   "avg7": 936,
-   "up": 1.19
-  },
-  {
-   "slug": "beef-jangjorim",
-   "est": 1115,
-   "avg7": 1256,
-   "up": 0.89
-  },
-  {
-   "slug": "sigeumchi-doenjang-guk",
-   "est": 1111,
-   "avg7": 1035,
-   "up": 1.07
-  },
-  {
-   "slug": "dotorimuk-muchim",
-   "est": 1110,
-   "avg7": 1316,
-   "up": 0.84
-  },
-  {
-   "slug": "donkatsu",
-   "est": 1077,
-   "avg7": 1143,
-   "up": 0.94
-  },
-  {
-   "slug": "baechu-geotjeori",
-   "est": 1064,
-   "avg7": 1992,
-   "up": 0.53
-  },
-  {
-   "slug": "kkomak-muchim",
-   "est": 1058,
-   "avg7": 923,
-   "up": 1.15
-  },
-  {
-   "slug": "chonggak-kimchi",
-   "est": 1057,
-   "avg7": 1655,
-   "up": 0.64
-  },
-  {
-   "slug": "millefeuille-nabe",
-   "est": 1039,
-   "avg7": 1091,
+   "est": 2711,
+   "avg7": 2861,
    "up": 0.95
   },
   {
-   "slug": "gul-bossam",
-   "est": 1031,
-   "avg7": 1454,
-   "up": 0.71
-  },
-  {
-   "slug": "stir-fried-zucchini",
-   "est": 1027,
-   "avg7": 1123,
-   "up": 0.91
-  },
-  {
-   "slug": "palbochae",
-   "est": 1018,
-   "avg7": 1040,
+   "slug": "seasoned-bean-sprouts",
+   "est": 2702,
+   "avg7": 2763,
    "up": 0.98
   },
   {
-   "slug": "gopchang-jeongol",
-   "est": 1010,
-   "avg7": 1074,
-   "up": 0.94
+   "slug": "braised-tofu",
+   "est": 2511,
+   "avg7": 2352,
+   "up": 1.07
   },
   {
-   "slug": "tendon",
-   "est": 1006,
-   "avg7": 952,
+   "slug": "quail-egg-jangjorim",
+   "est": 2426,
+   "avg7": 2224,
+   "up": 1.09
+  },
+  {
+   "slug": "kimchi-jjigae",
+   "est": 2422,
+   "avg7": 2450,
+   "up": 0.99
+  },
+  {
+   "slug": "baechu-doenjang-guk",
+   "est": 2342,
+   "avg7": 2116,
+   "up": 1.11
+  },
+  {
+   "slug": "samgyetang",
+   "est": 2342,
+   "avg7": 2363,
+   "up": 0.99
+  },
+  {
+   "slug": "bean-sprout-soup",
+   "est": 2262,
+   "avg7": 2125,
    "up": 1.06
   },
   {
-   "slug": "cucumber-salad",
-   "est": 999,
-   "avg7": 1267,
-   "up": 0.79
+   "slug": "bomdong-geotjeori",
+   "est": 2221,
+   "avg7": 2159,
+   "up": 1.03
   },
   {
-   "slug": "janchi-noodles",
-   "est": 997,
-   "avg7": 1181,
-   "up": 0.84
-  },
-  {
-   "slug": "gat-kimchi",
-   "est": 989,
-   "avg7": 1255,
-   "up": 0.79
-  },
-  {
-   "slug": "gul-jeon",
-   "est": 987,
-   "avg7": 1010,
-   "up": 0.98
-  },
-  {
-   "slug": "naju-gomtang",
-   "est": 987,
-   "avg7": 1228,
-   "up": 0.8
-  },
-  {
-   "slug": "dongchimi",
-   "est": 981,
-   "avg7": 1051,
-   "up": 0.93
-  },
-  {
-   "slug": "kimchi-mandu-jeongol",
-   "est": 978,
-   "avg7": 1265,
-   "up": 0.77
-  },
-  {
-   "slug": "mala-xiangguo",
-   "est": 978,
-   "avg7": 1058,
-   "up": 0.92
-  },
-  {
-   "slug": "yeongeun-jorim",
-   "est": 976,
-   "avg7": 1066,
-   "up": 0.92
-  },
-  {
-   "slug": "madeleine",
-   "est": 974,
-   "avg7": 966,
-   "up": 1.01
-  },
-  {
-   "slug": "hamburg-steak",
-   "est": 961,
-   "avg7": 1097,
-   "up": 0.88
-  },
-  {
-   "slug": "gosari-bokkeum",
-   "est": 958,
-   "avg7": 1030,
-   "up": 0.93
-  },
-  {
-   "slug": "hummus",
-   "est": 958,
-   "avg7": 1316,
-   "up": 0.73
-  },
-  {
-   "slug": "french-toast",
-   "est": 953,
-   "avg7": 1160,
-   "up": 0.82
-  },
-  {
-   "slug": "nakji-bokkeum",
-   "est": 953,
-   "avg7": 1033,
-   "up": 0.92
-  },
-  {
-   "slug": "sukiyaki",
-   "est": 947,
-   "avg7": 1039,
-   "up": 0.91
-  },
-  {
-   "slug": "doenjang-stew",
-   "est": 945,
-   "avg7": 1048,
-   "up": 0.9
-  },
-  {
-   "slug": "jjimdak",
-   "est": 929,
-   "avg7": 1068,
-   "up": 0.87
-  },
-  {
-   "slug": "wolnam-ssam",
-   "est": 914,
-   "avg7": 955,
-   "up": 0.96
-  },
-  {
-   "slug": "gamja-jorim",
-   "est": 907,
-   "avg7": 963,
-   "up": 0.94
-  },
-  {
-   "slug": "mumallaengi-muchim",
-   "est": 898,
-   "avg7": 737,
-   "up": 1.22
-  },
-  {
-   "slug": "ratatouille",
-   "est": 880,
-   "avg7": 862,
+   "slug": "jinmichae-bokkeum",
+   "est": 2208,
+   "avg7": 2160,
    "up": 1.02
   },
   {
-   "slug": "yukhoe-bibimbap",
-   "est": 876,
-   "avg7": 824,
-   "up": 1.06
+   "slug": "ganjang-gejang",
+   "est": 2150,
+   "avg7": 2161,
+   "up": 1.0
   },
   {
-   "slug": "japchae",
-   "est": 870,
-   "avg7": 852,
-   "up": 1.02
-  },
-  {
-   "slug": "yakgwa",
-   "est": 870,
-   "avg7": 761,
+   "slug": "godeungeo-mu-jorim",
+   "est": 2124,
+   "avg7": 1860,
    "up": 1.14
   },
   {
-   "slug": "haemul-jjim",
-   "est": 862,
-   "avg7": 1029,
-   "up": 0.84
-  },
-  {
-   "slug": "kongnamul-bap",
-   "est": 835,
-   "avg7": 823,
+   "slug": "ojingeo-muguk",
+   "est": 1924,
+   "avg7": 1904,
    "up": 1.01
   },
   {
-   "slug": "bibimbap",
-   "est": 834,
-   "avg7": 784,
+   "slug": "miyeok-julgi-bokkeum",
+   "est": 1924,
+   "avg7": 1888,
+   "up": 1.02
+  },
+  {
+   "slug": "dakgangjeong",
+   "est": 1914,
+   "avg7": 1742,
+   "up": 1.1
+  },
+  {
+   "slug": "beef-seaweed-soup",
+   "est": 1887,
+   "avg7": 1760,
+   "up": 1.07
+  },
+  {
+   "slug": "bossam",
+   "est": 1832,
+   "avg7": 2115,
+   "up": 0.87
+  },
+  {
+   "slug": "gul-gukbap",
+   "est": 1770,
+   "avg7": 1875,
+   "up": 0.94
+  },
+  {
+   "slug": "jjukkumi-bokkeum",
+   "est": 1753,
+   "avg7": 1785,
+   "up": 0.98
+  },
+  {
+   "slug": "dakbal",
+   "est": 1739,
+   "avg7": 1612,
+   "up": 1.08
+  },
+  {
+   "slug": "ppyeo-haejangguk",
+   "est": 1723,
+   "avg7": 1837,
+   "up": 0.94
+  },
+  {
+   "slug": "steamed-egg",
+   "est": 1656,
+   "avg7": 1701,
+   "up": 0.97
+  },
+  {
+   "slug": "kids-mini-gimbap",
+   "est": 1637,
+   "avg7": 1806,
+   "up": 0.91
+  },
+  {
+   "slug": "tuna-kimchi-stew",
+   "est": 1633,
+   "avg7": 1604,
+   "up": 1.02
+  },
+  {
+   "slug": "jjajangmyeon",
+   "est": 1588,
+   "avg7": 1716,
+   "up": 0.92
+  },
+  {
+   "slug": "seolleongtang",
+   "est": 1585,
+   "avg7": 1853,
+   "up": 0.86
+  },
+  {
+   "slug": "financier",
+   "est": 1578,
+   "avg7": 1830,
+   "up": 0.86
+  },
+  {
+   "slug": "hotteok",
+   "est": 1541,
+   "avg7": 1586,
+   "up": 0.97
+  },
+  {
+   "slug": "sukju-namul",
+   "est": 1535,
+   "avg7": 1399,
+   "up": 1.1
+  },
+  {
+   "slug": "parae-muchim",
+   "est": 1479,
+   "avg7": 1234,
+   "up": 1.2
+  },
+  {
+   "slug": "gul-jjim",
+   "est": 1463,
+   "avg7": 1473,
+   "up": 0.99
+  },
+  {
+   "slug": "bomdong-bibimbap",
+   "est": 1365,
+   "avg7": 1070,
+   "up": 1.28
+  },
+  {
+   "slug": "takoyaki",
+   "est": 1365,
+   "avg7": 1373,
+   "up": 0.99
+  },
+  {
+   "slug": "chapssal-tteok",
+   "est": 1357,
+   "avg7": 1987,
+   "up": 0.68
+  },
+  {
+   "slug": "dakgomtang-simple",
+   "est": 1326,
+   "avg7": 1196,
+   "up": 1.11
+  },
+  {
+   "slug": "galchi-jorim",
+   "est": 1289,
+   "avg7": 1418,
+   "up": 0.91
+  },
+  {
+   "slug": "spicy-pork",
+   "est": 1278,
+   "avg7": 1355,
+   "up": 0.94
+  },
+  {
+   "slug": "myeolchi-bokkeum",
+   "est": 1268,
+   "avg7": 1243,
+   "up": 1.02
+  },
+  {
+   "slug": "arong-satae-suyuk",
+   "est": 1261,
+   "avg7": 1257,
+   "up": 1.0
+  },
+  {
+   "slug": "kimchi-jjim",
+   "est": 1226,
+   "avg7": 1323,
+   "up": 0.93
+  },
+  {
+   "slug": "millefeuille-nabe",
+   "est": 1210,
+   "avg7": 1096,
+   "up": 1.1
+  },
+  {
+   "slug": "gopchang-jeongol",
+   "est": 1205,
+   "avg7": 1075,
+   "up": 1.12
+  },
+  {
+   "slug": "beef-jangjorim",
+   "est": 1204,
+   "avg7": 1250,
+   "up": 0.96
+  },
+  {
+   "slug": "donkatsu",
+   "est": 1182,
+   "avg7": 1140,
+   "up": 1.04
+  },
+  {
+   "slug": "chonggak-kimchi",
+   "est": 1179,
+   "avg7": 1627,
+   "up": 0.72
+  },
+  {
+   "slug": "baechu-jeon",
+   "est": 1156,
+   "avg7": 960,
+   "up": 1.2
+  },
+  {
+   "slug": "dotorimuk-muchim",
+   "est": 1155,
+   "avg7": 1300,
+   "up": 0.89
+  },
+  {
+   "slug": "baechu-geotjeori",
+   "est": 1150,
+   "avg7": 1955,
+   "up": 0.59
+  },
+  {
+   "slug": "pyogo-beoseot-bokkeum",
+   "est": 1149,
+   "avg7": 1229,
+   "up": 0.93
+  },
+  {
+   "slug": "yeongeun-jorim",
+   "est": 1144,
+   "avg7": 1052,
+   "up": 1.09
+  },
+  {
+   "slug": "jjimdak",
+   "est": 1137,
+   "avg7": 1065,
+   "up": 1.07
+  },
+  {
+   "slug": "palbochae",
+   "est": 1121,
+   "avg7": 1044,
+   "up": 1.07
+  },
+  {
+   "slug": "sigeumchi-doenjang-guk",
+   "est": 1112,
+   "avg7": 1036,
+   "up": 1.07
+  },
+  {
+   "slug": "hummus",
+   "est": 1089,
+   "avg7": 1299,
+   "up": 0.84
+  },
+  {
+   "slug": "french-toast",
+   "est": 1082,
+   "avg7": 1155,
+   "up": 0.94
+  },
+  {
+   "slug": "naju-gomtang",
+   "est": 1066,
+   "avg7": 1220,
+   "up": 0.87
+  },
+  {
+   "slug": "kkomak-muchim",
+   "est": 1055,
+   "avg7": 937,
+   "up": 1.13
+  },
+  {
+   "slug": "mala-xiangguo",
+   "est": 1043,
+   "avg7": 1056,
+   "up": 0.99
+  },
+  {
+   "slug": "haemul-jjim",
+   "est": 1040,
+   "avg7": 1030,
+   "up": 1.01
+  },
+  {
+   "slug": "kimchi-mandu-jeongol",
+   "est": 1032,
+   "avg7": 1263,
+   "up": 0.82
+  },
+  {
+   "slug": "tendon",
+   "est": 1023,
+   "avg7": 954,
+   "up": 1.07
+  },
+  {
+   "slug": "madeleine",
+   "est": 1021,
+   "avg7": 963,
    "up": 1.06
   },
   {
+   "slug": "gat-kimchi",
+   "est": 1012,
+   "avg7": 1244,
+   "up": 0.81
+  },
+  {
+   "slug": "nakji-bokkeum",
+   "est": 1011,
+   "avg7": 1035,
+   "up": 0.98
+  },
+  {
+   "slug": "janchi-noodles",
+   "est": 1008,
+   "avg7": 1175,
+   "up": 0.86
+  },
+  {
+   "slug": "yakgwa",
+   "est": 1008,
+   "avg7": 768,
+   "up": 1.31
+  },
+  {
+   "slug": "wolnam-ssam",
+   "est": 1003,
+   "avg7": 958,
+   "up": 1.05
+  },
+  {
+   "slug": "sukiyaki",
+   "est": 1001,
+   "avg7": 1038,
+   "up": 0.97
+  },
+  {
+   "slug": "gamja-jorim",
+   "est": 987,
+   "avg7": 959,
+   "up": 1.03
+  },
+  {
    "slug": "yangjangpi",
-   "est": 834,
-   "avg7": 915,
+   "est": 981,
+   "avg7": 913,
+   "up": 1.07
+  },
+  {
+   "slug": "kkomak-bibimbap",
+   "est": 973,
+   "avg7": 810,
+   "up": 1.2
+  },
+  {
+   "slug": "hamburg-steak",
+   "est": 970,
+   "avg7": 1094,
+   "up": 0.89
+  },
+  {
+   "slug": "cucumber-salad",
+   "est": 969,
+   "avg7": 1231,
+   "up": 0.79
+  },
+  {
+   "slug": "gul-bossam",
+   "est": 965,
+   "avg7": 1448,
+   "up": 0.67
+  },
+  {
+   "slug": "stir-fried-zucchini",
+   "est": 961,
+   "avg7": 1107,
+   "up": 0.87
+  },
+  {
+   "slug": "gul-jeon",
+   "est": 960,
+   "avg7": 1017,
+   "up": 0.94
+  },
+  {
+   "slug": "japchae",
+   "est": 960,
+   "avg7": 854,
+   "up": 1.12
+  },
+  {
+   "slug": "ratatouille",
+   "est": 960,
+   "avg7": 861,
+   "up": 1.12
+  },
+  {
+   "slug": "gosari-bokkeum",
+   "est": 956,
+   "avg7": 1028,
+   "up": 0.93
+  },
+  {
+   "slug": "doenjang-stew",
+   "est": 953,
+   "avg7": 1044,
    "up": 0.91
   },
   {
    "slug": "dak-kalguksu",
-   "est": 806,
-   "avg7": 984,
-   "up": 0.82
-  },
-  {
-   "slug": "unagi-donburi",
-   "est": 788,
-   "avg7": 800,
-   "up": 0.99
-  },
-  {
-   "slug": "ueong-jorim",
-   "est": 786,
-   "avg7": 818,
-   "up": 0.96
-  },
-  {
-   "slug": "muu-saengchae",
-   "est": 782,
-   "avg7": 1024,
-   "up": 0.76
-  },
-  {
-   "slug": "biji-jjigae",
-   "est": 781,
-   "avg7": 700,
-   "up": 1.12
-  },
-  {
-   "slug": "bajirak-kalguksu",
-   "est": 778,
-   "avg7": 1050,
-   "up": 0.74
-  },
-  {
-   "slug": "keto-gimbap",
-   "est": 760,
-   "avg7": 661,
-   "up": 1.15
-  },
-  {
-   "slug": "tomato-egg",
-   "est": 744,
-   "avg7": 735,
-   "up": 1.01
-  },
-  {
-   "slug": "goguma-matang",
-   "est": 742,
-   "avg7": 983,
-   "up": 0.75
-  },
-  {
-   "slug": "jeonju-kongnamul-gukbap",
-   "est": 740,
-   "avg7": 946,
-   "up": 0.78
-  },
-  {
-   "slug": "oripa-jumulleok",
-   "est": 738,
-   "avg7": 813,
-   "up": 0.91
-  },
-  {
-   "slug": "yubu-chobap",
-   "est": 729,
-   "avg7": 762,
-   "up": 0.96
-  },
-  {
-   "slug": "kimchi-fried-rice",
-   "est": 709,
-   "avg7": 728,
+   "est": 949,
+   "avg7": 978,
    "up": 0.97
   },
   {
-   "slug": "sundubu-egg-tang",
-   "est": 698,
-   "avg7": 700,
-   "up": 1.0
+   "slug": "kongnamul-bap",
+   "est": 944,
+   "avg7": 823,
+   "up": 1.15
   },
   {
-   "slug": "lasagna",
-   "est": 688,
-   "avg7": 638,
-   "up": 1.08
-  },
-  {
-   "slug": "soy-egg-rice",
-   "est": 687,
-   "avg7": 729,
-   "up": 0.94
-  },
-  {
-   "slug": "hotdog",
-   "est": 687,
-   "avg7": 645,
-   "up": 1.07
-  },
-  {
-   "slug": "chungmu-gimbap",
-   "est": 684,
-   "avg7": 759,
-   "up": 0.9
-  },
-  {
-   "slug": "deulgireum-makguksu",
-   "est": 679,
-   "avg7": 794,
-   "up": 0.86
-  },
-  {
-   "slug": "chamnamul-muchim",
-   "est": 675,
-   "avg7": 824,
-   "up": 0.82
-  },
-  {
-   "slug": "omurice",
-   "est": 665,
-   "avg7": 634,
-   "up": 1.05
-  },
-  {
-   "slug": "doraji-muchim",
-   "est": 653,
-   "avg7": 743,
+   "slug": "dongchimi",
+   "est": 936,
+   "avg7": 1057,
    "up": 0.88
   },
   {
-   "slug": "patjuk",
-   "est": 647,
-   "avg7": 494,
-   "up": 1.31
-  },
-  {
-   "slug": "cabbage-bokkeum",
-   "est": 646,
-   "avg7": 598,
-   "up": 1.08
-  },
-  {
-   "slug": "golbaengi-muchim",
-   "est": 641,
-   "avg7": 762,
-   "up": 0.84
-  },
-  {
-   "slug": "baek-kimchi",
-   "est": 629,
-   "avg7": 664,
-   "up": 0.95
-  },
-  {
-   "slug": "pad-thai",
-   "est": 628,
-   "avg7": 629,
-   "up": 1.0
-  },
-  {
-   "slug": "egg-drop-soup",
-   "est": 627,
-   "avg7": 707,
-   "up": 0.89
-  },
-  {
-   "slug": "salmon-steak",
-   "est": 626,
-   "avg7": 602,
-   "up": 1.04
-  },
-  {
-   "slug": "bun-cha",
-   "est": 613,
-   "avg7": 669,
-   "up": 0.92
-  },
-  {
-   "slug": "fish-cake-soup",
-   "est": 604,
-   "avg7": 701,
-   "up": 0.86
-  },
-  {
-   "slug": "gamja-ongsimi",
-   "est": 602,
-   "avg7": 659,
-   "up": 0.91
-  },
-  {
-   "slug": "godeungeo-gui",
-   "est": 596,
-   "avg7": 667,
-   "up": 0.89
-  },
-  {
-   "slug": "gyudon",
-   "est": 589,
-   "avg7": 476,
-   "up": 1.24
-  },
-  {
-   "slug": "butadon",
-   "est": 585,
-   "avg7": 528,
+   "slug": "yukhoe-bibimbap",
+   "est": 920,
+   "avg7": 825,
    "up": 1.11
   },
   {
-   "slug": "daegu-tang",
-   "est": 579,
-   "avg7": 724,
+   "slug": "bajirak-kalguksu",
+   "est": 919,
+   "avg7": 1041,
+   "up": 0.88
+  },
+  {
+   "slug": "oripa-jumulleok",
+   "est": 875,
+   "avg7": 812,
+   "up": 1.08
+  },
+  {
+   "slug": "unagi-donburi",
+   "est": 866,
+   "avg7": 801,
+   "up": 1.08
+  },
+  {
+   "slug": "ueong-jorim",
+   "est": 858,
+   "avg7": 816,
+   "up": 1.05
+  },
+  {
+   "slug": "mumallaengi-muchim",
+   "est": 850,
+   "avg7": 748,
+   "up": 1.14
+  },
+  {
+   "slug": "yubu-chobap",
+   "est": 831,
+   "avg7": 759,
+   "up": 1.09
+  },
+  {
+   "slug": "muu-saengchae",
+   "est": 820,
+   "avg7": 1017,
+   "up": 0.81
+  },
+  {
+   "slug": "keto-gimbap",
+   "est": 793,
+   "avg7": 657,
+   "up": 1.21
+  },
+  {
+   "slug": "goguma-matang",
+   "est": 776,
+   "avg7": 967,
    "up": 0.8
   },
   {
-   "slug": "gaji-bokkeum",
-   "est": 576,
-   "avg7": 688,
-   "up": 0.84
+   "slug": "jeonju-kongnamul-gukbap",
+   "est": 776,
+   "avg7": 939,
+   "up": 0.83
   },
   {
-   "slug": "pork-jangjorim",
-   "est": 576,
-   "avg7": 544,
-   "up": 1.06
+   "slug": "bibimbap",
+   "est": 768,
+   "avg7": 785,
+   "up": 0.98
   },
   {
-   "slug": "musaengchae-namul",
-   "est": 571,
-   "avg7": 569,
-   "up": 1.0
+   "slug": "kimchi-fried-rice",
+   "est": 764,
+   "avg7": 730,
+   "up": 1.05
+  },
+  {
+   "slug": "tomato-egg",
+   "est": 761,
+   "avg7": 734,
+   "up": 1.04
+  },
+  {
+   "slug": "sundubu-egg-tang",
+   "est": 757,
+   "avg7": 702,
+   "up": 1.08
+  },
+  {
+   "slug": "deulgireum-makguksu",
+   "est": 752,
+   "avg7": 792,
+   "up": 0.95
+  },
+  {
+   "slug": "patjuk",
+   "est": 743,
+   "avg7": 505,
+   "up": 1.47
+  },
+  {
+   "slug": "chamnamul-muchim",
+   "est": 742,
+   "avg7": 812,
+   "up": 0.91
+  },
+  {
+   "slug": "omurice",
+   "est": 730,
+   "avg7": 637,
+   "up": 1.15
+  },
+  {
+   "slug": "biji-jjigae",
+   "est": 730,
+   "avg7": 704,
+   "up": 1.04
+  },
+  {
+   "slug": "eobok-jaengban",
+   "est": 721,
+   "avg7": 506,
+   "up": 1.43
+  },
+  {
+   "slug": "lasagna",
+   "est": 720,
+   "avg7": 640,
+   "up": 1.13
+  },
+  {
+   "slug": "hotdog",
+   "est": 719,
+   "avg7": 647,
+   "up": 1.11
+  },
+  {
+   "slug": "fish-cake-soup",
+   "est": 705,
+   "avg7": 697,
+   "up": 1.01
+  },
+  {
+   "slug": "pad-thai",
+   "est": 688,
+   "avg7": 628,
+   "up": 1.1
+  },
+  {
+   "slug": "bun-cha",
+   "est": 687,
+   "avg7": 668,
+   "up": 1.03
+  },
+  {
+   "slug": "gamja-ongsimi",
+   "est": 685,
+   "avg7": 658,
+   "up": 1.04
+  },
+  {
+   "slug": "soy-egg-rice",
+   "est": 683,
+   "avg7": 727,
+   "up": 0.94
+  },
+  {
+   "slug": "golbaengi-muchim",
+   "est": 679,
+   "avg7": 757,
+   "up": 0.9
+  },
+  {
+   "slug": "salmon-steak",
+   "est": 677,
+   "avg7": 599,
+   "up": 1.13
+  },
+  {
+   "slug": "egg-drop-soup",
+   "est": 663,
+   "avg7": 706,
+   "up": 0.94
+  },
+  {
+   "slug": "doraji-muchim",
+   "est": 663,
+   "avg7": 738,
+   "up": 0.9
+  },
+  {
+   "slug": "chungmu-gimbap",
+   "est": 654,
+   "avg7": 753,
+   "up": 0.87
+  },
+  {
+   "slug": "butadon",
+   "est": 654,
+   "avg7": 528,
+   "up": 1.24
+  },
+  {
+   "slug": "cabbage-bokkeum",
+   "est": 651,
+   "avg7": 598,
+   "up": 1.09
+  },
+  {
+   "slug": "daegu-tang",
+   "est": 640,
+   "avg7": 721,
+   "up": 0.89
+  },
+  {
+   "slug": "baek-kimchi",
+   "est": 637,
+   "avg7": 669,
+   "up": 0.95
+  },
+  {
+   "slug": "scone",
+   "est": 637,
+   "avg7": 531,
+   "up": 1.2
   },
   {
    "slug": "cabbage-salad-simple",
-   "est": 570,
-   "avg7": 602,
+   "est": 629,
+   "avg7": 601,
+   "up": 1.05
+  },
+  {
+   "slug": "stir-fried-potato",
+   "est": 626,
+   "avg7": 605,
+   "up": 1.04
+  },
+  {
+   "slug": "zucchini-jeon",
+   "est": 624,
+   "avg7": 646,
+   "up": 0.97
+  },
+  {
+   "slug": "godeungeo-gui",
+   "est": 610,
+   "avg7": 663,
+   "up": 0.92
+  },
+  {
+   "slug": "musaengchae-namul",
+   "est": 593,
+   "avg7": 574,
+   "up": 1.03
+  },
+  {
+   "slug": "hwangtae-chae-muchim",
+   "est": 590,
+   "avg7": 606,
+   "up": 0.97
+  },
+  {
+   "slug": "galbi-jjim",
+   "est": 585,
+   "avg7": 534,
+   "up": 1.09
+  },
+  {
+   "slug": "kimchi-jeon",
+   "est": 564,
+   "avg7": 513,
+   "up": 1.1
+  },
+  {
+   "slug": "kkanpunggi",
+   "est": 564,
+   "avg7": 507,
+   "up": 1.11
+  },
+  {
+   "slug": "tteokguk",
+   "est": 563,
+   "avg7": 473,
+   "up": 1.19
+  },
+  {
+   "slug": "chadol-doenjang-jjigae",
+   "est": 562,
+   "avg7": 599,
+   "up": 0.94
+  },
+  {
+   "slug": "naengi-muchim",
+   "est": 558,
+   "avg7": 304,
+   "up": 1.83
+  },
+  {
+   "slug": "gaji-bokkeum",
+   "est": 557,
+   "avg7": 666,
+   "up": 0.84
+  },
+  {
+   "slug": "kkongchi-kimchi-jjigae",
+   "est": 556,
+   "avg7": 579,
+   "up": 0.96
+  },
+  {
+   "slug": "mushroom-bokkeum",
+   "est": 554,
+   "avg7": 579,
+   "up": 0.96
+  },
+  {
+   "slug": "gyudon",
+   "est": 552,
+   "avg7": 482,
+   "up": 1.14
+  },
+  {
+   "slug": "dongtae-jjigae",
+   "est": 548,
+   "avg7": 616,
+   "up": 0.89
+  },
+  {
+   "slug": "makguksu",
+   "est": 542,
+   "avg7": 682,
+   "up": 0.8
+  },
+  {
+   "slug": "suyuk",
+   "est": 530,
+   "avg7": 507,
+   "up": 1.05
+  },
+  {
+   "slug": "pork-jangjorim",
+   "est": 526,
+   "avg7": 544,
+   "up": 0.97
+  },
+  {
+   "slug": "haemul-tang",
+   "est": 523,
+   "avg7": 663,
+   "up": 0.79
+  },
+  {
+   "slug": "tangsuyuk",
+   "est": 521,
+   "avg7": 550,
+   "up": 0.95
+  },
+  {
+   "slug": "naengi-doenjang-guk",
+   "est": 520,
+   "avg7": 312,
+   "up": 1.67
+  },
+  {
+   "slug": "pyeongyang-naengmyeon",
+   "est": 520,
+   "avg7": 550,
    "up": 0.95
   },
   {
    "slug": "hayashi-rice",
-   "est": 563,
-   "avg7": 471,
-   "up": 1.2
-  },
-  {
-   "slug": "zucchini-jeon",
-   "est": 559,
-   "avg7": 656,
-   "up": 0.85
-  },
-  {
-   "slug": "stir-fried-potato",
-   "est": 558,
-   "avg7": 609,
-   "up": 0.92
-  },
-  {
-   "slug": "chadol-doenjang-jjigae",
-   "est": 553,
-   "avg7": 600,
-   "up": 0.92
-  },
-  {
-   "slug": "kkongchi-kimchi-jjigae",
-   "est": 552,
-   "avg7": 579,
-   "up": 0.95
-  },
-  {
-   "slug": "hwangtae-chae-muchim",
-   "est": 551,
-   "avg7": 611,
-   "up": 0.9
-  },
-  {
-   "slug": "dak-kkochi",
-   "est": 544,
-   "avg7": 491,
-   "up": 1.11
-  },
-  {
-   "slug": "kimchi-jeon",
-   "est": 537,
-   "avg7": 514,
-   "up": 1.04
-  },
-  {
-   "slug": "galbi-jjim",
-   "est": 535,
-   "avg7": 534,
-   "up": 1.0
-  },
-  {
-   "slug": "makguksu",
-   "est": 530,
-   "avg7": 685,
-   "up": 0.77
-  },
-  {
-   "slug": "dumpling-soup",
-   "est": 524,
-   "avg7": 518,
-   "up": 1.01
-  },
-  {
-   "slug": "mushroom-bokkeum",
-   "est": 521,
-   "avg7": 583,
-   "up": 0.89
-  },
-  {
-   "slug": "dongdaemun-dakhanmari",
-   "est": 521,
-   "avg7": 558,
-   "up": 0.93
-  },
-  {
-   "slug": "toowoomba-pasta",
-   "est": 519,
-   "avg7": 420,
-   "up": 1.23
-  },
-  {
-   "slug": "omegi-tteok",
    "est": 518,
-   "avg7": 484,
-   "up": 1.07
-  },
-  {
-   "slug": "scone",
-   "est": 517,
-   "avg7": 531,
-   "up": 0.97
-  },
-  {
-   "slug": "naengi-doenjang-guk",
-   "est": 513,
-   "avg7": 298,
-   "up": 1.72
-  },
-  {
-   "slug": "gyeongsang-beef-mu-guk",
-   "est": 513,
-   "avg7": 541,
-   "up": 0.95
-  },
-  {
-   "slug": "jeonbok-juk",
-   "est": 510,
-   "avg7": 509,
-   "up": 1.0
-  },
-  {
-   "slug": "buchu-muchim",
-   "est": 508,
-   "avg7": 720,
-   "up": 0.7
-  },
-  {
-   "slug": "jumeokbap",
-   "est": 508,
-   "avg7": 529,
-   "up": 0.96
-  },
-  {
-   "slug": "tangsuyuk",
-   "est": 508,
-   "avg7": 549,
-   "up": 0.92
-  },
-  {
-   "slug": "pyeongyang-naengmyeon",
-   "est": 506,
-   "avg7": 552,
-   "up": 0.92
-  },
-  {
-   "slug": "dongtae-jjigae",
-   "est": 502,
-   "avg7": 616,
-   "up": 0.82
-  },
-  {
-   "slug": "rolled-omelet",
-   "est": 497,
-   "avg7": 562,
-   "up": 0.89
-  },
-  {
-   "slug": "ojingeo-sundae",
-   "est": 494,
-   "avg7": 475,
-   "up": 1.04
-  },
-  {
-   "slug": "naengi-muchim",
-   "est": 488,
-   "avg7": 292,
-   "up": 1.67
-  },
-  {
-   "slug": "tteokguk",
-   "est": 487,
-   "avg7": 472,
-   "up": 1.03
-  },
-  {
-   "slug": "egg-fried-rice",
-   "est": 486,
-   "avg7": 506,
-   "up": 0.96
-  },
-  {
-   "slug": "sundae-bokkeum",
-   "est": 486,
-   "avg7": 484,
-   "up": 1.0
-  },
-  {
-   "slug": "fish-cake-stir-fry",
-   "est": 485,
-   "avg7": 521,
-   "up": 0.93
-  },
-  {
-   "slug": "mapa-dubu",
-   "est": 471,
-   "avg7": 503,
-   "up": 0.94
-  },
-  {
-   "slug": "oiji-muchim",
-   "est": 469,
-   "avg7": 577,
-   "up": 0.81
-  },
-  {
-   "slug": "haemul-kalguksu",
-   "est": 468,
-   "avg7": 583,
-   "up": 0.8
-  },
-  {
-   "slug": "kkwari-myeolchi-bokkeum",
-   "est": 458,
-   "avg7": 512,
-   "up": 0.89
-  },
-  {
-   "slug": "jjolmyeon",
-   "est": 457,
-   "avg7": 398,
-   "up": 1.15
-  },
-  {
-   "slug": "suyuk",
-   "est": 449,
-   "avg7": 498,
-   "up": 0.9
-  },
-  {
-   "slug": "dubu-buchim",
-   "est": 445,
-   "avg7": 481,
-   "up": 0.93
-  },
-  {
-   "slug": "kkaennip-jangajji",
-   "est": 445,
-   "avg7": 438,
-   "up": 1.02
-  },
-  {
-   "slug": "altang",
-   "est": 443,
-   "avg7": 505,
-   "up": 0.88
-  },
-  {
-   "slug": "duruchigi",
-   "est": 437,
-   "avg7": 409,
-   "up": 1.07
-  },
-  {
-   "slug": "bibim-noodles",
-   "est": 434,
-   "avg7": 423,
-   "up": 1.03
-  },
-  {
-   "slug": "haemul-tang",
-   "est": 434,
-   "avg7": 668,
-   "up": 0.65
-  },
-  {
-   "slug": "kkanpunggi",
-   "est": 430,
-   "avg7": 509,
-   "up": 0.85
-  },
-  {
-   "slug": "bulgogi",
-   "est": 427,
-   "avg7": 516,
-   "up": 0.83
-  },
-  {
-   "slug": "chop-steak",
-   "est": 427,
-   "avg7": 391,
-   "up": 1.09
-  },
-  {
-   "slug": "cheonan-hodu-gwaja",
-   "est": 424,
-   "avg7": 490,
-   "up": 0.86
-  },
-  {
-   "slug": "danmuji-muchim",
-   "est": 419,
-   "avg7": 512,
-   "up": 0.82
-  },
-  {
-   "slug": "gajami-jorim",
-   "est": 415,
-   "avg7": 378,
+   "avg7": 469,
    "up": 1.1
   },
   {
-   "slug": "dakgaejang",
-   "est": 412,
-   "avg7": 379,
-   "up": 1.09
+   "slug": "altang",
+   "est": 518,
+   "avg7": 504,
+   "up": 1.03
   },
   {
-   "slug": "gyeran-ppang",
-   "est": 411,
-   "avg7": 360,
-   "up": 1.14
+   "slug": "mapa-dubu",
+   "est": 515,
+   "avg7": 496,
+   "up": 1.04
   },
   {
-   "slug": "gungjung-tteokbokki",
-   "est": 410,
-   "avg7": 391,
-   "up": 1.05
+   "slug": "haemul-kalguksu",
+   "est": 515,
+   "avg7": 582,
+   "up": 0.89
   },
   {
-   "slug": "busan-pig-gukbap",
-   "est": 408,
+   "slug": "kkwari-myeolchi-bokkeum",
+   "est": 509,
+   "avg7": 506,
+   "up": 1.01
+  },
+  {
+   "slug": "dak-kkochi",
+   "est": 508,
+   "avg7": 489,
+   "up": 1.04
+  },
+  {
+   "slug": "sundae-bokkeum",
+   "est": 507,
+   "avg7": 479,
+   "up": 1.06
+  },
+  {
+   "slug": "buchu-muchim",
+   "est": 504,
+   "avg7": 708,
+   "up": 0.71
+  },
+  {
+   "slug": "egg-fried-rice",
+   "est": 503,
+   "avg7": 506,
+   "up": 0.99
+  },
+  {
+   "slug": "fish-cake-stir-fry",
+   "est": 502,
    "avg7": 519,
-   "up": 0.79
+   "up": 0.97
   },
   {
-   "slug": "gochu-jangajji",
-   "est": 408,
-   "avg7": 749,
-   "up": 0.54
+   "slug": "chop-steak",
+   "est": 502,
+   "avg7": 393,
+   "up": 1.28
   },
   {
-   "slug": "seasoned-spinach",
-   "est": 407,
-   "avg7": 321,
-   "up": 1.27
-  },
-  {
-   "slug": "gimpitang",
-   "est": 407,
-   "avg7": 421,
+   "slug": "dumpling-soup",
+   "est": 500,
+   "avg7": 521,
    "up": 0.96
   },
   {
-   "slug": "katsudon",
-   "est": 405,
-   "avg7": 343,
-   "up": 1.18
+   "slug": "gyeongsang-beef-mu-guk",
+   "est": 500,
+   "avg7": 537,
+   "up": 0.93
   },
   {
-   "slug": "tantanmen",
-   "est": 405,
-   "avg7": 398,
+   "slug": "jeonbok-juk",
+   "est": 497,
+   "avg7": 510,
+   "up": 0.97
+  },
+  {
+   "slug": "jjolmyeon",
+   "est": 491,
+   "avg7": 400,
+   "up": 1.23
+  },
+  {
+   "slug": "dubu-buchim",
+   "est": 490,
+   "avg7": 479,
    "up": 1.02
   },
   {
    "slug": "kkwabarou",
-   "est": 403,
+   "est": 490,
    "avg7": 439,
-   "up": 0.92
+   "up": 1.12
   },
   {
-   "slug": "chicken-nanban",
-   "est": 400,
-   "avg7": 332,
-   "up": 1.2
-  },
-  {
-   "slug": "jeju-gogi-guksu",
-   "est": 400,
-   "avg7": 415,
-   "up": 0.96
-  },
-  {
-   "slug": "gaeseong-juak",
-   "est": 400,
-   "avg7": 486,
-   "up": 0.82
-  },
-  {
-   "slug": "gamja-chae-jeon",
-   "est": 397,
-   "avg7": 409,
-   "up": 0.97
-  },
-  {
-   "slug": "seonji-haejangguk",
-   "est": 395,
-   "avg7": 560,
-   "up": 0.71
-  },
-  {
-   "slug": "myeolchi-guksu",
-   "est": 392,
-   "avg7": 415,
-   "up": 0.94
-  },
-  {
-   "slug": "deulkkae-kalguksu",
-   "est": 388,
-   "avg7": 391,
-   "up": 0.99
-  },
-  {
-   "slug": "aglio-olio",
-   "est": 387,
-   "avg7": 413,
-   "up": 0.94
-  },
-  {
-   "slug": "eobok-jaengban",
-   "est": 384,
-   "avg7": 510,
-   "up": 0.75
-  },
-  {
-   "slug": "tuna-mayo-bowl",
-   "est": 377,
-   "avg7": 362,
-   "up": 1.04
-  },
-  {
-   "slug": "eohyang-gaji",
-   "est": 375,
-   "avg7": 405,
-   "up": 0.93
-  },
-  {
-   "slug": "gochujapchae",
-   "est": 374,
-   "avg7": 305,
-   "up": 1.23
-  },
-  {
-   "slug": "karaage",
-   "est": 372,
-   "avg7": 343,
-   "up": 1.09
-  },
-  {
-   "slug": "cheonggukjang-jjigae",
-   "est": 371,
-   "avg7": 335,
-   "up": 1.11
-  },
-  {
-   "slug": "hwangtae-haejangguk",
-   "est": 363,
-   "avg7": 488,
-   "up": 0.74
-  },
-  {
-   "slug": "bajirak-sulchim",
-   "est": 362,
-   "avg7": 516,
-   "up": 0.7
-  },
-  {
-   "slug": "jangeo-gui",
-   "est": 362,
-   "avg7": 411,
-   "up": 0.88
-  },
-  {
-   "slug": "chwinamul-muchim",
-   "est": 357,
-   "avg7": 426,
-   "up": 0.84
-  },
-  {
-   "slug": "potato-pancake",
-   "est": 354,
-   "avg7": 433,
-   "up": 0.82
-  },
-  {
-   "slug": "nabak-kimchi",
-   "est": 352,
-   "avg7": 348,
-   "up": 1.01
-  },
-  {
-   "slug": "niurou-mian",
-   "est": 351,
-   "avg7": 419,
-   "up": 0.84
-  },
-  {
-   "slug": "hongeo-samhap",
-   "est": 350,
-   "avg7": 298,
-   "up": 1.17
-  },
-  {
-   "slug": "minari-muchim",
-   "est": 349,
-   "avg7": 360,
-   "up": 0.97
-  },
-  {
-   "slug": "kkwari-gochu-jjim",
-   "est": 348,
-   "avg7": 350,
-   "up": 0.99
-  },
-  {
-   "slug": "saeu-jang",
-   "est": 342,
-   "avg7": 311,
-   "up": 1.1
-  },
-  {
-   "slug": "tofu-kimchi",
-   "est": 336,
-   "avg7": 324,
-   "up": 1.04
-  },
-  {
-   "slug": "jjokpa-kimchi",
-   "est": 336,
-   "avg7": 729,
-   "up": 0.46
-  },
-  {
-   "slug": "buchu-jeon",
-   "est": 332,
-   "avg7": 446,
-   "up": 0.74
-  },
-  {
-   "slug": "brownie",
-   "est": 328,
-   "avg7": 291,
-   "up": 1.13
-  },
-  {
-   "slug": "chicken-mayo-deopbap",
-   "est": 326,
-   "avg7": 302,
-   "up": 1.08
-  },
-  {
-   "slug": "coleslaw",
-   "est": 319,
-   "avg7": 337,
-   "up": 0.95
-  },
-  {
-   "slug": "kkaennip-kimchi",
-   "est": 318,
-   "avg7": 349,
-   "up": 0.91
-  },
-  {
-   "slug": "danhobak-juk",
-   "est": 315,
-   "avg7": 360,
+   "slug": "rolled-omelet",
+   "est": 486,
+   "avg7": 561,
    "up": 0.87
   },
   {
-   "slug": "egg-jangjorim",
-   "est": 308,
-   "avg7": 383,
-   "up": 0.8
+   "slug": "potato-pancake",
+   "est": 480,
+   "avg7": 429,
+   "up": 1.12
   },
   {
-   "slug": "ojingeo-cho-muchim",
-   "est": 308,
-   "avg7": 358,
-   "up": 0.86
+   "slug": "oiji-muchim",
+   "est": 474,
+   "avg7": 570,
+   "up": 0.83
   },
   {
-   "slug": "potato-salad",
-   "est": 304,
-   "avg7": 306,
-   "up": 0.99
+   "slug": "jumeokbap",
+   "est": 470,
+   "avg7": 526,
+   "up": 0.89
   },
   {
-   "slug": "oori-baeksuk",
-   "est": 304,
-   "avg7": 403,
-   "up": 0.75
+   "slug": "bulgogi",
+   "est": 467,
+   "avg7": 514,
+   "up": 0.91
   },
   {
-   "slug": "chadol-sukju-bokkeum",
-   "est": 302,
-   "avg7": 323,
+   "slug": "cheonan-hodu-gwaja",
+   "est": 467,
+   "avg7": 488,
+   "up": 0.96
+  },
+  {
+   "slug": "jangeo-gui",
+   "est": 465,
+   "avg7": 407,
+   "up": 1.14
+  },
+  {
+   "slug": "busan-pig-gukbap",
+   "est": 462,
+   "avg7": 516,
+   "up": 0.9
+  },
+  {
+   "slug": "ojingeo-sundae",
+   "est": 456,
+   "avg7": 473,
+   "up": 0.96
+  },
+  {
+   "slug": "jeju-gogi-guksu",
+   "est": 456,
+   "avg7": 415,
+   "up": 1.1
+  },
+  {
+   "slug": "gaeseong-juak",
+   "est": 454,
+   "avg7": 483,
+   "up": 0.94
+  },
+  {
+   "slug": "gyeran-ppang",
+   "est": 452,
+   "avg7": 364,
+   "up": 1.24
+  },
+  {
+   "slug": "seonji-haejangguk",
+   "est": 447,
+   "avg7": 554,
+   "up": 0.81
+  },
+  {
+   "slug": "aglio-olio",
+   "est": 446,
+   "avg7": 411,
+   "up": 1.08
+  },
+  {
+   "slug": "dakgaejang",
+   "est": 445,
+   "avg7": 380,
+   "up": 1.17
+  },
+  {
+   "slug": "deulkkae-kalguksu",
+   "est": 445,
+   "avg7": 392,
+   "up": 1.14
+  },
+  {
+   "slug": "danmuji-muchim",
+   "est": 431,
+   "avg7": 508,
+   "up": 0.85
+  },
+  {
+   "slug": "gungjung-tteokbokki",
+   "est": 430,
+   "avg7": 392,
+   "up": 1.1
+  },
+  {
+   "slug": "bajirak-sulchim",
+   "est": 429,
+   "avg7": 507,
+   "up": 0.85
+  },
+  {
+   "slug": "dongdaemun-dakhanmari",
+   "est": 428,
+   "avg7": 561,
+   "up": 0.76
+  },
+  {
+   "slug": "gimpitang",
+   "est": 428,
+   "avg7": 419,
+   "up": 1.02
+  },
+  {
+   "slug": "katsudon",
+   "est": 420,
+   "avg7": 346,
+   "up": 1.21
+  },
+  {
+   "slug": "toowoomba-pasta",
+   "est": 413,
+   "avg7": 425,
+   "up": 0.97
+  },
+  {
+   "slug": "myeolchi-guksu",
+   "est": 406,
+   "avg7": 413,
+   "up": 0.98
+  },
+  {
+   "slug": "kkaennip-jangajji",
+   "est": 406,
+   "avg7": 432,
+   "up": 0.94
+  },
+  {
+   "slug": "niurou-mian",
+   "est": 402,
+   "avg7": 416,
+   "up": 0.97
+  },
+  {
+   "slug": "duruchigi",
+   "est": 400,
+   "avg7": 409,
+   "up": 0.98
+  },
+  {
+   "slug": "eohyang-gaji",
+   "est": 396,
+   "avg7": 396,
+   "up": 1.0
+  },
+  {
+   "slug": "bibim-noodles",
+   "est": 395,
+   "avg7": 423,
    "up": 0.93
   },
   {
    "slug": "salmon-don",
-   "est": 300,
-   "avg7": 338,
-   "up": 0.89
-  },
-  {
-   "slug": "kkotge-jjim",
-   "est": 300,
-   "avg7": 364,
-   "up": 0.82
-  },
-  {
-   "slug": "croque-monsieur",
-   "est": 298,
-   "avg7": 253,
-   "up": 1.18
-  },
-  {
-   "slug": "bugeo-guk",
-   "est": 294,
+   "est": 394,
    "avg7": 336,
-   "up": 0.87
+   "up": 1.17
   },
   {
-   "slug": "pork-gochujang-jjigae",
-   "est": 291,
-   "avg7": 278,
+   "slug": "gajami-jorim",
+   "est": 392,
+   "avg7": 378,
+   "up": 1.04
+  },
+  {
+   "slug": "hwangtae-haejangguk",
+   "est": 390,
+   "avg7": 486,
+   "up": 0.8
+  },
+  {
+   "slug": "gochu-jangajji",
+   "est": 389,
+   "avg7": 720,
+   "up": 0.54
+  },
+  {
+   "slug": "chwinamul-muchim",
+   "est": 387,
+   "avg7": 421,
+   "up": 0.92
+  },
+  {
+   "slug": "coleslaw",
+   "est": 384,
+   "avg7": 338,
+   "up": 1.14
+  },
+  {
+   "slug": "gamja-chae-jeon",
+   "est": 383,
+   "avg7": 406,
+   "up": 0.94
+  },
+  {
+   "slug": "tantanmen",
+   "est": 380,
+   "avg7": 395,
+   "up": 0.96
+  },
+  {
+   "slug": "poo-pad-pong-curry",
+   "est": 378,
+   "avg7": 309,
+   "up": 1.22
+  },
+  {
+   "slug": "omegi-tteok",
+   "est": 373,
+   "avg7": 488,
+   "up": 0.76
+  },
+  {
+   "slug": "seasoned-spinach",
+   "est": 370,
+   "avg7": 327,
+   "up": 1.13
+  },
+  {
+   "slug": "ojingeo-cho-muchim",
+   "est": 370,
+   "avg7": 355,
+   "up": 1.04
+  },
+  {
+   "slug": "cheonggukjang-jjigae",
+   "est": 363,
+   "avg7": 335,
+   "up": 1.08
+  },
+  {
+   "slug": "egg-jangjorim",
+   "est": 361,
+   "avg7": 377,
+   "up": 0.96
+  },
+  {
+   "slug": "karaage",
+   "est": 361,
+   "avg7": 343,
    "up": 1.05
   },
   {
    "slug": "egg-porridge",
-   "est": 288,
-   "avg7": 284,
-   "up": 1.02
+   "est": 358,
+   "avg7": 286,
+   "up": 1.25
   },
   {
-   "slug": "yukjeon",
-   "est": 287,
-   "avg7": 282,
-   "up": 1.02
-  },
-  {
-   "slug": "yeolmu-kimchi",
-   "est": 285,
-   "avg7": 362,
-   "up": 0.79
-  },
-  {
-   "slug": "yeoneo-jang",
-   "est": 285,
-   "avg7": 276,
-   "up": 1.03
-  },
-  {
-   "slug": "geonsaeu-bokkeum",
-   "est": 284,
-   "avg7": 275,
-   "up": 1.03
-  },
-  {
-   "slug": "poo-pad-pong-curry",
-   "est": 284,
-   "avg7": 312,
-   "up": 0.91
-  },
-  {
-   "slug": "butter-tteok",
-   "est": 284,
-   "avg7": 287,
-   "up": 0.99
-  },
-  {
-   "slug": "tuna-kimchi-fried-rice",
-   "est": 278,
-   "avg7": 290,
-   "up": 0.96
-  },
-  {
-   "slug": "gaji-muchim",
-   "est": 276,
-   "avg7": 380,
-   "up": 0.73
-  },
-  {
-   "slug": "tiramisu",
-   "est": 269,
-   "avg7": 319,
-   "up": 0.84
-  },
-  {
-   "slug": "hongap-tang",
-   "est": 266,
-   "avg7": 335,
-   "up": 0.79
-  },
-  {
-   "slug": "saenggul-muchim",
-   "est": 263,
-   "avg7": 328,
-   "up": 0.8
-  },
-  {
-   "slug": "danhobak-salad",
-   "est": 261,
-   "avg7": 276,
-   "up": 0.95
-  },
-  {
-   "slug": "beef-bokkeumbap",
-   "est": 260,
-   "avg7": 268,
-   "up": 0.97
-  },
-  {
-   "slug": "myeongran-pasta",
-   "est": 259,
-   "avg7": 255,
-   "up": 1.02
-  },
-  {
-   "slug": "samchi-gui",
-   "est": 257,
-   "avg7": 249,
-   "up": 1.03
-  },
-  {
-   "slug": "deulkkae-mu-guk",
-   "est": 256,
-   "avg7": 213,
-   "up": 1.2
-  },
-  {
-   "slug": "kongnamul-haejangguk",
-   "est": 256,
-   "avg7": 338,
-   "up": 0.76
-  },
-  {
-   "slug": "gondre-bap",
-   "est": 252,
-   "avg7": 270,
-   "up": 0.93
-  },
-  {
-   "slug": "tofu-egg-steam",
-   "est": 248,
-   "avg7": 233,
-   "up": 1.06
-  },
-  {
-   "slug": "deulkkae-sujebi",
-   "est": 248,
-   "avg7": 285,
-   "up": 0.87
-  },
-  {
-   "slug": "oori-bulgogi",
-   "est": 243,
-   "avg7": 272,
+   "slug": "oori-baeksuk",
+   "est": 358,
+   "avg7": 403,
    "up": 0.89
   },
   {
-   "slug": "yangpa-jangajji",
-   "est": 241,
-   "avg7": 284,
-   "up": 0.85
+   "slug": "danhobak-juk",
+   "est": 355,
+   "avg7": 358,
+   "up": 0.99
   },
   {
-   "slug": "yangbaechu-jeon",
-   "est": 241,
-   "avg7": 260,
-   "up": 0.93
-  },
-  {
-   "slug": "muneo-sukhoe",
-   "est": 237,
-   "avg7": 245,
+   "slug": "tuna-mayo-bowl",
+   "est": 352,
+   "avg7": 363,
    "up": 0.97
   },
   {
-   "slug": "ojingeo-twigim",
-   "est": 236,
-   "avg7": 221,
-   "up": 1.07
+   "slug": "buchu-jeon",
+   "est": 352,
+   "avg7": 436,
+   "up": 0.81
   },
   {
-   "slug": "gamja-sujebi",
-   "est": 234,
-   "avg7": 232,
-   "up": 1.01
+   "slug": "potato-salad",
+   "est": 352,
+   "avg7": 305,
+   "up": 1.16
   },
   {
-   "slug": "carbonara",
-   "est": 234,
-   "avg7": 210,
-   "up": 1.11
-  },
-  {
-   "slug": "kkanso-saeu",
-   "est": 234,
-   "avg7": 239,
-   "up": 0.98
-  },
-  {
-   "slug": "salmon-chobap",
-   "est": 229,
-   "avg7": 228,
-   "up": 1.01
-  },
-  {
-   "slug": "gaji-twigim",
-   "est": 229,
-   "avg7": 275,
-   "up": 0.83
-  },
-  {
-   "slug": "tortilla-pizza",
-   "est": 227,
-   "avg7": 244,
-   "up": 0.93
-  },
-  {
-   "slug": "shrimp-fried-rice",
-   "est": 226,
-   "avg7": 219,
-   "up": 1.03
-  },
-  {
-   "slug": "caesar-salad",
-   "est": 226,
-   "avg7": 219,
-   "up": 1.03
-  },
-  {
-   "slug": "simple-pancake",
-   "est": 224,
-   "avg7": 279,
-   "up": 0.8
-  },
-  {
-   "slug": "memil-jeonbyeong",
-   "est": 224,
-   "avg7": 212,
+   "slug": "chicken-nanban",
+   "est": 348,
+   "avg7": 328,
    "up": 1.06
   },
   {
-   "slug": "deunggalbi-jjim",
-   "est": 224,
-   "avg7": 260,
+   "slug": "hongap-tang",
+   "est": 347,
+   "avg7": 334,
+   "up": 1.04
+  },
+  {
+   "slug": "kkaennip-kimchi",
+   "est": 346,
+   "avg7": 346,
+   "up": 1.0
+  },
+  {
+   "slug": "tofu-kimchi",
+   "est": 345,
+   "avg7": 324,
+   "up": 1.06
+  },
+  {
+   "slug": "nabak-kimchi",
+   "est": 336,
+   "avg7": 349,
+   "up": 0.96
+  },
+  {
+   "slug": "chadol-sukju-bokkeum",
+   "est": 331,
+   "avg7": 306,
+   "up": 1.08
+  },
+  {
+   "slug": "bugeo-guk",
+   "est": 327,
+   "avg7": 335,
+   "up": 0.98
+  },
+  {
+   "slug": "butter-tteok",
+   "est": 323,
+   "avg7": 285,
+   "up": 1.13
+  },
+  {
+   "slug": "tiramisu",
+   "est": 320,
+   "avg7": 317,
+   "up": 1.01
+  },
+  {
+   "slug": "saeu-jang",
+   "est": 319,
+   "avg7": 310,
+   "up": 1.03
+  },
+  {
+   "slug": "minari-muchim",
+   "est": 318,
+   "avg7": 359,
+   "up": 0.89
+  },
+  {
+   "slug": "hongeo-samhap",
+   "est": 318,
+   "avg7": 300,
+   "up": 1.06
+  },
+  {
+   "slug": "kkwari-gochu-jjim",
+   "est": 313,
+   "avg7": 345,
+   "up": 0.91
+  },
+  {
+   "slug": "beef-bokkeumbap",
+   "est": 312,
+   "avg7": 269,
+   "up": 1.16
+  },
+  {
+   "slug": "brownie",
+   "est": 309,
+   "avg7": 292,
+   "up": 1.06
+  },
+  {
+   "slug": "kkanso-saeu",
+   "est": 307,
+   "avg7": 238,
+   "up": 1.29
+  },
+  {
+   "slug": "yeolmu-kimchi",
+   "est": 305,
+   "avg7": 356,
    "up": 0.86
   },
   {
+   "slug": "pork-gochujang-jjigae",
+   "est": 302,
+   "avg7": 276,
+   "up": 1.09
+  },
+  {
+   "slug": "tuna-kimchi-fried-rice",
+   "est": 301,
+   "avg7": 291,
+   "up": 1.03
+  },
+  {
+   "slug": "croque-monsieur",
+   "est": 301,
+   "avg7": 254,
+   "up": 1.18
+  },
+  {
+   "slug": "kongnamul-haejangguk",
+   "est": 300,
+   "avg7": 335,
+   "up": 0.9
+  },
+  {
+   "slug": "gochujapchae",
+   "est": 297,
+   "avg7": 307,
+   "up": 0.97
+  },
+  {
+   "slug": "chicken-mayo-deopbap",
+   "est": 297,
+   "avg7": 303,
+   "up": 0.98
+  },
+  {
+   "slug": "jjokpa-kimchi",
+   "est": 296,
+   "avg7": 693,
+   "up": 0.43
+  },
+  {
+   "slug": "samchi-gui",
+   "est": 290,
+   "avg7": 249,
+   "up": 1.16
+  },
+  {
+   "slug": "gondre-bap",
+   "est": 290,
+   "avg7": 270,
+   "up": 1.08
+  },
+  {
+   "slug": "deulkkae-sujebi",
+   "est": 284,
+   "avg7": 284,
+   "up": 1.0
+  },
+  {
+   "slug": "gaji-muchim",
+   "est": 283,
+   "avg7": 369,
+   "up": 0.77
+  },
+  {
+   "slug": "haemul-pajeon",
+   "est": 280,
+   "avg7": 298,
+   "up": 0.94
+  },
+  {
+   "slug": "hongeo-muchim",
+   "est": 275,
+   "avg7": 216,
+   "up": 1.28
+  },
+  {
    "slug": "cheonggyeongchae-bokkeum",
-   "est": 218,
-   "avg7": 292,
+   "est": 274,
+   "avg7": 284,
+   "up": 0.97
+  },
+  {
+   "slug": "kkotge-jjim",
+   "est": 274,
+   "avg7": 360,
+   "up": 0.76
+  },
+  {
+   "slug": "yeoneo-jang",
+   "est": 274,
+   "avg7": 275,
+   "up": 1.0
+  },
+  {
+   "slug": "oori-bulgogi",
+   "est": 273,
+   "avg7": 273,
+   "up": 1.0
+  },
+  {
+   "slug": "carbonara",
+   "est": 272,
+   "avg7": 212,
+   "up": 1.28
+  },
+  {
+   "slug": "geonsaeu-bokkeum",
+   "est": 272,
+   "avg7": 274,
+   "up": 0.99
+  },
+  {
+   "slug": "danhobak-salad",
+   "est": 269,
+   "avg7": 274,
+   "up": 0.98
+  },
+  {
+   "slug": "jinju-naengmyeon",
+   "est": 269,
+   "avg7": 280,
+   "up": 0.96
+  },
+  {
+   "slug": "yukjeon",
+   "est": 268,
+   "avg7": 281,
+   "up": 0.95
+  },
+  {
+   "slug": "tortilla-pizza",
+   "est": 261,
+   "avg7": 245,
+   "up": 1.06
+  },
+  {
+   "slug": "gaji-twigim",
+   "est": 261,
+   "avg7": 269,
+   "up": 0.97
+  },
+  {
+   "slug": "memil-jeonbyeong",
+   "est": 260,
+   "avg7": 211,
+   "up": 1.23
+  },
+  {
+   "slug": "myeongran-pasta",
+   "est": 257,
+   "avg7": 253,
+   "up": 1.02
+  },
+  {
+   "slug": "dubu-duruchigi",
+   "est": 252,
+   "avg7": 226,
+   "up": 1.12
+  },
+  {
+   "slug": "hwangtae-gui",
+   "est": 252,
+   "avg7": 200,
+   "up": 1.26
+  },
+  {
+   "slug": "yangpa-jangajji",
+   "est": 252,
+   "avg7": 281,
+   "up": 0.9
+  },
+  {
+   "slug": "tofu-egg-steam",
+   "est": 251,
+   "avg7": 234,
+   "up": 1.07
+  },
+  {
+   "slug": "baesuk",
+   "est": 251,
+   "avg7": 230,
+   "up": 1.09
+  },
+  {
+   "slug": "deunggalbi-jjim",
+   "est": 250,
+   "avg7": 258,
+   "up": 0.97
+  },
+  {
+   "slug": "simple-pancake",
+   "est": 249,
+   "avg7": 278,
+   "up": 0.89
+  },
+  {
+   "slug": "dallae-doenjang-jjigae",
+   "est": 246,
+   "avg7": 172,
+   "up": 1.43
+  },
+  {
+   "slug": "salmon-chobap",
+   "est": 246,
+   "avg7": 229,
+   "up": 1.07
+  },
+  {
+   "slug": "galchi-gui",
+   "est": 245,
+   "avg7": 220,
+   "up": 1.11
+  },
+  {
+   "slug": "saeu-twigim",
+   "est": 245,
+   "avg7": 210,
+   "up": 1.17
+  },
+  {
+   "slug": "caesar-salad",
+   "est": 244,
+   "avg7": 219,
+   "up": 1.11
+  },
+  {
+   "slug": "saenggul-muchim",
+   "est": 242,
+   "avg7": 323,
    "up": 0.75
+  },
+  {
+   "slug": "spam-mayo-bowl",
+   "est": 231,
+   "avg7": 225,
+   "up": 1.03
+  },
+  {
+   "slug": "jjajang-tteokbokki",
+   "est": 229,
+   "avg7": 190,
+   "up": 1.2
+  },
+  {
+   "slug": "gamja-sujebi",
+   "est": 228,
+   "avg7": 232,
+   "up": 0.98
+  },
+  {
+   "slug": "yangbaechu-jeon",
+   "est": 228,
+   "avg7": 259,
+   "up": 0.88
+  },
+  {
+   "slug": "oi-sobagi",
+   "est": 227,
+   "avg7": 280,
+   "up": 0.81
+  },
+  {
+   "slug": "muneo-sukhoe",
+   "est": 221,
+   "avg7": 244,
+   "up": 0.9
+  },
+  {
+   "slug": "deulkkae-mu-guk",
+   "est": 219,
+   "avg7": 216,
+   "up": 1.01
   },
   {
    "slug": "corn-cheese",
    "est": 218,
    "avg7": 246,
-   "up": 0.88
-  },
-  {
-   "slug": "jeonbok-butter-gui",
-   "est": 216,
-   "avg7": 256,
-   "up": 0.84
-  },
-  {
-   "slug": "mukssabal",
-   "est": 216,
-   "avg7": 204,
-   "up": 1.06
+   "up": 0.89
   },
   {
    "slug": "chicken-breast-steak",
-   "est": 212,
-   "avg7": 180,
-   "up": 1.18
+   "est": 216,
+   "avg7": 181,
+   "up": 1.19
   },
   {
-   "slug": "saeu-twigim",
-   "est": 212,
-   "avg7": 211,
-   "up": 1.01
-  },
-  {
-   "slug": "hongeo-muchim",
-   "est": 211,
-   "avg7": 217,
+   "slug": "ojingeo-twigim",
+   "est": 214,
+   "avg7": 221,
    "up": 0.97
   },
   {
-   "slug": "damyang-tteokgalbi",
-   "est": 211,
-   "avg7": 408,
-   "up": 0.52
-  },
-  {
-   "slug": "dallae-doenjang-jjigae",
-   "est": 210,
-   "avg7": 167,
-   "up": 1.26
-  },
-  {
-   "slug": "goguma-salad",
-   "est": 209,
-   "avg7": 211,
-   "up": 0.99
-  },
-  {
-   "slug": "jinju-naengmyeon",
-   "est": 209,
-   "avg7": 280,
-   "up": 0.75
+   "slug": "jeonbok-butter-gui",
+   "est": 207,
+   "avg7": 255,
+   "up": 0.81
   },
   {
    "slug": "japchae-bap",
-   "est": 208,
-   "avg7": 199,
-   "up": 1.04
-  },
-  {
-   "slug": "haemul-pajeon",
-   "est": 207,
-   "avg7": 305,
-   "up": 0.68
-  },
-  {
-   "slug": "baesuk",
-   "est": 204,
-   "avg7": 231,
-   "up": 0.89
-  },
-  {
-   "slug": "dubu-duruchigi",
-   "est": 200,
-   "avg7": 226,
-   "up": 0.88
-  },
-  {
-   "slug": "hwangtae-gui",
-   "est": 200,
-   "avg7": 201,
-   "up": 0.99
-  },
-  {
-   "slug": "spam-mayo-bowl",
-   "est": 199,
-   "avg7": 226,
-   "up": 0.88
-  },
-  {
-   "slug": "dakjuk",
-   "est": 199,
-   "avg7": 173,
-   "up": 1.15
-  },
-  {
-   "slug": "rabokki",
-   "est": 198,
-   "avg7": 223,
-   "up": 0.89
-  },
-  {
-   "slug": "jjajang-tteokbokki",
-   "est": 193,
-   "avg7": 190,
+   "est": 203,
+   "avg7": 200,
    "up": 1.02
   },
   {
-   "slug": "yakisoba",
-   "est": 192,
-   "avg7": 89,
-   "up": 2.15
+   "slug": "damyang-tteokgalbi",
+   "est": 201,
+   "avg7": 405,
+   "up": 0.5
   },
   {
-   "slug": "galchi-gui",
-   "est": 192,
-   "avg7": 221,
-   "up": 0.87
+   "slug": "goguma-salad",
+   "est": 200,
+   "avg7": 209,
+   "up": 0.96
   },
   {
-   "slug": "air-fryer-goguma",
-   "est": 190,
-   "avg7": 224,
-   "up": 0.85
+   "slug": "parae-jeon",
+   "est": 199,
+   "avg7": 107,
+   "up": 1.86
   },
   {
-   "slug": "sausage-veg-bokkeum",
-   "est": 185,
-   "avg7": 159,
-   "up": 1.16
-  },
-  {
-   "slug": "kimchi-kongnamul-guk",
-   "est": 182,
-   "avg7": 160,
-   "up": 1.13
-  },
-  {
-   "slug": "ganjang-bibim-guksu",
-   "est": 179,
-   "avg7": 196,
+   "slug": "shrimp-fried-rice",
+   "est": 197,
+   "avg7": 218,
    "up": 0.91
   },
   {
    "slug": "jeonju-bibimbap",
-   "est": 177,
-   "avg7": 209,
-   "up": 0.85
+   "est": 190,
+   "avg7": 207,
+   "up": 0.92
   },
   {
-   "slug": "oi-sobagi",
-   "est": 177,
-   "avg7": 288,
-   "up": 0.62
+   "slug": "ganjang-bibim-guksu",
+   "est": 186,
+   "avg7": 196,
+   "up": 0.95
   },
   {
-   "slug": "tuna-jeon",
-   "est": 176,
-   "avg7": 159,
-   "up": 1.11
-  },
-  {
-   "slug": "parae-jeon",
-   "est": 174,
-   "avg7": 103,
-   "up": 1.69
-  },
-  {
-   "slug": "rose-tteokbokki",
-   "est": 174,
-   "avg7": 193,
-   "up": 0.9
-  },
-  {
-   "slug": "donggeurangttaeng",
-   "est": 171,
-   "avg7": 183,
-   "up": 0.94
-  },
-  {
-   "slug": "tuna-miyeok-guk",
-   "est": 171,
-   "avg7": 179,
-   "up": 0.96
-  },
-  {
-   "slug": "myeongran-egg-roll",
-   "est": 170,
-   "avg7": 176,
-   "up": 0.97
-  },
-  {
-   "slug": "saeu-jeon",
-   "est": 165,
-   "avg7": 158,
-   "up": 1.04
-  },
-  {
-   "slug": "dwaeji-bulgogi",
-   "est": 164,
-   "avg7": 164,
-   "up": 1.0
-  },
-  {
-   "slug": "tomato-marinade",
-   "est": 161,
-   "avg7": 144,
-   "up": 1.12
-  },
-  {
-   "slug": "tomato-spaghetti",
-   "est": 160,
-   "avg7": 197,
-   "up": 0.81
-  },
-  {
-   "slug": "salmon-salad",
-   "est": 159,
-   "avg7": 128,
-   "up": 1.24
-  },
-  {
-   "slug": "yaksik",
-   "est": 154,
-   "avg7": 134,
-   "up": 1.15
-  },
-  {
-   "slug": "ham-cheese-toast",
-   "est": 152,
-   "avg7": 122,
-   "up": 1.25
-  },
-  {
-   "slug": "daegu-napjak-mandu",
-   "est": 148,
-   "avg7": 168,
-   "up": 0.88
-  },
-  {
-   "slug": "tuna-bibimbap",
-   "est": 142,
-   "avg7": 134,
-   "up": 1.06
-  },
-  {
-   "slug": "egg-sandwich",
-   "est": 139,
-   "avg7": 148,
-   "up": 0.94
-  },
-  {
-   "slug": "beef-doenjang-jjigae",
-   "est": 136,
-   "avg7": 139,
-   "up": 0.98
-  },
-  {
-   "slug": "deodeok-gui",
-   "est": 135,
-   "avg7": 162,
+   "slug": "rabokki",
+   "est": 185,
+   "avg7": 221,
    "up": 0.84
   },
   {
-   "slug": "daeha-gui",
-   "est": 135,
-   "avg7": 290,
-   "up": 0.47
+   "slug": "air-fryer-goguma",
+   "est": 185,
+   "avg7": 224,
+   "up": 0.83
   },
   {
-   "slug": "hobak-gochujang-jjigae",
-   "est": 134,
-   "avg7": 137,
-   "up": 0.98
+   "slug": "dwaeji-bulgogi",
+   "est": 182,
+   "avg7": 163,
+   "up": 1.11
   },
   {
-   "slug": "pork-kimchi-stir-fry",
-   "est": 133,
-   "avg7": 127,
-   "up": 1.05
+   "slug": "myeongran-egg-roll",
+   "est": 182,
+   "avg7": 175,
+   "up": 1.04
   },
   {
-   "slug": "siraegi-guk",
-   "est": 132,
-   "avg7": 149,
-   "up": 0.88
+   "slug": "rose-tteokbokki",
+   "est": 179,
+   "avg7": 193,
+   "up": 0.93
   },
   {
-   "slug": "beef-juk",
-   "est": 131,
-   "avg7": 121,
-   "up": 1.08
-  },
-  {
-   "slug": "gun-mandu",
-   "est": 128,
-   "avg7": 119,
-   "up": 1.08
-  },
-  {
-   "slug": "goguma-jeon",
-   "est": 127,
-   "avg7": 188,
-   "up": 0.68
-  },
-  {
-   "slug": "jeju-gosari-yukgaejang",
-   "est": 126,
-   "avg7": 157,
-   "up": 0.8
-  },
-  {
-   "slug": "jeyuk-bowl",
-   "est": 125,
-   "avg7": 132,
-   "up": 0.95
+   "slug": "mukssabal",
+   "est": 178,
+   "avg7": 204,
+   "up": 0.87
   },
   {
    "slug": "sangchu-geotjeori",
-   "est": 125,
-   "avg7": 168,
-   "up": 0.74
-  },
-  {
-   "slug": "tteok-mandu-guk",
-   "est": 125,
-   "avg7": 139,
-   "up": 0.9
-  },
-  {
-   "slug": "oyakodon",
-   "est": 124,
-   "avg7": 139,
-   "up": 0.89
-  },
-  {
-   "slug": "goguma-latte",
-   "est": 120,
-   "avg7": 163,
-   "up": 0.74
-  },
-  {
-   "slug": "tuna-sandwich",
-   "est": 119,
-   "avg7": 104,
-   "up": 1.14
-  },
-  {
-   "slug": "sanchae-bibimbap",
-   "est": 118,
-   "avg7": 127,
-   "up": 0.93
-  },
-  {
-   "slug": "kimchi-ramen",
-   "est": 117,
-   "avg7": 116,
-   "up": 1.01
-  },
-  {
-   "slug": "dongtae-jeon",
-   "est": 117,
-   "avg7": 115,
-   "up": 1.02
-  },
-  {
-   "slug": "oori-rosugui",
-   "est": 116,
-   "avg7": 134,
-   "up": 0.86
-  },
-  {
-   "slug": "chicken-breast-salad",
-   "est": 112,
-   "avg7": 90,
-   "up": 1.26
-  },
-  {
-   "slug": "tofu-egg-soup",
-   "est": 111,
-   "avg7": 114,
-   "up": 0.98
-  },
-  {
-   "slug": "eonyang-bulgogi",
-   "est": 110,
-   "avg7": 100,
-   "up": 1.1
-  },
-  {
-   "slug": "kkaennip-jeon",
-   "est": 108,
-   "avg7": 125,
-   "up": 0.86
-  },
-  {
-   "slug": "corn-jeon",
-   "est": 107,
-   "avg7": 123,
-   "up": 0.87
-  },
-  {
-   "slug": "dubu-gangjeong",
-   "est": 106,
-   "avg7": 113,
-   "up": 0.93
-  },
-  {
-   "slug": "rose-pasta",
-   "est": 106,
-   "avg7": 118,
-   "up": 0.9
-  },
-  {
-   "slug": "beef-jumeokbap",
-   "est": 104,
-   "avg7": 97,
-   "up": 1.08
-  },
-  {
-   "slug": "dongnae-pajeon",
-   "est": 102,
-   "avg7": 111,
-   "up": 0.92
-  },
-  {
-   "slug": "cream-spaghetti",
-   "est": 101,
-   "avg7": 105,
-   "up": 0.96
-  },
-  {
-   "slug": "jjajang-bap",
-   "est": 100,
-   "avg7": 82,
-   "up": 1.21
-  },
-  {
-   "slug": "sukju-pork-bokkeum",
-   "est": 100,
-   "avg7": 91,
-   "up": 1.1
-  },
-  {
-   "slug": "jjajang-ramyeon",
-   "est": 99,
-   "avg7": 104,
-   "up": 0.95
-  },
-  {
-   "slug": "kimchi-mari-guksu",
-   "est": 99,
-   "avg7": 152,
-   "up": 0.65
-  },
-  {
-   "slug": "bajirak-sundubu",
-   "est": 98,
-   "avg7": 127,
-   "up": 0.77
-  },
-  {
-   "slug": "buchu-kimchi",
-   "est": 98,
-   "avg7": 207,
-   "up": 0.47
-  },
-  {
-   "slug": "garlic-bread-simple",
-   "est": 97,
-   "avg7": 90,
-   "up": 1.08
-  },
-  {
-   "slug": "tonjiru",
-   "est": 97,
-   "avg7": 94,
-   "up": 1.02
-  },
-  {
-   "slug": "kkongchi-kimchi-jjim",
-   "est": 97,
-   "avg7": 105,
-   "up": 0.92
-  },
-  {
-   "slug": "mukeunji-godeungeo-jorim",
-   "est": 97,
-   "avg7": 138,
-   "up": 0.7
-  },
-  {
-   "slug": "kare-rice",
-   "est": 95,
-   "avg7": 71,
-   "up": 1.35
-  },
-  {
-   "slug": "cheese-egg-roll",
-   "est": 91,
-   "avg7": 116,
-   "up": 0.78
-  },
-  {
-   "slug": "goguma-julgi-bokkeum",
-   "est": 91,
-   "avg7": 172,
-   "up": 0.53
-  },
-  {
-   "slug": "potato-korokke",
-   "est": 89,
-   "avg7": 72,
-   "up": 1.23
-  },
-  {
-   "slug": "nakji-yeonpo-tang",
-   "est": 89,
-   "avg7": 114,
-   "up": 0.78
-  },
-  {
-   "slug": "hunje-oori-fried-rice",
-   "est": 87,
-   "avg7": 71,
-   "up": 1.23
-  },
-  {
-   "slug": "olgaengi-guk",
-   "est": 87,
-   "avg7": 73,
-   "up": 1.2
-  },
-  {
-   "slug": "gambas",
-   "est": 86,
-   "avg7": 125,
-   "up": 0.69
-  },
-  {
-   "slug": "egg-toast",
-   "est": 85,
-   "avg7": 85,
-   "up": 1.0
-  },
-  {
-   "slug": "gul-sundubu",
-   "est": 84,
-   "avg7": 90,
-   "up": 0.93
-  },
-  {
-   "slug": "yangnyeom-chicken",
-   "est": 84,
-   "avg7": 131,
-   "up": 0.64
-  },
-  {
-   "slug": "beef-mushroom-jeongol",
-   "est": 84,
-   "avg7": 93,
-   "up": 0.9
-  },
-  {
-   "slug": "mapo-dwaeji-galbi",
-   "est": 83,
-   "avg7": 63,
-   "up": 1.31
-  },
-  {
-   "slug": "tofu-steak",
-   "est": 82,
-   "avg7": 74,
-   "up": 1.1
-  },
-  {
-   "slug": "jjamppong-ramen",
-   "est": 82,
-   "avg7": 89,
-   "up": 0.92
-  },
-  {
-   "slug": "ojingeo-deopbap",
-   "est": 82,
-   "avg7": 81,
-   "up": 1.01
-  },
-  {
-   "slug": "kimchi-bibim-guksu",
-   "est": 81,
-   "avg7": 88,
-   "up": 0.92
-  },
-  {
-   "slug": "beoseot-sotbap",
-   "est": 78,
-   "avg7": 95,
-   "up": 0.83
-  },
-  {
-   "slug": "bibim-dangmyeon",
-   "est": 77,
-   "avg7": 72,
-   "up": 1.08
-  },
-  {
-   "slug": "salmon-ochazuke",
-   "est": 77,
-   "avg7": 65,
-   "up": 1.19
-  },
-  {
-   "slug": "egg-salad",
-   "est": 77,
-   "avg7": 77,
-   "up": 1.0
-  },
-  {
-   "slug": "ssukgat-dubu-muchim",
-   "est": 76,
-   "avg7": 94,
-   "up": 0.81
-  },
-  {
-   "slug": "hamburger",
-   "est": 76,
-   "avg7": 77,
-   "up": 0.99
-  },
-  {
-   "slug": "misoshiru",
-   "est": 75,
-   "avg7": 84,
-   "up": 0.89
-  },
-  {
-   "slug": "pohang-mori-guksu",
-   "est": 74,
-   "avg7": 85,
-   "up": 0.87
-  },
-  {
-   "slug": "gnocchi",
-   "est": 74,
-   "avg7": 62,
-   "up": 1.2
-  },
-  {
-   "slug": "yeongeun-jeon",
-   "est": 72,
-   "avg7": 67,
-   "up": 1.07
-  },
-  {
-   "slug": "jjamppong-bap",
-   "est": 70,
-   "avg7": 87,
-   "up": 0.81
-  },
-  {
-   "slug": "jjokpa-jeon",
-   "est": 70,
-   "avg7": 105,
-   "up": 0.67
-  },
-  {
-   "slug": "gyeongsang-hutjesa-tang",
-   "est": 70,
-   "avg7": 67,
+   "est": 174,
+   "avg7": 166,
    "up": 1.05
   },
   {
-   "slug": "honey-ginger-tea",
-   "est": 69,
-   "avg7": 106,
-   "up": 0.65
+   "slug": "yaksik",
+   "est": 173,
+   "avg7": 134,
+   "up": 1.29
   },
   {
-   "slug": "hongap-miyeok-guk",
-   "est": 68,
-   "avg7": 82,
+   "slug": "kimchi-kongnamul-guk",
+   "est": 171,
+   "avg7": 160,
+   "up": 1.06
+  },
+  {
+   "slug": "dakjuk",
+   "est": 166,
+   "avg7": 175,
+   "up": 0.95
+  },
+  {
+   "slug": "saeu-jeon",
+   "est": 164,
+   "avg7": 157,
+   "up": 1.04
+  },
+  {
+   "slug": "tomato-spaghetti",
+   "est": 163,
+   "avg7": 196,
    "up": 0.83
   },
   {
-   "slug": "kkongchi-mu-jorim",
-   "est": 68,
-   "avg7": 53,
-   "up": 1.3
-  },
-  {
-   "slug": "jeju-godeungeo-ssambap",
-   "est": 68,
-   "avg7": 71,
-   "up": 0.96
-  },
-  {
-   "slug": "cold-udon-tsuyu",
-   "est": 66,
-   "avg7": 48,
-   "up": 1.38
-  },
-  {
-   "slug": "yubu-udon",
-   "est": 66,
-   "avg7": 54,
-   "up": 1.21
-  },
-  {
-   "slug": "jogi-gui",
-   "est": 64,
-   "avg7": 82,
-   "up": 0.78
-  },
-  {
-   "slug": "anseong-jangteo-gukbap",
-   "est": 64,
-   "avg7": 71,
-   "up": 0.9
-  },
-  {
-   "slug": "potato-gochujang-jjigae",
-   "est": 62,
-   "avg7": 61,
+   "slug": "deodeok-gui",
+   "est": 163,
+   "avg7": 160,
    "up": 1.02
   },
   {
-   "slug": "gamja-tteok",
-   "est": 61,
-   "avg7": 43,
-   "up": 1.43
+   "slug": "ham-cheese-toast",
+   "est": 161,
+   "avg7": 124,
+   "up": 1.3
   },
   {
-   "slug": "cabbage-egg-bokkeum",
-   "est": 60,
-   "avg7": 56,
+   "slug": "donggeurangttaeng",
+   "est": 161,
+   "avg7": 181,
+   "up": 0.89
+  },
+  {
+   "slug": "egg-sandwich",
+   "est": 160,
+   "avg7": 147,
    "up": 1.08
   },
   {
-   "slug": "bibim-naengmyeon",
-   "est": 60,
-   "avg7": 67,
+   "slug": "tomato-marinade",
+   "est": 158,
+   "avg7": 144,
+   "up": 1.1
+  },
+  {
+   "slug": "goguma-latte",
+   "est": 157,
+   "avg7": 161,
+   "up": 0.98
+  },
+  {
+   "slug": "beef-juk",
+   "est": 157,
+   "avg7": 122,
+   "up": 1.29
+  },
+  {
+   "slug": "sausage-veg-bokkeum",
+   "est": 155,
+   "avg7": 160,
+   "up": 0.97
+  },
+  {
+   "slug": "oyakodon",
+   "est": 155,
+   "avg7": 139,
+   "up": 1.12
+  },
+  {
+   "slug": "kkaennip-jeon",
+   "est": 154,
+   "avg7": 124,
+   "up": 1.24
+  },
+  {
+   "slug": "jeyuk-bowl",
+   "est": 152,
+   "avg7": 130,
+   "up": 1.17
+  },
+  {
+   "slug": "tuna-jeon",
+   "est": 147,
+   "avg7": 159,
+   "up": 0.93
+  },
+  {
+   "slug": "goguma-jeon",
+   "est": 147,
+   "avg7": 184,
+   "up": 0.8
+  },
+  {
+   "slug": "dongnae-pajeon",
+   "est": 147,
+   "avg7": 109,
+   "up": 1.35
+  },
+  {
+   "slug": "yakisoba",
+   "est": 146,
+   "avg7": 93,
+   "up": 1.58
+  },
+  {
+   "slug": "daegu-napjak-mandu",
+   "est": 146,
+   "avg7": 166,
+   "up": 0.88
+  },
+  {
+   "slug": "oori-rosugui",
+   "est": 144,
+   "avg7": 133,
+   "up": 1.08
+  },
+  {
+   "slug": "pork-kimchi-stir-fry",
+   "est": 141,
+   "avg7": 127,
+   "up": 1.11
+  },
+  {
+   "slug": "jeju-gosari-yukgaejang",
+   "est": 139,
+   "avg7": 157,
+   "up": 0.88
+  },
+  {
+   "slug": "gun-mandu",
+   "est": 136,
+   "avg7": 120,
+   "up": 1.14
+  },
+  {
+   "slug": "corn-jeon",
+   "est": 136,
+   "avg7": 121,
+   "up": 1.13
+  },
+  {
+   "slug": "tteok-mandu-guk",
+   "est": 136,
+   "avg7": 140,
+   "up": 0.98
+  },
+  {
+   "slug": "tuna-miyeok-guk",
+   "est": 136,
+   "avg7": 179,
+   "up": 0.76
+  },
+  {
+   "slug": "beef-doenjang-jjigae",
+   "est": 132,
+   "avg7": 140,
+   "up": 0.94
+  },
+  {
+   "slug": "yangnyeom-chicken",
+   "est": 132,
+   "avg7": 129,
+   "up": 1.02
+  },
+  {
+   "slug": "siraegi-guk",
+   "est": 130,
+   "avg7": 149,
+   "up": 0.87
+  },
+  {
+   "slug": "daeha-gui",
+   "est": 129,
+   "avg7": 281,
+   "up": 0.46
+  },
+  {
+   "slug": "hobak-gochujang-jjigae",
+   "est": 127,
+   "avg7": 136,
+   "up": 0.93
+  },
+  {
+   "slug": "salmon-salad",
+   "est": 127,
+   "avg7": 128,
+   "up": 0.99
+  },
+  {
+   "slug": "rose-pasta",
+   "est": 125,
+   "avg7": 118,
+   "up": 1.07
+  },
+  {
+   "slug": "gul-sundubu",
+   "est": 124,
+   "avg7": 91,
+   "up": 1.37
+  },
+  {
+   "slug": "tuna-bibimbap",
+   "est": 122,
+   "avg7": 134,
+   "up": 0.91
+  },
+  {
+   "slug": "dubu-gangjeong",
+   "est": 121,
+   "avg7": 112,
+   "up": 1.07
+  },
+  {
+   "slug": "beef-jumeokbap",
+   "est": 121,
+   "avg7": 97,
+   "up": 1.25
+  },
+  {
+   "slug": "kimchi-mari-guksu",
+   "est": 121,
+   "avg7": 150,
+   "up": 0.81
+  },
+  {
+   "slug": "eonyang-bulgogi",
+   "est": 119,
+   "avg7": 100,
+   "up": 1.2
+  },
+  {
+   "slug": "kimchi-ramen",
+   "est": 116,
+   "avg7": 116,
+   "up": 1.0
+  },
+  {
+   "slug": "jjajang-ramyeon",
+   "est": 116,
+   "avg7": 104,
+   "up": 1.12
+  },
+  {
+   "slug": "misoshiru",
+   "est": 115,
+   "avg7": 83,
+   "up": 1.37
+  },
+  {
+   "slug": "dongtae-jeon",
+   "est": 113,
+   "avg7": 115,
+   "up": 0.98
+  },
+  {
+   "slug": "cheese-egg-roll",
+   "est": 111,
+   "avg7": 115,
+   "up": 0.97
+  },
+  {
+   "slug": "nakji-yeonpo-tang",
+   "est": 111,
+   "avg7": 111,
+   "up": 0.99
+  },
+  {
+   "slug": "chicken-breast-salad",
+   "est": 110,
+   "avg7": 89,
+   "up": 1.23
+  },
+  {
+   "slug": "cream-spaghetti",
+   "est": 107,
+   "avg7": 104,
+   "up": 1.03
+  },
+  {
+   "slug": "gambas",
+   "est": 107,
+   "avg7": 121,
+   "up": 0.88
+  },
+  {
+   "slug": "sanchae-bibimbap",
+   "est": 107,
+   "avg7": 127,
+   "up": 0.84
+  },
+  {
+   "slug": "jjajang-bap",
+   "est": 106,
+   "avg7": 83,
+   "up": 1.28
+  },
+  {
+   "slug": "bajirak-sundubu",
+   "est": 105,
+   "avg7": 126,
+   "up": 0.83
+  },
+  {
+   "slug": "buchu-kimchi",
+   "est": 102,
+   "avg7": 198,
+   "up": 0.52
+  },
+  {
+   "slug": "ssukgat-dubu-muchim",
+   "est": 101,
+   "avg7": 94,
+   "up": 1.08
+  },
+  {
+   "slug": "garlic-bread-simple",
+   "est": 100,
+   "avg7": 89,
+   "up": 1.12
+  },
+  {
+   "slug": "mukeunji-godeungeo-jorim",
+   "est": 100,
+   "avg7": 135,
+   "up": 0.74
+  },
+  {
+   "slug": "tonjiru",
+   "est": 99,
+   "avg7": 95,
+   "up": 1.04
+  },
+  {
+   "slug": "goguma-julgi-bokkeum",
+   "est": 99,
+   "avg7": 165,
+   "up": 0.6
+  },
+  {
+   "slug": "jjamppong-ramen",
+   "est": 96,
+   "avg7": 89,
+   "up": 1.09
+  },
+  {
+   "slug": "tofu-egg-soup",
+   "est": 95,
+   "avg7": 113,
+   "up": 0.84
+  },
+  {
+   "slug": "tuna-sandwich",
+   "est": 95,
+   "avg7": 104,
+   "up": 0.91
+  },
+  {
+   "slug": "tofu-steak",
+   "est": 91,
+   "avg7": 74,
+   "up": 1.24
+  },
+  {
+   "slug": "bibim-dangmyeon",
+   "est": 90,
+   "avg7": 72,
+   "up": 1.25
+  },
+  {
+   "slug": "honey-ginger-tea",
+   "est": 90,
+   "avg7": 105,
+   "up": 0.85
+  },
+  {
+   "slug": "beef-mushroom-jeongol",
+   "est": 89,
+   "avg7": 93,
+   "up": 0.95
+  },
+  {
+   "slug": "salmon-ochazuke",
+   "est": 87,
+   "avg7": 64,
+   "up": 1.34
+  },
+  {
+   "slug": "kkongchi-kimchi-jjim",
+   "est": 84,
+   "avg7": 106,
+   "up": 0.8
+  },
+  {
+   "slug": "pohang-mori-guksu",
+   "est": 83,
+   "avg7": 85,
+   "up": 0.98
+  },
+  {
+   "slug": "gnocchi",
+   "est": 83,
+   "avg7": 63,
+   "up": 1.33
+  },
+  {
+   "slug": "kare-rice",
+   "est": 82,
+   "avg7": 72,
+   "up": 1.14
+  },
+  {
+   "slug": "sukju-pork-bokkeum",
+   "est": 82,
+   "avg7": 90,
+   "up": 0.91
+  },
+  {
+   "slug": "egg-toast",
+   "est": 80,
+   "avg7": 85,
+   "up": 0.94
+  },
+  {
+   "slug": "mapo-dwaeji-galbi",
+   "est": 80,
+   "avg7": 64,
+   "up": 1.26
+  },
+  {
+   "slug": "kimchi-bibim-guksu",
+   "est": 79,
+   "avg7": 88,
    "up": 0.9
   },
   {
-   "slug": "tofu-salad",
-   "est": 59,
-   "avg7": 49,
-   "up": 1.22
+   "slug": "beef-steak",
+   "est": 79,
+   "avg7": 61,
+   "up": 1.29
+  },
+  {
+   "slug": "potato-korokke",
+   "est": 79,
+   "avg7": 73,
+   "up": 1.08
+  },
+  {
+   "slug": "beoseot-sotbap",
+   "est": 77,
+   "avg7": 93,
+   "up": 0.82
+  },
+  {
+   "slug": "hunje-oori-fried-rice",
+   "est": 76,
+   "avg7": 72,
+   "up": 1.05
   },
   {
    "slug": "beoseot-jeon",
-   "est": 59,
-   "avg7": 87,
-   "up": 0.68
+   "est": 76,
+   "avg7": 86,
+   "up": 0.88
   },
   {
-   "slug": "chicken-curry-rice",
-   "est": 59,
-   "avg7": 46,
-   "up": 1.29
+   "slug": "gaji-namul",
+   "est": 73,
+   "avg7": 85,
+   "up": 0.86
+  },
+  {
+   "slug": "squid-jeon",
+   "est": 72,
+   "avg7": 53,
+   "up": 1.37
+  },
+  {
+   "slug": "yubu-udon",
+   "est": 71,
+   "avg7": 54,
+   "up": 1.3
+  },
+  {
+   "slug": "olgaengi-guk",
+   "est": 68,
+   "avg7": 73,
+   "up": 0.94
+  },
+  {
+   "slug": "hamburger",
+   "est": 68,
+   "avg7": 77,
+   "up": 0.89
+  },
+  {
+   "slug": "jjokpa-jeon",
+   "est": 67,
+   "avg7": 104,
+   "up": 0.65
+  },
+  {
+   "slug": "ojingeo-deopbap",
+   "est": 66,
+   "avg7": 80,
+   "up": 0.83
+  },
+  {
+   "slug": "hongap-miyeok-guk",
+   "est": 65,
+   "avg7": 81,
+   "up": 0.79
+  },
+  {
+   "slug": "jjamppong-bap",
+   "est": 63,
+   "avg7": 86,
+   "up": 0.74
+  },
+  {
+   "slug": "jeju-godeungeo-ssambap",
+   "est": 63,
+   "avg7": 70,
+   "up": 0.9
+  },
+  {
+   "slug": "gyeongsang-hutjesa-tang",
+   "est": 62,
+   "avg7": 66,
+   "up": 0.94
+  },
+  {
+   "slug": "jogi-gui",
+   "est": 62,
+   "avg7": 82,
+   "up": 0.76
+  },
+  {
+   "slug": "yeongeun-jeon",
+   "est": 61,
+   "avg7": 67,
+   "up": 0.91
+  },
+  {
+   "slug": "cold-udon-tsuyu",
+   "est": 60,
+   "avg7": 49,
+   "up": 1.23
   },
   {
    "slug": "yeolmu-bibimbap",
    "est": 58,
-   "avg7": 87,
-   "up": 0.67
+   "avg7": 84,
+   "up": 0.7
+  },
+  {
+   "slug": "egg-salad",
+   "est": 58,
+   "avg7": 77,
+   "up": 0.76
+  },
+  {
+   "slug": "jeju-haemul-ttukbaegi",
+   "est": 58,
+   "avg7": 55,
+   "up": 1.06
   },
   {
    "slug": "okonomiyaki",
    "est": 57,
    "avg7": 53,
-   "up": 1.08
+   "up": 1.09
   },
   {
-   "slug": "doenjang-gamja-guk",
-   "est": 55,
-   "avg7": 42,
-   "up": 1.29
+   "slug": "kkongchi-mu-jorim",
+   "est": 57,
+   "avg7": 53,
+   "up": 1.09
   },
   {
-   "slug": "gaji-namul",
-   "est": 53,
-   "avg7": 89,
-   "up": 0.6
+   "slug": "tofu-salad",
+   "est": 56,
+   "avg7": 49,
+   "up": 1.15
+  },
+  {
+   "slug": "potato-gochujang-jjigae",
+   "est": 56,
+   "avg7": 60,
+   "up": 0.93
+  },
+  {
+   "slug": "oi-bokkeum",
+   "est": 56,
+   "avg7": 76,
+   "up": 0.74
+  },
+  {
+   "slug": "gaji-jeon",
+   "est": 56,
+   "avg7": 69,
+   "up": 0.81
+  },
+  {
+   "slug": "samchi-mu-jorim",
+   "est": 54,
+   "avg7": 36,
+   "up": 1.49
   },
   {
    "slug": "cheese-tteokbokki",
-   "est": 53,
+   "est": 54,
    "avg7": 44,
    "up": 1.21
   },
   {
-   "slug": "eomuk-udon",
-   "est": 52,
-   "avg7": 54,
-   "up": 0.96
-  },
-  {
-   "slug": "danggeun-bokkeum",
-   "est": 52,
-   "avg7": 70,
-   "up": 0.75
-  },
-  {
-   "slug": "oi-bokkeum",
-   "est": 52,
-   "avg7": 79,
-   "up": 0.66
-  },
-  {
-   "slug": "oatmeal-egg-porridge",
-   "est": 50,
-   "avg7": 36,
-   "up": 1.38
-  },
-  {
-   "slug": "beef-steak",
-   "est": 50,
-   "avg7": 62,
-   "up": 0.81
-  },
-  {
-   "slug": "chickpea-salad",
-   "est": 50,
-   "avg7": 37,
-   "up": 1.35
-  },
-  {
-   "slug": "mul-naengmyeon",
-   "est": 48,
-   "avg7": 59,
-   "up": 0.81
-  },
-  {
-   "slug": "jinju-bibimbap",
-   "est": 47,
-   "avg7": 60,
-   "up": 0.77
-  },
-  {
-   "slug": "bread-pizza",
-   "est": 45,
-   "avg7": 48,
-   "up": 0.95
-  },
-  {
-   "slug": "gaji-jeon",
-   "est": 45,
-   "avg7": 71,
-   "up": 0.64
-  },
-  {
-   "slug": "hutjesabap",
-   "est": 45,
-   "avg7": 52,
-   "up": 0.88
-  },
-  {
-   "slug": "bulgogi-bowl",
-   "est": 44,
-   "avg7": 41,
-   "up": 1.08
-  },
-  {
-   "slug": "jeju-haemul-ttukbaegi",
-   "est": 43,
-   "avg7": 56,
-   "up": 0.76
-  },
-  {
-   "slug": "mushroom-cream-risotto",
-   "est": 42,
-   "avg7": 26,
-   "up": 1.63
-  },
-  {
-   "slug": "ham-fried-rice",
-   "est": 41,
-   "avg7": 42,
-   "up": 0.97
-  },
-  {
-   "slug": "spinach-egg-bokkeum",
-   "est": 41,
-   "avg7": 24,
-   "up": 1.69
-  },
-  {
-   "slug": "oi-naengguk",
-   "est": 40,
-   "avg7": 41,
-   "up": 0.98
-  },
-  {
-   "slug": "baksok-nakji-tang",
-   "est": 39,
-   "avg7": 57,
-   "up": 0.68
-  },
-  {
-   "slug": "shrimp-broccoli-bokkeum",
-   "est": 37,
-   "avg7": 33,
-   "up": 1.14
-  },
-  {
-   "slug": "squid-jeon",
-   "est": 37,
-   "avg7": 54,
-   "up": 0.69
-  },
-  {
-   "slug": "jeju-galchi-guk",
-   "est": 37,
-   "avg7": 31,
-   "up": 1.19
-  },
-  {
-   "slug": "pyeongan-gyeoja-chae",
-   "est": 37,
-   "avg7": 39,
-   "up": 0.95
-  },
-  {
-   "slug": "salmon-avocado-bowl",
-   "est": 34,
-   "avg7": 34,
-   "up": 1.0
-  },
-  {
-   "slug": "broccoli-egg-salad",
-   "est": 33,
-   "avg7": 28,
+   "slug": "chicken-curry-rice",
+   "est": 54,
+   "avg7": 46,
    "up": 1.16
   },
   {
-   "slug": "kids-sweetpotato-cheese-ball",
-   "est": 33,
-   "avg7": 46,
-   "up": 0.72
+   "slug": "bibim-naengmyeon",
+   "est": 52,
+   "avg7": 66,
+   "up": 0.79
   },
   {
-   "slug": "cheese-ramen",
-   "est": 32,
-   "avg7": 49,
-   "up": 0.65
-  },
-  {
-   "slug": "cream-pasta-fresh",
-   "est": 32,
-   "avg7": 23,
-   "up": 1.36
-  },
-  {
-   "slug": "jeju-okdom-gui",
-   "est": 32,
-   "avg7": 25,
-   "up": 1.25
-  },
-  {
-   "slug": "bam-bap",
-   "est": 31,
-   "avg7": 37,
-   "up": 0.82
-  },
-  {
-   "slug": "kids-oat-cookie",
-   "est": 30,
-   "avg7": 31,
-   "up": 0.96
-  },
-  {
-   "slug": "sigeumchi-gyeran-mal",
-   "est": 30,
-   "avg7": 23,
-   "up": 1.27
-  },
-  {
-   "slug": "la-galbi",
-   "est": 30,
-   "avg7": 20,
-   "up": 1.51
-  },
-  {
-   "slug": "beef-veg-bokkeum",
-   "est": 28,
-   "avg7": 31,
-   "up": 0.92
-  },
-  {
-   "slug": "kids-banana-pancake",
-   "est": 28,
-   "avg7": 42,
-   "up": 0.68
-  },
-  {
-   "slug": "daepa-jeon",
-   "est": 27,
-   "avg7": 44,
-   "up": 0.62
-  },
-  {
-   "slug": "rice-paper-mandu",
-   "est": 27,
-   "avg7": 18,
-   "up": 1.55
-  },
-  {
-   "slug": "siraegi-jjigae",
-   "est": 27,
-   "avg7": 32,
-   "up": 0.85
-  },
-  {
-   "slug": "jeju-bingtteok",
-   "est": 27,
-   "avg7": 21,
-   "up": 1.28
-  },
-  {
-   "slug": "daegu-maeuntang",
-   "est": 27,
-   "avg7": 44,
-   "up": 0.62
-  },
-  {
-   "slug": "cabbage-tofu-ssam",
-   "est": 26,
-   "avg7": 12,
-   "up": 2.24
-  },
-  {
-   "slug": "nikujaga",
-   "est": 24,
-   "avg7": 38,
-   "up": 0.63
-  },
-  {
-   "slug": "kkaennip-yangnyeom",
-   "est": 24,
-   "avg7": 31,
-   "up": 0.78
-  },
-  {
-   "slug": "konjac-bokkeumbap",
-   "est": 24,
-   "avg7": 31,
-   "up": 0.78
-  },
-  {
-   "slug": "gwangjang-mayak-gimbap",
-   "est": 24,
-   "avg7": 27,
-   "up": 0.89
-  },
-  {
-   "slug": "dakdari-gui",
-   "est": 23,
-   "avg7": 18,
-   "up": 1.25
-  },
-  {
-   "slug": "samchi-mu-jorim",
-   "est": 22,
-   "avg7": 36,
-   "up": 0.6
-  },
-  {
-   "slug": "beef-gaji-bokkeum",
-   "est": 22,
-   "avg7": 34,
-   "up": 0.63
-  },
-  {
-   "slug": "kongtteuchigi-guksu",
-   "est": 22,
-   "avg7": 21,
-   "up": 1.02
-  },
-  {
-   "slug": "hunje-oori-buchu-bokkeum",
-   "est": 20,
-   "avg7": 28,
-   "up": 0.74
-  },
-  {
-   "slug": "hobak-beombeok",
-   "est": 20,
-   "avg7": 18,
-   "up": 1.12
-  },
-  {
-   "slug": "jeju-jeonbok-dolsotbap",
-   "est": 20,
-   "avg7": 14,
-   "up": 1.45
-  },
-  {
-   "slug": "kimjang-baechu-kimchi",
-   "est": 20,
-   "avg7": 17,
-   "up": 1.23
-  },
-  {
-   "slug": "egg-ramen",
-   "est": 19,
-   "avg7": 18,
-   "up": 1.05
-  },
-  {
-   "slug": "gochu-jeon",
-   "est": 19,
-   "avg7": 35,
-   "up": 0.55
-  },
-  {
-   "slug": "chodang-sundubu-yangnyeom",
-   "est": 19,
-   "avg7": 17,
-   "up": 1.15
-  },
-  {
-   "slug": "bori-bap",
-   "est": 19,
-   "avg7": 21,
+   "slug": "cabbage-egg-bokkeum",
+   "est": 51,
+   "avg7": 56,
    "up": 0.91
   },
   {
-   "slug": "meat-sauce-spaghetti",
-   "est": 18,
-   "avg7": 15,
+   "slug": "danggeun-bokkeum",
+   "est": 51,
+   "avg7": 69,
+   "up": 0.75
+  },
+  {
+   "slug": "broccoli-egg-salad",
+   "est": 50,
+   "avg7": 29,
+   "up": 1.73
+  },
+  {
+   "slug": "baksok-nakji-tang",
+   "est": 50,
+   "avg7": 56,
+   "up": 0.89
+  },
+  {
+   "slug": "anseong-jangteo-gukbap",
+   "est": 50,
+   "avg7": 71,
+   "up": 0.7
+  },
+  {
+   "slug": "jinju-bibimbap",
+   "est": 49,
+   "avg7": 60,
+   "up": 0.82
+  },
+  {
+   "slug": "bread-pizza",
+   "est": 48,
+   "avg7": 47,
+   "up": 1.01
+  },
+  {
+   "slug": "bulgogi-bowl",
+   "est": 46,
+   "avg7": 41,
+   "up": 1.12
+  },
+  {
+   "slug": "oi-naengguk",
+   "est": 44,
+   "avg7": 40,
+   "up": 1.09
+  },
+  {
+   "slug": "mul-naengmyeon",
+   "est": 44,
+   "avg7": 58,
+   "up": 0.75
+  },
+  {
+   "slug": "cheese-ramen",
+   "est": 43,
+   "avg7": 48,
+   "up": 0.89
+  },
+  {
+   "slug": "eomuk-udon",
+   "est": 43,
+   "avg7": 54,
+   "up": 0.79
+  },
+  {
+   "slug": "salmon-avocado-bowl",
+   "est": 43,
+   "avg7": 34,
+   "up": 1.27
+  },
+  {
+   "slug": "jeju-galchi-guk",
+   "est": 43,
+   "avg7": 32,
+   "up": 1.32
+  },
+  {
+   "slug": "oatmeal-egg-porridge",
+   "est": 41,
+   "avg7": 37,
+   "up": 1.13
+  },
+  {
+   "slug": "siraegi-jjigae",
+   "est": 41,
+   "avg7": 32,
+   "up": 1.31
+  },
+  {
+   "slug": "gamja-tteok",
+   "est": 41,
+   "avg7": 43,
+   "up": 0.96
+  },
+  {
+   "slug": "pyeongan-gyeoja-chae",
+   "est": 41,
+   "avg7": 39,
+   "up": 1.06
+  },
+  {
+   "slug": "daegu-maeuntang",
+   "est": 41,
+   "avg7": 43,
+   "up": 0.97
+  },
+  {
+   "slug": "shrimp-broccoli-bokkeum",
+   "est": 40,
+   "avg7": 33,
    "up": 1.23
   },
   {
-   "slug": "hunje-oori-kimchi-bokkeum",
-   "est": 18,
-   "avg7": 14,
-   "up": 1.3
+   "slug": "nikujaga",
+   "est": 39,
+   "avg7": 37,
+   "up": 1.05
   },
   {
-   "slug": "ojingeo-pajeon",
-   "est": 18,
-   "avg7": 36,
-   "up": 0.5
+   "slug": "beef-gaji-bokkeum",
+   "est": 37,
+   "avg7": 33,
+   "up": 1.12
   },
   {
-   "slug": "miyeok-naengguk",
-   "est": 18,
-   "avg7": 13,
-   "up": 1.44
-  },
-  {
-   "slug": "yangpa-jeon",
-   "est": 18,
-   "avg7": 25,
-   "up": 0.73
-  },
-  {
-   "slug": "chicken-katsu",
-   "est": 18,
-   "avg7": 15,
-   "up": 1.19
-  },
-  {
-   "slug": "daegu-ttaro-gukbap",
-   "est": 18,
-   "avg7": 26,
-   "up": 0.71
-  },
-  {
-   "slug": "tofu-egg-jeon",
-   "est": 17,
+   "slug": "kkaennip-yangnyeom",
+   "est": 34,
    "avg7": 30,
-   "up": 0.56
+   "up": 1.15
   },
   {
-   "slug": "danhobak-gui",
-   "est": 17,
-   "avg7": 13,
+   "slug": "mushroom-cream-risotto",
+   "est": 34,
+   "avg7": 26,
    "up": 1.32
   },
   {
    "slug": "yukgaejang-style",
-   "est": 17,
+   "est": 34,
+   "avg7": 30,
+   "up": 1.13
+  },
+  {
+   "slug": "chickpea-salad",
+   "est": 34,
+   "avg7": 37,
+   "up": 0.93
+  },
+  {
+   "slug": "gochu-jeon",
+   "est": 33,
+   "avg7": 34,
+   "up": 0.98
+  },
+  {
+   "slug": "egg-ramen",
+   "est": 32,
+   "avg7": 19,
+   "up": 1.71
+  },
+  {
+   "slug": "tofu-egg-jeon",
+   "est": 32,
+   "avg7": 30,
+   "up": 1.07
+  },
+  {
+   "slug": "daepa-jeon",
+   "est": 32,
+   "avg7": 44,
+   "up": 0.72
+  },
+  {
+   "slug": "ham-fried-rice",
+   "est": 30,
+   "avg7": 42,
+   "up": 0.72
+  },
+  {
+   "slug": "beef-veg-bokkeum",
+   "est": 30,
    "avg7": 31,
-   "up": 0.56
+   "up": 0.99
+  },
+  {
+   "slug": "kids-banana-pancake",
+   "est": 30,
+   "avg7": 41,
+   "up": 0.75
+  },
+  {
+   "slug": "kids-sweetpotato-cheese-ball",
+   "est": 30,
+   "avg7": 45,
+   "up": 0.68
+  },
+  {
+   "slug": "ojingeo-pajeon",
+   "est": 30,
+   "avg7": 36,
+   "up": 0.85
+  },
+  {
+   "slug": "konjac-bokkeumbap",
+   "est": 30,
+   "avg7": 30,
+   "up": 1.0
+  },
+  {
+   "slug": "dakdari-gui",
+   "est": 30,
+   "avg7": 18,
+   "up": 1.65
+  },
+  {
+   "slug": "dak-jorim",
+   "est": 29,
+   "avg7": 15,
+   "up": 1.94
+  },
+  {
+   "slug": "doenjang-gamja-guk",
+   "est": 28,
+   "avg7": 42,
+   "up": 0.67
+  },
+  {
+   "slug": "kids-oat-cookie",
+   "est": 27,
+   "avg7": 30,
+   "up": 0.88
+  },
+  {
+   "slug": "meat-sauce-spaghetti",
+   "est": 27,
+   "avg7": 15,
+   "up": 1.79
+  },
+  {
+   "slug": "sigeumchi-gyeran-mal",
+   "est": 27,
+   "avg7": 24,
+   "up": 1.12
+  },
+  {
+   "slug": "hutjesabap",
+   "est": 27,
+   "avg7": 51,
+   "up": 0.52
+  },
+  {
+   "slug": "jeju-okdom-gui",
+   "est": 27,
+   "avg7": 26,
+   "up": 1.05
+  },
+  {
+   "slug": "spinach-egg-bokkeum",
+   "est": 26,
+   "avg7": 25,
+   "up": 1.04
+  },
+  {
+   "slug": "hunje-oori-kimchi-bokkeum",
+   "est": 26,
+   "avg7": 14,
+   "up": 1.85
   },
   {
    "slug": "bokchoy-shrimp-bokkeum",
-   "est": 17,
+   "est": 26,
    "avg7": 21,
-   "up": 0.83
+   "up": 1.24
   },
   {
-   "slug": "tofu-egg-roll",
-   "est": 15,
-   "avg7": 10,
-   "up": 1.45
-  },
-  {
-   "slug": "chapssal-juk",
-   "est": 15,
-   "avg7": 17,
-   "up": 0.86
-  },
-  {
-   "slug": "kids-sweetpotato-stick",
-   "est": 15,
-   "avg7": 24,
-   "up": 0.62
-  },
-  {
-   "slug": "bacon-tomato-pasta",
-   "est": 15,
-   "avg7": 9,
-   "up": 1.56
+   "slug": "yangpa-jeon",
+   "est": 24,
+   "avg7": 25,
+   "up": 0.99
   },
   {
    "slug": "beef-ssalguksu",
-   "est": 14,
+   "est": 23,
    "avg7": 13,
-   "up": 1.06
+   "up": 1.79
+  },
+  {
+   "slug": "cream-pasta-fresh",
+   "est": 23,
+   "avg7": 23,
+   "up": 0.99
+  },
+  {
+   "slug": "potato-gratin",
+   "est": 23,
+   "avg7": 8,
+   "up": 2.93
+  },
+  {
+   "slug": "gwangjang-mayak-gimbap",
+   "est": 23,
+   "avg7": 27,
+   "up": 0.87
+  },
+  {
+   "slug": "hunje-oori-buchu-bokkeum",
+   "est": 22,
+   "avg7": 27,
+   "up": 0.8
+  },
+  {
+   "slug": "onepan-tomato-pasta",
+   "est": 22,
+   "avg7": 19,
+   "up": 1.15
+  },
+  {
+   "slug": "bam-bap",
+   "est": 22,
+   "avg7": 37,
+   "up": 0.59
+  },
+  {
+   "slug": "chodang-sundubu-yangnyeom",
+   "est": 22,
+   "avg7": 17,
+   "up": 1.27
+  },
+  {
+   "slug": "la-galbi",
+   "est": 22,
+   "avg7": 20,
+   "up": 1.1
+  },
+  {
+   "slug": "tofu-kimchi-jeon",
+   "est": 21,
+   "avg7": 8,
+   "up": 2.44
+  },
+  {
+   "slug": "hobak-beombeok",
+   "est": 21,
+   "avg7": 18,
+   "up": 1.12
+  },
+  {
+   "slug": "kids-sweetpotato-stick",
+   "est": 18,
+   "avg7": 24,
+   "up": 0.77
   },
   {
    "slug": "saeu-gyeran-jjim",
-   "est": 14,
+   "est": 18,
    "avg7": 15,
-   "up": 0.9
+   "up": 1.22
+  },
+  {
+   "slug": "kongtteuchigi-guksu",
+   "est": 18,
+   "avg7": 21,
+   "up": 0.87
+  },
+  {
+   "slug": "dak-soy-bokkeum",
+   "est": 17,
+   "avg7": 12,
+   "up": 1.47
+  },
+  {
+   "slug": "chicken-katsu",
+   "est": 17,
+   "avg7": 15,
+   "up": 1.12
+  },
+  {
+   "slug": "bori-bap",
+   "est": 17,
+   "avg7": 21,
+   "up": 0.81
+  },
+  {
+   "slug": "cabbage-tofu-ssam",
+   "est": 16,
+   "avg7": 12,
+   "up": 1.27
+  },
+  {
+   "slug": "danhobak-gui",
+   "est": 16,
+   "avg7": 13,
+   "up": 1.21
+  },
+  {
+   "slug": "chapssal-juk",
+   "est": 16,
+   "avg7": 17,
+   "up": 0.91
+  },
+  {
+   "slug": "junghwa-naengmyeon",
+   "est": 16,
+   "avg7": 8,
+   "up": 2.03
+  },
+  {
+   "slug": "miyeok-naengguk",
+   "est": 16,
+   "avg7": 13,
+   "up": 1.23
   },
   {
    "slug": "masan-agujjim",
-   "est": 14,
+   "est": 16,
+   "avg7": 14,
+   "up": 1.12
+  },
+  {
+   "slug": "jeju-bingtteok",
+   "est": 16,
+   "avg7": 22,
+   "up": 0.73
+  },
+  {
+   "slug": "dog-sweetpotato-chew",
+   "est": 15,
+   "avg7": 14,
+   "up": 1.03
+  },
+  {
+   "slug": "danhobak-soup",
+   "est": 15,
+   "avg7": 11,
+   "up": 1.39
+  },
+  {
+   "slug": "daegu-ttaro-gukbap",
+   "est": 15,
+   "avg7": 25,
+   "up": 0.58
+  },
+  {
+   "slug": "banana-oat-pancake",
+   "est": 13,
    "avg7": 14,
    "up": 0.96
   },
   {
-   "slug": "dak-jorim",
-   "est": 12,
-   "avg7": 15,
-   "up": 0.82
-  },
-  {
-   "slug": "omelet",
-   "est": 12,
-   "avg7": 17,
+   "slug": "rice-paper-mandu",
+   "est": 13,
+   "avg7": 18,
    "up": 0.74
   },
   {
-   "slug": "dog-sweetpotato-chew",
-   "est": 12,
-   "avg7": 15,
-   "up": 0.86
+   "slug": "pyeongyang-onban",
+   "est": 13,
+   "avg7": 16,
+   "up": 0.85
   },
   {
-   "slug": "banana-oat-pancake",
-   "est": 11,
-   "avg7": 14,
-   "up": 0.81
-  },
-  {
-   "slug": "hunje-oori-salad",
-   "est": 11,
-   "avg7": 12,
-   "up": 0.94
-  },
-  {
-   "slug": "onepan-tomato-pasta",
-   "est": 11,
-   "avg7": 19,
+   "slug": "haeju-bibimbap",
+   "est": 13,
+   "avg7": 23,
    "up": 0.59
+  },
+  {
+   "slug": "spam-gui",
+   "est": 12,
+   "avg7": 17,
+   "up": 0.72
+  },
+  {
+   "slug": "omelet",
+   "est": 11,
+   "avg7": 16,
+   "up": 0.67
+  },
+  {
+   "slug": "egg-tofu-scramble",
+   "est": 11,
+   "avg7": 7,
+   "up": 1.56
+  },
+  {
+   "slug": "natto-egg-rice",
+   "est": 11,
+   "avg7": 7,
+   "up": 1.68
   },
   {
    "slug": "cream-cheese-pasta",
    "est": 11,
    "avg7": 11,
-   "up": 1.01
+   "up": 0.97
   },
   {
-   "slug": "spam-gui",
-   "est": 10,
+   "slug": "naengso-ba",
+   "est": 11,
+   "avg7": 10,
+   "up": 1.05
+  },
+  {
+   "slug": "mini-burger",
+   "est": 11,
+   "avg7": 10,
+   "up": 1.08
+  },
+  {
+   "slug": "kimjang-baechu-kimchi",
+   "est": 11,
    "avg7": 17,
-   "up": 0.58
+   "up": 0.66
   },
   {
    "slug": "yaki-udon",
    "est": 10,
    "avg7": 8,
-   "up": 1.3
-  },
-  {
-   "slug": "kids-cheese-riceball",
-   "est": 10,
-   "avg7": 14,
-   "up": 0.73
-  },
-  {
-   "slug": "junghwa-naengmyeon",
-   "est": 10,
-   "avg7": 8,
-   "up": 1.35
-  },
-  {
-   "slug": "mini-burger",
-   "est": 10,
-   "avg7": 10,
-   "up": 1.02
-  },
-  {
-   "slug": "tofu-kimchi-jeon",
-   "est": 10,
-   "avg7": 9,
-   "up": 1.2
-  },
-  {
-   "slug": "pyeongyang-onban",
-   "est": 10,
-   "avg7": 17,
-   "up": 0.59
+   "up": 1.22
   },
   {
    "slug": "hunje-oori-deopbap",
-   "est": 9,
+   "est": 10,
    "avg7": 8,
+   "up": 1.18
+  },
+  {
+   "slug": "bacon-cream-risotto",
+   "est": 10,
+   "avg7": 9,
    "up": 1.12
   },
   {
-   "slug": "oori-bokkeumtang",
+   "slug": "hobakip-ssambap",
+   "est": 10,
+   "avg7": 8,
+   "up": 1.29
+  },
+  {
+   "slug": "avocado-egg-toast",
    "est": 9,
-   "avg7": 9,
+   "avg7": 7,
+   "up": 1.14
+  },
+  {
+   "slug": "oatmeal-milk-bowl",
+   "est": 9,
+   "avg7": 8,
    "up": 1.0
   },
   {
-   "slug": "egg-pudding-simple",
-   "est": 9,
-   "avg7": 11,
-   "up": 0.83
-  },
-  {
-   "slug": "beet-salad",
-   "est": 9,
-   "avg7": 8,
-   "up": 1.09
-  },
-  {
-   "slug": "dak-soy-bokkeum",
-   "est": 8,
-   "avg7": 12,
-   "up": 0.69
-  },
-  {
-   "slug": "natto-egg-rice",
-   "est": 8,
-   "avg7": 6,
-   "up": 1.25
-  },
-  {
-   "slug": "potato-gratin",
-   "est": 8,
-   "avg7": 8,
-   "up": 1.01
-  },
-  {
-   "slug": "morning-bread-egg-sandwich",
-   "est": 8,
-   "avg7": 12,
-   "up": 0.65
-  },
-  {
-   "slug": "hunje-oori-ssam",
-   "est": 7,
-   "avg7": 8,
-   "up": 0.85
-  },
-  {
    "slug": "oori-deulkkae-tang",
-   "est": 7,
+   "est": 9,
    "avg7": 11,
-   "up": 0.63
+   "up": 0.8
+  },
+  {
+   "slug": "eomuk-jorim",
+   "est": 9,
+   "avg7": 8,
+   "up": 1.05
+  },
+  {
+   "slug": "greek-salad",
+   "est": 9,
+   "avg7": 12,
+   "up": 0.74
+  },
+  {
+   "slug": "memil-chongtteok",
+   "est": 9,
+   "avg7": 8,
+   "up": 1.08
+  },
+  {
+   "slug": "potato-cheese-bake",
+   "est": 7,
+   "avg7": 7,
+   "up": 1.12
+  },
+  {
+   "slug": "tamagoyaki",
+   "est": 7,
+   "avg7": 6,
+   "up": 1.13
+  },
+  {
+   "slug": "hunje-oori-salad",
+   "est": 7,
+   "avg7": 12,
+   "up": 0.61
+  },
+  {
+   "slug": "tamago-don",
+   "est": 7,
+   "avg7": 9,
+   "up": 0.8
   },
   {
    "slug": "duck-garlic-pasta",
    "est": 7,
    "avg7": 13,
+   "up": 0.58
+  },
+  {
+   "slug": "daejeon-dubu-duruchigi",
+   "est": 7,
+   "avg7": 10,
+   "up": 0.73
+  },
+  {
+   "slug": "jeju-jeonbok-dolsotbap",
+   "est": 7,
+   "avg7": 14,
    "up": 0.52
   },
   {
-   "slug": "cream-cheese-salmon-sandwich",
-   "est": 7,
-   "avg7": 6,
-   "up": 1.18
-  },
-  {
-   "slug": "naengso-ba",
-   "est": 7,
-   "avg7": 11,
-   "up": 0.64
-  },
-  {
-   "slug": "tamagoyaki",
+   "slug": "tofu-egg-roll",
    "est": 6,
-   "avg7": 7,
-   "up": 0.86
+   "avg7": 10,
+   "up": 0.61
   },
   {
-   "slug": "chicken-broccoli-bokkeum",
-   "est": 6,
-   "avg7": 6,
-   "up": 1.02
-  },
-  {
-   "slug": "oatmeal-milk-bowl",
-   "est": 6,
-   "avg7": 9,
-   "up": 0.65
-  },
-  {
-   "slug": "mapa-gaji-deopbap",
+   "slug": "zucchini-egg-bokkeum",
    "est": 6,
    "avg7": 8,
-   "up": 0.69
+   "up": 0.77
   },
   {
-   "slug": "bacon-cream-risotto",
+   "slug": "sukju-egg-bokkeum",
    "est": 6,
-   "avg7": 9,
-   "up": 0.62
+   "avg7": 24,
+   "up": 0.25
   },
   {
-   "slug": "onigiri-tuna-mayo",
+   "slug": "ssalguksu-bokkeum",
    "est": 6,
    "avg7": 7,
-   "up": 0.84
+   "up": 0.92
   },
   {
-   "slug": "potato-cheese-ball",
+   "slug": "myeongran-butter-rice",
+   "est": 6,
+   "avg7": 10,
+   "up": 0.58
+  },
+  {
+   "slug": "kids-cheese-riceball",
+   "est": 6,
+   "avg7": 14,
+   "up": 0.44
+  },
+  {
+   "slug": "oori-bokkeumtang",
+   "est": 6,
+   "avg7": 9,
+   "up": 0.68
+  },
+  {
+   "slug": "potato-omelet-spanish",
+   "est": 6,
+   "avg7": 9,
+   "up": 0.7
+  },
+  {
+   "slug": "egg-pudding-simple",
+   "est": 6,
+   "avg7": 11,
+   "up": 0.56
+  },
+  {
+   "slug": "beet-salad",
+   "est": 6,
+   "avg7": 8,
+   "up": 0.73
+  },
+  {
+   "slug": "cauliflower-fried-rice",
+   "est": 6,
+   "avg7": 5,
+   "up": 1.13
+  },
+  {
+   "slug": "asparagus-bacon-mal",
+   "est": 6,
+   "avg7": 7,
+   "up": 0.91
+  },
+  {
+   "slug": "strawberry-sandwich",
    "est": 6,
    "avg7": 0,
    "up": 0
   },
   {
-   "slug": "greek-salad",
-   "est": 6,
-   "avg7": 12,
-   "up": 0.47
-  },
-  {
-   "slug": "danhobak-soup",
-   "est": 6,
-   "avg7": 11,
-   "up": 0.52
-  },
-  {
-   "slug": "cheongyang-gochu-doenjang-muchim",
+   "slug": "andong-geonjin-guksu",
    "est": 6,
    "avg7": 8,
-   "up": 0.68
-  },
-  {
-   "slug": "beef-taco",
-   "est": 6,
-   "avg7": 6,
-   "up": 0.94
+   "up": 0.77
   }
  ]
 }
