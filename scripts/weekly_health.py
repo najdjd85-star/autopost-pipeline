@@ -1,4 +1,4 @@
-"""[매주 월요일 19:30, 내 PC] 전체 자동화가 제대로 돌고 있는지 점검하고 결과를 텔레그램으로 보낸다(무료).
+"""[매주 수요일, 내 PC] 전체 자동화가 제대로 돌고 있는지 점검하고 결과를 텔레그램으로 보낸다(무료).
 
 점검하는 것
   1. 냉장고 파먹기 실제 사이트가 매일 새로 반영되는지(날씨·인기 요리·가격) - 서버 예약 작업(18:10)이 멈추면 여기서 걸린다
@@ -240,9 +240,50 @@ def check_index(history: dict) -> dict:
     return now_stats
 
 
+def auto_fix() -> None:
+    """PC에서 안전하게 고칠 수 있는 것은 바로 고친다(무료): 멈춘 매일 갱신 다시 돌리기, 못 올린 커밋 올리기."""
+    fixed = []
+    for lv, area, text in list(results):
+        if lv != "bad":
+            continue
+        if area == "PC 매일 갱신" and ("FridgeTrending" in text or "오래된 파일" in text):
+            r = subprocess.run(["powershell", "-NoProfile", "-Command", "Start-ScheduledTask -TaskName FridgeTrending"], capture_output=True, text=True, timeout=60)
+            if r.returncode == 0:
+                fixed.append((area, text, "매일 갱신(FridgeTrending)을 지금 다시 실행함"))
+        elif area == "PC 매일 갱신" and "못 올린 커밋" in text:
+            r = subprocess.run(["git", "push", "origin", "HEAD"], cwd=str(ROOT), capture_output=True, text=True, encoding="utf-8", timeout=120)
+            if r.returncode == 0:
+                fixed.append((area, text, "깃에 다시 올림"))
+    for area, text, how in fixed:
+        results.remove(("bad", area, text))
+        results.append(("fixed", area, f"{text} → 자동 조치: {how}"))
+
+
+def render() -> str:
+    order = {"bad": 0, "fixed": 1, "warn": 2, "ok": 3}
+    results.sort(key=lambda x: order[x[0]])
+    icon = {"bad": "⚠️", "fixed": "🔧", "warn": "🔸", "ok": "✅"}
+    n_bad = sum(1 for r in results if r[0] == "bad")
+    head = f"🩺 주간 자동 점검 ({NOW:%m/%d})  " + ("문제 없음" if not n_bad else f"직접 확인할 것 {n_bad}개")
+    return head + "\n\n" + "\n".join(f"{icon[lv]} [{area}] {text}" for lv, area, text in results)
+
+
+def send(msg: str) -> None:
+    from utils.telegram_notify import send_message_sync
+
+    for i in range(0, len(msg), 3800):   # 텔레그램 한 번에 4096자 제한
+        send_message_sync(html.escape(msg[i:i + 3800]))
+
+
 def main() -> int:
-    dry = "--dry" in sys.argv
+    """--dry: 화면만 / --auto: 점검+자동 조치+기록(텔레그램 없음, Claude 주간 점검이 이어서 처리) /
+    --fallback: 최근 2일 안에 Claude 주간 점검이 끝난 표시가 없으면 직접 점검해 텔레그램으로 보냄 / 옵션 없음: 점검 후 텔레그램."""
     OUT_DIR.mkdir(parents=True, exist_ok=True)
+    if "--fallback" in sys.argv:
+        done = [f for f in OUT_DIR.glob("claude_done_*.txt") if (NOW.timestamp() - f.stat().st_mtime) < 2 * 86400]
+        if done:
+            print("Claude 주간 점검이 이미 끝남:", done[-1].name)
+            return 0
     prev_files = sorted(OUT_DIR.glob("주간점검_*.json"))
     history = {}
     if prev_files:
@@ -252,22 +293,18 @@ def main() -> int:
             history = {}
     for fn in (check_cook_live, check_pc_daily, check_wordpress, check_hub, check_threads, check_recipes_links):
         fn()
+    if "--dry" not in sys.argv:
+        auto_fix()
     index_stats = check_index(history) if "--no-index" not in sys.argv else None
-    order = {"bad": 0, "warn": 1, "ok": 2}
-    results.sort(key=lambda x: order[x[0]])
-    icon = {"bad": "⚠️", "warn": "🔸", "ok": "✅"}
-    n_bad = sum(1 for r in results if r[0] == "bad")
-    head = f"🩺 주간 자동 점검 ({NOW:%m/%d})  " + ("문제 없음" if not n_bad else f"고칠 것 {n_bad}개")
-    body = "\n".join(f"{icon[lv]} [{area}] {text}" for lv, area, text in results)
-    msg = head + "\n\n" + body
+    msg = render()
+    if "--fallback" in sys.argv:
+        msg = msg.replace("🩺 주간 자동 점검", "🩺 주간 자동 점검(Claude 점검이 이번 주 안 돌아 기본 점검만)", 1)
     (OUT_DIR / f"주간점검_{NOW:%Y-%m-%d}.json").write_text(
         json.dumps({"time": NOW.isoformat(timespec="minutes"), "results": results, "index": index_stats or history}, ensure_ascii=False, indent=1), encoding="utf-8")
+    (OUT_DIR / "latest.txt").write_text(msg, encoding="utf-8")
     print(msg)
-    if not dry:
-        from utils.telegram_notify import send_message_sync
-
-        for i in range(0, len(msg), 3800):   # 텔레그램 한 번에 4096자 제한
-            send_message_sync(html.escape(msg[i:i + 3800]))
+    if "--dry" not in sys.argv and "--auto" not in sys.argv:
+        send(msg)
     return 0
 
 
