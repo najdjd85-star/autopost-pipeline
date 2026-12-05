@@ -3158,6 +3158,24 @@
    "Stir-frying rice, seaweed flakes, and sesame oil in the leftover sauce makes a delicious treat."
   ]
  },
+ "deunggalbi-kimchi-jjim": {
+  "desc": "A traditional Korean style braised dish made by thoroughly simmering tender pork ribs and well-fermented kimchi for a deep flavor.",
+  "h": "4038e9167a",
+  "name": "Braised Pork Ribs and Kimchi (Deunggalbi Kimchi Jjim)",
+  "steps": [
+   "Soak the pork in cold water for 30 minutes to draw out the blood, then blanch it in boiling water for 5 minutes to remove impurities and rinse clean.",
+   "Place coarsely chopped onion on the bottom of a pot and put the blanched pork on top.",
+   "Lay the kimchi whole on top of the pork, and add 3 cup (600 ml) water, mirin, soy sauce, sugar, minced garlic, and ginger.",
+   "Turn the heat to high, and once the broth starts to boil, add Korean red pepper flakes and mix well, then cover with a lid, reduce the heat to medium, and simmer for 40 minutes.",
+   "When the kimchi is completely tender and the pork meat is soft, add sliced green onion, Cheongyang chili, and black pepper, and simmer for 5 more minutes.",
+   "Finally, drizzle with sesame oil and turn off the heat to finish."
+  ],
+  "tips": [
+   "You must soak the pork to draw out the blood fully and blanch it once to create a clean taste without gamey odors.",
+   "If the kimchi is too sour, add a little more sugar to neutralize the acidity, and simmer long enough so the meat cooks completely through to the center.",
+   "Store leftover braised pork ribs and kimchi in an airtight container in the refrigerator, and reheat it when eating for an even deeper flavor."
+  ]
+ },
  "doenjang-gamja-guk": {
   "desc": "A comforting soybean paste soup made simply with potatoes and onions.",
   "h": "961bed91b8",
@@ -3794,6 +3812,24 @@
   "tips": [
    "Cooking the meat without disturbing it at first lets the marinade caramelize deliciously.",
    "Adding gochujang 1 tbsp (about 20g) turns it into a spicy bulgogi."
+  ]
+ },
+ "dwaejigogi-kimchi-jjim": {
+  "desc": "A rich-tasting traditional Korean braised dish made by gently simmering well-fermented kimchi and pork over low heat.",
+  "h": "bac2674358",
+  "name": "Pork and Kimchi Braise (Dwaejigogi Kimchi Jjim)",
+  "steps": [
+   "Place half of the coarsely cut kimchi on the bottom of a pot, put the pork cut into 3cm thickness on top, and cover with the remaining kimchi.",
+   "Cut the onion into thin strips and slice the green onion and Cheongyang chili diagonally.",
+   "Pour 2 cup (400 ml) water, add minced garlic, sugar, Korean red pepper flakes, and soy sauce, then turn the heat to high.",
+   "When the broth starts to boil, reduce the heat to medium, cover with a lid, and simmer for 20 minutes.",
+   "Add the onion, green onion, and Cheongyang chili, reduce the heat to low, and simmer for 10 more minutes until the broth reduces.",
+   "Add sesame oil and black pepper, mix lightly, and turn off the heat."
+  ],
+  "tips": [
+   "Simmer the pork sufficiently over medium heat or lower so it cooks completely through to the inside.",
+   "If the kimchi is too sour, add half tbsp more sugar to balance the acidity.",
+   "Store leftover braise in an airtight container in the refrigerator, and it is good to add a splash of water when reheating."
   ]
  },
  "egg-drop-soup": {
