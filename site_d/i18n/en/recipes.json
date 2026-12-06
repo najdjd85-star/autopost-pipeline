@@ -2593,6 +2593,24 @@
    "If the cucumber tastes bitter, cut off 2cm from both ends."
   ]
  },
+ "cupbap": {
+  "desc": "A convenient cupbap made by layering spicy stir-fried kimchi, savory mayonnaise canned tuna, and a fried egg neatly over warm cooked rice, then mixing them together.",
+  "h": "085c834a24",
+  "name": "Cupbap",
+  "steps": [
+   "Cut 1 cup (200g) kimchi into 1cm pieces using scissors or a knife. Drain 1 can (135g) canned tuna in a colander, press lightly with a spoon to squeeze out the oil, and mix evenly with 3 tbsp (45ml) mayonnaise.",
+   "Heat 1/2 tbsp (7.5ml) cooking oil in a pan heated over medium heat, crack 2 egg into it, fry for 2 minutes until soft-boiled, and set aside on a plate.",
+   "Add an additional 1/2 tbsp (7.5ml) cooking oil to the same pan, add the cut kimchi and 1/2 tbsp (7.5ml) sugar over medium heat, stir-fry for 3 minutes until tender, then turn off the heat and drizzle with 1 tbsp (15ml) sesame oil to mix.",
+   "Toast 2 sheets of roasted seaweed in a dry pan over low heat for 30 seconds on both sides, put them in a plastic bag, and crush finely by hand.",
+   "Put 1 bowl (200g) cooked rice into each of 2 deep cups or large bowls, and top each with half of the stir-fried kimchi and the tossed canned tuna with mayonnaise.",
+   "Place one fried egg in the center of each, and garnish by sprinkling crushed roasted seaweed and 1/2 tbsp (7.5ml) sesame seeds evenly over top."
+  ],
+  "tips": [
+   "You must squeeze out the oil from canned tuna sufficiently so that it does not become mushy when mixed with mayonnaise and the savory flavor comes alive.",
+   "Depending on your preference, you can substitute Spam for canned tuna by cutting it into 1cm cubes, stir-frying until golden, and topping it.",
+   "When packing it for a lunchbox, cook the egg yolk thoroughly until hard-boiled for hygiene."
+  ]
+ },
  "daegu-maeuntang": {
   "desc": "A spicy fish stew featuring tender cod simmered with Korean radish and tofu in a fiery red pepper broth.",
   "h": "18e7268f28",
@@ -5174,6 +5192,24 @@
    "Boil the soybean sprout with the lid open to prevent any grassy smell."
   ]
  },
+ "haesin-tang": {
+  "desc": "A representative stamina-boosting dish where chicken and fresh seafood combine to create a deep and rich broth flavor.",
+  "h": "f702ebbef6",
+  "name": "Haesin-tang",
+  "steps": [
+   "Cut off the oil at the tail and wing tips of the chicken with scissors, and wash away the blood clots inside the cavity cleanly under running water.",
+   "Place the prepared chicken, 2 roots of fresh ginseng, 6 jujube, 2 tbsp (20g) minced garlic, and 2000ml water in a large pot and turn to high heat.",
+   "When the broth boils, skim off the rising foam, reduce to medium heat, cover with the lid, and simmer thoroughly for 40 minutes to make chicken broth.",
+   "Scrub impurities between the flesh and shell of abalone with a scrubbing brush and remove the teeth, and lightly rinse shrimp and small octopus in cold water to drain.",
+   "When the chicken is fully cooked, add abalone, shrimp, and green onion cut into 5cm lengths, and boil for another 7 minutes over medium heat.",
+   "Finally, add small octopus and garlic chive cut into 5cm lengths, cook gently for 3 minutes, and finish by adding 1 tbsp (15ml) salt and a little black pepper."
+  ],
+  "tips": [
+   "Chicken must be boiled thoroughly until the red blood around the bones completely disappears and the center reaches over 75 degrees for safety.",
+   "Seafood like small octopus and abalone will become tough in texture if cooked for too long, so add them at the very end after the chicken is done and cook them only lightly.",
+   "Let the leftover broth and meat cool down slightly, put them in an airtight container, store in the refrigerator, and reheat within 2 days with cooked rice or glutinous rice to make porridge."
+  ]
+ },
  "ham-cheese-toast": {
   "desc": "A breakfast made with two slices of sandwich bread, ham, and cheese.",
   "h": "70e5255a74",
@@ -6334,6 +6370,24 @@
   "tips": [
    "Stir-frying webfoot octopus too long makes it tough, so finish within 3 minutes over high heat.",
    "It is great to mix rice and crushed seaweed into the leftover sauce."
+  ]
+ },
+ "jogae-jjim": {
+  "desc": "A dish to enjoy the refreshing and chewy umami of the sea by steaming fresh manila clam and mussel with spicy Cheongyang chili and green onion.",
+  "h": "8ffcf316b4",
+  "name": "Steam Clams (Jogae-jjim)",
+  "steps": [
+   "Rub the shells of 500g manila clam and 500g mussel together under running water to wash them clean, pull off the byssus attached to the mussel, and drain in a colander.",
+   "Cut 1 green onion (about 100g) and 2 Cheongyang chili (about 20g) diagonally into 1cm-thick slices.",
+   "Place the prepared manila clam and mussel in a deep pot, and evenly top with 1 tbsp (10g) minced garlic, sliced green onion, and Cheongyang chili.",
+   "Pour 1/2 cup (100ml) water, 3 tbsp (45ml) mirin, and a little black pepper evenly around, then tightly cover the pot lid.",
+   "Boil over high heat, and when steam rushes out from the lid crack, reduce to medium heat and steam as is for 8 minutes.",
+   "When all the manila clam and mussel shells open, turn off the heat and mound them generously into a bowl along with the broth."
+  ],
+  "tips": [
+   "Shellfish must be heated sufficiently until the shells open and the flesh is fully cooked for safety, but since over-steaming makes the flesh tough, turn off the heat within 1 to 2 minutes after all the shells open wide.",
+   "Clams that remain tightly closed even after cooking are likely not fresh or spoiled, so do not force them open and discard them.",
+   "You can make a wonderful seafood kalguksu by boiling kalguksu noodles or somen noodles in the milky manila clam and mussel broth left simmering at the bottom."
   ]
  },
  "jogi-gui": {
