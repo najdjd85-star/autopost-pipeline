@@ -1242,6 +1242,26 @@
    "You can also blanch the napa cabbage in the water used to boil the pork."
   ]
  },
+ "bossam-kimchi": {
+  "desc": "A royal court-style wrapped kimchi made by packing seasoned Korean radish with chestnuts, jujubes, and Korean pear inside salted napa cabbage leaves.",
+  "h": "bc3b2cf59d",
+  "name": "Wrapped Bossam Kimchi (Bossam Kimchi)",
+  "steps": [
+   "Carefully peel off 8~10 outer leaves of napa cabbage without tearing them, and cut the tender inside napa cabbage and Korean radish 300g into flat, square nabak pieces measuring 3 cm by 3 cm with a thickness of 0.5 cm.",
+   "Dissolve salt 1 cup (200 ml) in water 3 L, pour it into a large basin, and first submerge the separated outer leaves of napa cabbage after sprinkling the remaining salt 0.5 cup (100 ml) evenly onto their thick stem parts.",
+   "Submerge the outer leaves in the saltwater to pickle for 2 hours first, then add the nabak-cut napa cabbage inside and Korean radish together, flipping them up and down to pickle them for another 1 hour and 30 minutes until the outer leaf stems bend softly.",
+   "Cleanly rinse the pickled outer leaves and vegetables in cold water 3 times, then place them in a strainer to drain completely for 30 minutes.",
+   "Peel Korean pear 200g and cut it to the size of the radish, slice chestnut 5 thinly, and pit and cut thin strips of jujube 5. Cut water dropwort 50g and thin green onion 50g into 3 cm lengths.",
+   "In a large bowl, add the drained napa cabbage inside and Korean radish, mix with Korean red pepper flakes 10 tbsp (60g) first to stain them red, and then mix evenly with salted fermented shrimp 2 tbsp (30g), fish sauce 2 tbsp (30ml), minced garlic 2 tbsp (20g), ginger 1 tsp (5g), and sugar 1 tbsp (12g).",
+   "Add the prepared Korean pear, chestnut, jujube, water dropwort, and thin green onion to the seasoned vegetables, and mix gently so as not to mash the fruit flesh to make the kimchi filling.",
+   "Overlap 2 pickled outer leaves of napa cabbage in a cross (+) shape in a deep rice bowl, fill it generously with the kimchi filling, gather the ends of the outer leaves upward to wrap them, and then pack them neatly into a storage container."
+  ],
+  "tips": [
+   "If the napa cabbage outer leaf stems are stiff, they will tear during wrapping, so you must pickle them enough until they bend softly like a bow without breaking when you bend the stem.",
+   "Leave it at room temperature (18~20℃) for a day until lactic acid fermentation begins, then move it to the kimchi refrigerator and age it for 3~4 days for a refreshing and deep broth flavor.",
+   "When serving on the table, make a cross-shaped cut on the folded leaf part with scissors and spread it out like a blooming flower bud for a nice presentation."
+  ]
+ },
  "braised-tofu": {
   "desc": "The easiest tofu side dish for everyday meals.",
   "h": "535b923395",
@@ -2901,6 +2921,24 @@
   "tips": [
    "Press the starch firmly onto the chicken to make it crispy.",
    "Do not reduce the sauce all at once; toss the chicken as soon as it starts bubbling."
+  ]
+ },
+ "dakgaseumsal-bokkeumbap": {
+  "desc": "A hearty, protein-rich one-bowl fried rice made by stir-frying tender chicken breast and vegetables with rice until fluffy.",
+  "h": "4b7e73de57",
+  "name": "Chicken Breast Fried Rice (Dakgaseumsal Bokkeumbap)",
+  "steps": [
+   "Cut chicken breast 1 side (about 150g), carrot 1/4 (about 40g), and onion 1/4 (about 50g) into 0.8 cm square cubes, and slice green onion 1/2 (about 50g) thinly.",
+   "Coat a pan heated over medium heat with cooking oil 2 tbsp (30ml), add the sliced green onion, and stir-fry for 1 minute to release the green onion aroma.",
+   "Add the sliced chicken breast and a little black pepper, and stir-fry over medium-high heat for 2 minutes and 30 seconds until the surface turns white and the inside is cooked.",
+   "Add the carrot and onion, stir-fry over medium heat for another 1 minute and 30 seconds, push the ingredients to one side of the pan, crack egg 1 (about 55g) into the empty space, and stir with chopsticks for 1 minute to make scrambled eggs.",
+   "Drizzle soy sauce 1 tbsp (15ml) and oyster sauce 1 tbsp (15ml) around the edges of the pan, and stir-fry bubbling for 30 seconds while mixing with all ingredients to add umami.",
+   "Add cooked rice 2 servings (about 400g), stir-fry evenly over medium-high heat for 2 minutes holding the spatula vertically to break apart the rice grains, turn off the heat, and mix in sesame oil 1 tbsp (15ml) and sesame seeds 1 tsp (5ml) to finish."
+  ],
+  "tips": [
+   "Stir-fry chicken breast thoroughly until the cross-section has no red tint and turns completely opaque white.",
+   "Using cold rice that has lost its moisture after cooling down a bit rather than warm, sticky rice prevents the grains from clumping and ensures a fluffy texture.",
+   "Store leftover fried rice in an airtight container in the refrigerator, and it is best to reheat it by lightly stir-frying it in a pan within 2 days."
   ]
  },
  "dakgomtang-simple": {
@@ -4839,6 +4877,24 @@
   "tips": [
    "The longer you cook beef small intestine, the more tender it becomes.",
    "Stir-frying rice in the remaining broth is a treat."
+  ]
+ },
+ "gopdoritang": {
+  "desc": "A rich stew made by simmering chewy, savory beef small intestine and tender chicken in a spicy and flavorful broth.",
+  "h": "b4d8f5bf9e",
+  "name": "Spicy Chicken and Beef Small Intestine Stew (Gopdoritang)",
+  "steps": [
+   "Pour plenty of water into a pot, bring it to a boil, add chicken 800g and beef small intestine 300g, blanch over high heat for 3 minutes, then rinse in cold water to wash away excess fat and impurities.",
+   "Cut potato 2 and onion 1 into large 3~4 cm chunks, and slice green onion 1 and Cheongyang chili 2 diagonally to 1 cm thickness.",
+   "In a bowl, mix Korean red pepper flakes 4 tbsp, gochujang 2 tbsp, soy sauce 4 tbsp, mirin 2 tbsp, sugar 2 tbsp, minced garlic 2 tbsp, ginger 3g, and a little black pepper evenly to make the sauce.",
+   "In a deep pot, combine the blanched chicken, beef small intestine, potato, onion, sauce, and water 800 ml, and boil over high heat for 8 minutes until it boils vigorously.",
+   "When the broth boils, cover the pot with the lid slightly angled, reduce the heat to medium, and simmer thoroughly for 20 minutes so that the chicken is cooked through and the potato becomes tender.",
+   "Add green onion, Cheongyang chili, and perilla leaf 10 torn into large pieces by hand, simmer for another 3 minutes over low heat to add aroma, and turn off the heat."
+  ],
+  "tips": [
+   "Blanching the chicken and beef small intestine briefly in boiling water before cooking removes gamey odors and excess fat, resulting in a clean rather than murky broth flavor.",
+   "Ensure the chicken is cooked until the meat turns completely white and no red blood remains near the bones before consuming.",
+   "If you prefer a less spicy taste, you can omit the Cheongyang chili and reduce the amount of Korean red pepper flakes to 3 tbsp."
   ]
  },
  "gosari-bokkeum": {
