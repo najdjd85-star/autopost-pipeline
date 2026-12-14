@@ -191,25 +191,47 @@ def _pending_batches(records: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     return [r for r in records if r.get("kind") == "batch_submit" and r.get("batch_id") not in ended]
 
 
+# 연 1회 새해 기준 조사(policy_update)는 웹 검색이 붙어 한 번에 $0.3~0.7이 든다. 글 발행 예산과 섞이면
+# 조사 하루치가 글 예산을 다 먹고(2026-12-14 실제 발생) 월 한도에 닿으면 글까지 멈추므로, 예산을 따로 센다.
+POLICY_PURPOSES = ("policy_update",)
+
+
+def _is_policy(rec: Dict[str, Any]) -> bool:
+    return rec.get("purpose") in POLICY_PURPOSES
+
+
+def policy_daily_budget() -> float:
+    return float(os.environ.get("POLICY_DAILY_BUDGET_USD", "0.8"))
+
+
+def policy_monthly_budget() -> float:
+    return float(os.environ.get("POLICY_MONTHLY_BUDGET_USD", "4"))
+
+
 def today_totals() -> Dict[str, Any]:
+    """cost/calls는 글 발행 등 일반 용도만(기준 조사 제외). 기준 조사는 policy_cost로 따로 준다."""
     all_records = _read_records(_today())
     records = [r for r in all_records if r.get("kind") == "llm"]
     pending = _pending_batches(all_records)
+    main = [r for r in records if not _is_policy(r)]
     return {
         "calls": len(records),
-        "cost": sum(r.get("cost_usd", 0.0) for r in records) + sum(r.get("est_cost", 0.0) for r in pending),
+        "cost": sum(r.get("cost_usd", 0.0) for r in main) + sum(r.get("est_cost", 0.0) for r in pending),
+        "policy_cost": sum(r.get("cost_usd", 0.0) for r in records if _is_policy(r)),
         "records": records,
         "pending": pending,
     }
 
 
-def month_cost() -> float:
+def month_cost(policy: bool = False) -> float:
+    """이번 달 비용. policy=False면 기준 조사를 뺀 일반 비용, True면 기준 조사 비용만."""
     prefix = _today()[:7]
     records = [r for r in _read_records(days=31) if r.get("date", "").startswith(prefix)]
-    pending = _pending_batches(records)
-    return sum(r.get("cost_usd", 0.0) for r in records if r.get("kind") == "llm") + sum(
-        r.get("est_cost", 0.0) for r in pending
-    )
+    llm = [r for r in records if r.get("kind") == "llm" and _is_policy(r) == policy]
+    total = sum(r.get("cost_usd", 0.0) for r in llm)
+    if not policy:
+        total += sum(r.get("est_cost", 0.0) for r in _pending_batches(records))
+    return total
 
 
 def _alert_once(tag: str, text: str) -> None:
@@ -240,18 +262,34 @@ def _warn_if_near_limit() -> None:
             "month80",
             f"⚠️ LLM 월 사용량 경고: 이번 달 ${month:.2f} / 월 한도 ${settings.llm_monthly_budget_usd:.2f} (80% 도달).",
         )
+    policy_month = month_cost(policy=True)
+    if policy_month >= policy_monthly_budget() * 0.8:
+        _alert_once(
+            "policy80",
+            f"ℹ️ 새해 기준 자동 조사 비용: 이번 달 ${policy_month:.2f} / 조사 전용 한도 ${policy_monthly_budget():.2f}. "
+            "한도에 닿으면 이번 달 조사만 멈추고 글 발행은 그대로 됩니다.",
+        )
 
 
 def check_budget(purpose: str, site: Optional[str] = None) -> None:
     """오늘 누적이 한도를 넘었으면 LLMGuardError. 호출 직전에 항상 부른다."""
     totals = today_totals()
-    if totals["cost"] >= settings.llm_daily_budget_usd:
+    if purpose in POLICY_PURPOSES:
+        if totals["policy_cost"] >= policy_daily_budget():
+            raise LLMGuardError(f"기준 조사 일일 예산 초과: 오늘 ${totals['policy_cost']:.2f} / ${policy_daily_budget():.2f}.")
+        policy_month = month_cost(policy=True)
+        if policy_month >= policy_monthly_budget():
+            raise LLMGuardError(
+                f"기준 조사 월 예산 초과: 이번 달 ${policy_month:.2f} / ${policy_monthly_budget():.2f} "
+                "(POLICY_MONTHLY_BUDGET_USD로 조정)."
+            )
+    elif totals["cost"] >= settings.llm_daily_budget_usd:
         raise LLMGuardError(
             f"일일 LLM 예산 초과: 오늘 ${totals['cost']:.2f} / 한도 ${settings.llm_daily_budget_usd:.2f} "
             "(LLM_DAILY_BUDGET_USD로 조정). 호출을 중단합니다."
         )
     month = month_cost()
-    if month >= settings.llm_monthly_budget_usd:
+    if purpose not in POLICY_PURPOSES and month >= settings.llm_monthly_budget_usd:
         raise LLMGuardError(
             f"월 LLM 예산 초과: 이번 달 ${month:.2f} / 한도 ${settings.llm_monthly_budget_usd:.2f} "
             "(LLM_MONTHLY_BUDGET_USD로 조정). 호출을 중단합니다."

@@ -7,7 +7,8 @@
    주의문을 자동으로 붙여, 글이 옛 수치를 올해 기준인 것처럼 단정하지 않는다.
 4. 반영/실패/미발표를 텔레그램으로 요약해 알리고, 모든 변경은 data/output/fact_overrides.json에만 쓴다(원본 코드는 그대로).
 
-비용: 시트당 약 $0.1~0.2(웹 검색 포함), 하루 최대 5개·일일 비용 소프트 한도 $0.8. 44개를 한 번 갱신하는 데 약 $5~8.
+비용: 실제로는 조사 1번에 $0.3~0.7(웹 검색 결과가 입력으로 붙음). 글 발행 예산과 따로 세는 조사 전용 한도
+(llm_usage: 하루 $0.8, 한 달 $4)를 넘지 않는다. 미발표·변경없음 시트는 7~30일 뒤에 다시 조사한다(매일 재조사 금지).
 기준 중위소득은 따로 조사해 data/output/standards.json에 저장한다(허브 판정 규칙이 읽는다).
 """
 from __future__ import annotations
@@ -33,7 +34,9 @@ STANDARDS_PATH = OUTPUT_DIR / "standards.json"
 
 MAX_SHEETS_PER_RUN = 5
 DAILY_SOFT_CAP_USD = 0.8
-MAX_SEARCHES = 6
+MAX_SEARCHES = 4
+RETRY_DAYS_NOT_AVAILABLE = 7  # 아직 미발표면 일주일 뒤 다시
+RETRY_DAYS_UNCHANGED = 30  # 확인했더니 그대로면 한 달 뒤 다시
 
 OFFICIAL_HOSTS = [
     "mohw.go.kr", "bokjiro.go.kr", "korea.kr", "nts.go.kr", "hometax.go.kr", "moel.go.kr", "work24.go.kr", "hrd.go.kr",
@@ -72,9 +75,12 @@ def target_year(now: Optional[datetime] = None) -> int:
 
 
 def in_window(now: Optional[datetime] = None) -> bool:
-    """12/20 ~ 3/31 은 매일, 그 밖에는 월요일에만(미발표로 남은 시트의 재시도) 점검한다."""
+    """12/20 ~ 3/31 은 매일, 4~11월은 월요일에만(미발표로 남은 시트의 재시도) 점검한다.
+    12/1~19 월요일은 돌지 않는다: 이때는 목표 연도가 이미 다음 해라 미발표 조사에 돈만 쓴다(2026-12-14 실제 발생)."""
     now = now or _now()
-    return (now.month == 12 and now.day >= 20) or now.month in (1, 2, 3) or now.weekday() == 0
+    if now.month == 12:
+        return now.day >= 20
+    return now.month in (1, 2, 3) or now.weekday() == 0
 
 
 def _load(path, default):
@@ -232,6 +238,22 @@ def research_sheet(client: Any, key: str, old_text: str, year: int) -> Optional[
 # ---------------------------------------------------------------------------
 # 실행
 # ---------------------------------------------------------------------------
+def _days_between(a: str, b: str) -> int:
+    try:
+        return (datetime.fromisoformat(b).date() - datetime.fromisoformat(a).date()).days
+    except (TypeError, ValueError):
+        return 9999
+
+
+def _backoff(info: Dict[str, Any], today: str) -> bool:
+    """미발표·변경없음·실패로 끝난 시트는 바로 다음 날 다시 조사하지 않는다(조사 1번이 $0.3~0.7)."""
+    status = str(info.get("last_status", ""))
+    wait = {"not_available": RETRY_DAYS_NOT_AVAILABLE, "unchanged": RETRY_DAYS_UNCHANGED}.get(status, 0)
+    if not wait and status and status != "updated":
+        wait = 3  # 응답 파싱 실패·검증 거절·오류
+    return bool(wait) and _days_between(str(info.get("last_try", "")), today) < wait
+
+
 def _due_sheets(year: int, state: Dict[str, Any], today: str) -> List[tuple]:
     due = []
     for key, tokens, text in iter_sheets():
@@ -239,7 +261,7 @@ def _due_sheets(year: int, state: Dict[str, Any], today: str) -> List[tuple]:
         if not sy or sy >= year:
             continue
         info = state.get(key, {})
-        if info.get("last_try") == today:
+        if info.get("last_try") == today or _backoff(info, today):
             continue
         due.append((key, tokens, text))
 
@@ -270,7 +292,7 @@ def run_update(now: Optional[datetime] = None, force: bool = False, only: Option
 
     overrides = load_overrides()
     for key, tokens, text in due[:MAX_SHEETS_PER_RUN]:
-        if not dry and today_totals()["cost"] >= DAILY_SOFT_CAP_USD:
+        if not dry and today_totals()["policy_cost"] >= DAILY_SOFT_CAP_USD:
             result["skipped_budget"] = True
             break
         info = state.setdefault(key, {})
@@ -366,6 +388,13 @@ def update_median(now: Optional[datetime] = None, dry: bool = False) -> Optional
     current = _load(STANDARDS_PATH, {"year": 2026, "median": {"1": 2564238, "2": 4199292, "3": 5359036, "4": 6494738, "5": 7556719, "6": 8555952}})
     if current.get("year", 0) >= year or dry:
         return None
+    state = _load(STATE_PATH, {})
+    today = now.date().isoformat()
+    info = state.setdefault("_median", {})
+    if _days_between(str(info.get("last_try", "")), today) < RETRY_DAYS_NOT_AVAILABLE:
+        return None  # 미발표면 일주일에 한 번만 다시 조사
+    info["last_try"] = today
+    _save(STATE_PATH, state)
     client = _client()
     if client is None:
         return None
