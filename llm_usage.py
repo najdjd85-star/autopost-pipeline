@@ -31,6 +31,8 @@ PRICES: Dict[str, tuple] = {
     "claude-opus-5-5": (4.0, 20.0),
     "claude-opus-5": (5.0, 25.0),
 }
+# Haiku 5.5는 입력이 10만 토큰을 넘는 요청에 다른 단가가 붙는다(웹 검색 결과가 길면 넘을 수 있다).
+LONG_PROMPT_PRICES: Dict[str, tuple] = {"claude-haiku-5-5": (0.50, 2.50)}
 WEB_SEARCH_USD = 0.01  # 웹 검색 1회 요금($10 / 1,000회, 토큰 요금과 별도)
 _UNKNOWN_MODEL_PRICE = (5.0, 25.0)  # 모르는 모델은 비싸게 잡아서 예산 가드가 더 일찍 걸리게 한다
 
@@ -45,6 +47,8 @@ def estimate_cost(model: str, usage: Any, batch: bool = False) -> float:
     out = getattr(usage, "output_tokens", 0) or 0
     cache_read = getattr(usage, "cache_read_input_tokens", 0) or 0
     cache_write = getattr(usage, "cache_creation_input_tokens", 0) or 0
+    if model in LONG_PROMPT_PRICES and inp + cache_read + cache_write > 100_000:
+        price_in, price_out = LONG_PROMPT_PRICES[model]  # 입력 10만 토큰 초과 요청은 단가가 5배
     cost = (
         inp * price_in
         + out * price_out
@@ -201,11 +205,11 @@ def _is_policy(rec: Dict[str, Any]) -> bool:
 
 
 def policy_daily_budget() -> float:
-    return float(os.environ.get("POLICY_DAILY_BUDGET_USD", "0.8"))
+    return float(os.environ.get("POLICY_DAILY_BUDGET_USD", "0.3"))
 
 
 def policy_monthly_budget() -> float:
-    return float(os.environ.get("POLICY_MONTHLY_BUDGET_USD", "4"))
+    return float(os.environ.get("POLICY_MONTHLY_BUDGET_USD", "2"))
 
 
 def today_totals() -> Dict[str, Any]:

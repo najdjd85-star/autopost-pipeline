@@ -7,20 +7,21 @@
    주의문을 자동으로 붙여, 글이 옛 수치를 올해 기준인 것처럼 단정하지 않는다.
 4. 반영/실패/미발표를 텔레그램으로 요약해 알리고, 모든 변경은 data/output/fact_overrides.json에만 쓴다(원본 코드는 그대로).
 
-비용: 실제로는 조사 1번에 $0.3~0.7(웹 검색 결과가 입력으로 붙음). 글 발행 예산과 따로 세는 조사 전용 한도
-(llm_usage: 하루 $0.8, 한 달 $4)를 넘지 않는다. 미발표·변경없음 시트는 7~30일 뒤에 다시 조사한다(매일 재조사 금지).
+비용: 가장 싼 Claude Haiku 5.5로 조사한다(조사 1번 약 $0.03~0.1, 대부분 웹 검색 요금). Sonnet으로 하던 때는 1번에
+$0.3~0.7이었다(2026-12-14). 모델은 STANDARDS_MODEL로 바꿀 수 있다. 글 발행 예산과 따로 세는 조사 전용 한도
+(llm_usage: 하루 $0.3, 한 달 $2)를 넘지 않는다. 미발표·변경없음 시트는 7~30일 뒤에 다시 조사한다(매일 재조사 금지).
 기준 중위소득은 따로 조사해 data/output/standards.json에 저장한다(허브 판정 규칙이 읽는다).
 """
 from __future__ import annotations
 
 import json
+import os
 import re
 from datetime import datetime, timedelta, timezone
 from typing import Any, Dict, List, Optional
 from urllib.parse import urlparse
 
 from config import OUTPUT_DIR, settings
-from constants import CLAUDE_MODEL
 from fact_sheets import _FACT_SHEETS, base_sheet_text, iter_sheets, load_overrides, sheet_key, year_of
 from llm_usage import LLMGuardError, call_message, today_totals
 from utils.logger import get_logger
@@ -33,8 +34,10 @@ STATE_PATH = OUTPUT_DIR / "standards_state.json"
 STANDARDS_PATH = OUTPUT_DIR / "standards.json"
 
 MAX_SHEETS_PER_RUN = 5
-DAILY_SOFT_CAP_USD = 0.8
+DAILY_SOFT_CAP_USD = 0.3  # llm_usage 조사 전용 하루 한도(POLICY_DAILY_BUDGET_USD)와 같게
 MAX_SEARCHES = 4
+# 숫자를 찾아 옮겨 적는 일이라 가장 싼 모델로 충분하다. 틀린 값은 아래 코드 검증(공식 출처·변화폭·구조)이 막는다.
+STANDARDS_MODEL = os.environ.get("STANDARDS_MODEL", "claude-haiku-5-5")
 RETRY_DAYS_NOT_AVAILABLE = 7  # 아직 미발표면 일주일 뒤 다시
 RETRY_DAYS_UNCHANGED = 30  # 확인했더니 그대로면 한 달 뒤 다시
 
@@ -194,7 +197,7 @@ def _ask(client: Any, user_prompt: str) -> Optional[Dict[str, Any]]:
         response = call_message(
             client,
             purpose="policy_update",
-            model=CLAUDE_MODEL,
+            model=STANDARDS_MODEL,
             max_tokens=8000,
             system=SYSTEM_PROMPT,
             tools=[WEB_SEARCH_TOOL],
