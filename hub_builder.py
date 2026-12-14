@@ -92,7 +92,7 @@ def _fetch_all(endpoint: str) -> List[Dict[str, Any]]:
     while True:
         r = requests.get(
             GOV24_API + endpoint,
-            params={"page": page, "perPage": 1000, "returnType": "JSON", "serviceKey": settings.public_data_api_key},
+            params={"page": page, "perPage": 1000, "returnType": "JSON", "serviceKey": settings.gov24_api_key},
             timeout=60,
         )
         r.raise_for_status()
@@ -110,7 +110,7 @@ def _gov24_raw() -> List[Dict[str, Any]]:
             return json.loads(GOV24_CACHE.read_text(encoding="utf-8"))
     except (OSError, ValueError):
         pass
-    if not settings.public_data_api_key:
+    if not settings.gov24_api_key:
         return []
     services = _fetch_all("serviceList")
     conds = {c["서비스ID"]: c for c in _fetch_all("supportConditions")}

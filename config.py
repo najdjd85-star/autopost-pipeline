@@ -102,6 +102,7 @@ class Settings:
     naver_ad_secret_key: str
     naver_ad_customer_id: str
     public_data_api_key: str
+    gov24_api_key: str  # 보조금24(odcloud). 다른 계정 키일 수 있어 따로 둔다. 비우면 PUBLIC_DATA_API_KEY
 
     # 쿠팡 (선택)
     coupang_access_key: str
@@ -184,6 +185,7 @@ def load_settings() -> Settings:
         naver_ad_secret_key=_get("NAVER_AD_SECRET_KEY"),
         naver_ad_customer_id=_get("NAVER_AD_CUSTOMER_ID"),
         public_data_api_key=_get("PUBLIC_DATA_API_KEY"),
+        gov24_api_key=_get("GOV24_API_KEY") or _get("PUBLIC_DATA_API_KEY"),
         coupang_access_key=_get("COUPANG_ACCESS_KEY"),
         coupang_secret_key=_get("COUPANG_SECRET_KEY"),
         threads_access_token=_get("THREADS_ACCESS_TOKEN"),

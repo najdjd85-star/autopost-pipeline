@@ -141,14 +141,14 @@ def fact_year_report(now: Optional[datetime] = None) -> Dict[str, Any]:
 # ---------------------------------------------------------------------------
 def fetch_services() -> Dict[str, List[Any]]:
     """중앙행정기관·공공기관의 개인/가구 대상 서비스를 {id: [이름, 기관, 등록, 수정, 조회수, URL]}로 가져온다."""
-    if not settings.public_data_api_key:
-        raise RuntimeError("PUBLIC_DATA_API_KEY가 설정되지 않았습니다.")
+    if not settings.gov24_api_key:
+        raise RuntimeError("GOV24_API_KEY(또는 PUBLIC_DATA_API_KEY)가 설정되지 않았습니다.")
     out: Dict[str, List[Any]] = {}
     page = 1
     while True:
         resp = safe_get(
             API_BASE,
-            params={"page": page, "perPage": 1000, "returnType": "JSON", "serviceKey": settings.public_data_api_key},
+            params={"page": page, "perPage": 1000, "returnType": "JSON", "serviceKey": settings.gov24_api_key},
             timeout=60,
         )
         if resp is None or resp.status_code != 200:
