@@ -114,8 +114,7 @@ def _run_site_pipeline(
         return
     except NoFreshTopic as exc:
         logger.info("%s", exc)
-        send_message_sync(f"⏭️ [Site {site}] 오늘은 새 주제가 없어(이전 글과 비슷해질 것) 발행을 내일로 미룹니다.")
-        return
+        return  # 쉬는 날이 보통이라 매일 알리지 않는다(주간 점검 보고에 새 글·고친 글 수가 나온다)
     except Exception as exc:  # noqa: BLE001
         if _is_api_limit_error(exc):
             logger.warning("[Site %s] Claude API 사용 한도 도달: %s", site, exc)
@@ -297,6 +296,7 @@ def _daily_sites() -> List[str]:
 
 
 def daily_pipeline_job() -> None:
+    """매일 확인하지만 매일 쓰지는 않는다: 새로운 주제가 있거나 정책 기준이 바뀐 글이 있을 때만 쓴다(topic_gate.py)."""
     if _skip_flag_matches_today():
         logger.info("=== 오늘 날짜가 .skip_run_date와 같아 일일 포스팅을 건너뜁니다 ===")
         return

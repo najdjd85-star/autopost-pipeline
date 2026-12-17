@@ -9,8 +9,8 @@
 3. 최근 제목에 부정 어휘(탈락/오해/손해...)가 몰려 있으면 이번 제목에서 금지한다.
 4. 이번 주 정책 뉴스가 사이트 키워드와 맞으면 뉴스 풀이 유형으로 쓴다.
 5. 검증된 팩트 시트가 없는 확장 키워드는 수치를 지어내지 않도록 주의 문구를 붙인다.
-6. 같은 주제를 중복해서 쓰지 않는다: 쓴 주제는 90일 쿨다운. 쿨다운에 걸린 주제만 남으면 같은 제도의 "아직 안 쓴 세부 질문"
-   (자동완성)으로 쓰고, 정책이 바뀐 제도(팩트 시트 갱신·월간 점검에서 수정 감지·관련 뉴스)는 쿨다운과 상관없이 개정 내용 글로 다시 쓴다.
+6. 이전 글과 다른 새로운 내용이 있을 때만 쓴다(2026-12-17, topic_gate.py). 세 안내소 어디든 같은 제도를 다룬 글이 있으면 새 글을 쓰지 않고,
+   새 글은 사이트마다 7일에 한 편까지다. 정책 기준이 바뀐 제도는 새 글 대신 이미 있는 글을 같은 주소에서 고친다.
 
 토큰을 쓰지 않는다(전부 로컬 계산). 히스토리는 data/output/topic_history_{site}.json.
 """
@@ -139,6 +139,21 @@ CONTENT_TYPES: Dict[str, Dict[str, Any]] = {
         "title": "'1인분 얼마', '이렇게 하면 오래 간다' 같은 실용형 제목. 부정 어휘 금지.",
         "intro": "도입부는 바로 답(메뉴·방법·금액)으로 시작.",
         "layouts": ["step_guide", "qa", "compare_table"],
+    },
+    "guide": {  # 새 글의 기본 유형: 한 제도를 한 편에서 끝까지 다룬다
+        "name": "한 편으로 끝내는 안내",
+        "angle": "이 주제를 찾은 사람이 다른 글을 더 찾지 않아도 되게 대상·금액·신청 방법·기한·자주 막히는 점을 한 편에 모두 다룬다.",
+        "title": "주제 이름과 이 글이 답하는 것을 그대로 쓴 담백한 제목(예: '주거급여 소득 기준과 지급액, 신청 방법'). '헷갈리는 용어', '직접 계산해보니', "
+                 "'체크리스트', 'A vs B', '오해 5가지', '달라진 점', '언제까지' 같은 틀에 맞춘 제목과 '맞벌이라면' 같은 상황 붙이기는 금지.",
+        "intro": "도입부는 결론(대상·금액·기한)으로 시작.",
+        "layouts": ["step_guide", "qa", "compare_table", "brief_news"],
+    },
+    "update": {  # 이미 있는 글을 같은 주소에서 새 기준으로 고친다
+        "name": "기존 글 새 기준으로 고치기",
+        "angle": "이미 있는 안내 글을 새 기준 수치로 다시 쓴다. 맨 앞에 무엇이 바뀌었는지 한 단락으로 알리고, 나머지는 빠짐없는 전체 안내로 유지한다.",
+        "title": "주제 이름과 이 글이 답하는 것을 그대로 쓴 담백한 제목. 틀에 맞춘 제목과 부정 어휘 금지.",
+        "intro": "도입부는 바뀐 기준 한 줄과 결론으로 시작.",
+        "layouts": ["step_guide", "qa", "brief_news"],
     },
     "news_hook": {
         "name": "이번 주 소식 풀이",
@@ -419,8 +434,10 @@ def _bank_used(site: str, keyword: str, titles: List[str], days: int = 150) -> b
     return any(all(w in t.replace(" ", "") or w in t for w in words) for t in titles)
 
 
-def pick_from_bank(site: str, titles: List[str]) -> Optional[Dict[str, Any]]:
-    """주제 은행에서 오늘 주제를 고른다. 철이 된 주제 > 가장 오래 안 쓴 분야의 검색량 큰 주제 순서."""
+def pick_from_bank(site: str, titles: List[str], covered: Optional[Any] = None) -> Optional[Dict[str, Any]]:
+    """주제 은행에서 오늘 주제를 고른다. 철이 된 주제 > 가장 오래 안 쓴 분야의 검색량 큰 주제 순서.
+
+    covered(keyword): 이미 다룬 제도인지 알려 주는 함수(topic_gate). 주면 낱말 비교 대신 이것을 쓴다."""
     from topic_bank import groups
 
     bank = groups(site)
@@ -438,7 +455,7 @@ def pick_from_bank(site: str, titles: List[str]) -> Optional[Dict[str, Any]]:
         for kw, vol, months in g["items"]:  # type: ignore[union-attr]
             if months and month not in months:
                 continue
-            if _bank_used(site, kw, titles):
+            if covered(kw) if covered else _bank_used(site, kw, titles):
                 continue
             avail.append({"keyword": kw, "group": group, "wp": g["wp"], "volume": vol, "seasonal": bool(months)})
     if not avail:
@@ -535,6 +552,19 @@ class NoFreshTopic(Exception):
     """쿨다운 안에 쓰지 않은 주제도, 쓰지 않은 세부 질문도 없을 때: 이전 글과 비슷한 글을 쓰지 않고 오늘은 건너뛴다."""
 
 
+def _headings(site: str, post_id: int) -> List[str]:
+    """고칠 글의 h2 소제목(내용이 빠지지 않게 프롬프트에 넣는다)."""
+    import re
+
+    from config import settings
+    from utils.http import safe_get
+
+    resp = safe_get(f"{settings.sites[site].wp_url.rstrip('/')}/wp-json/wp/v2/posts/{post_id}", params={"_fields": "content"}, timeout=20)
+    if resp is None or resp.status_code != 200:
+        return []
+    return [_strip(h)[:40] for h in re.findall(r"<h2[^>]*>(.*?)</h2>", resp.json()["content"]["rendered"], re.S)][:14]
+
+
 def plan_topic(
     site: str,
     seeds: List[str],
@@ -543,54 +573,64 @@ def plan_topic(
     forced_keyword: Optional[str] = None,
     unverified_seeds: Optional[set] = None,
     cooldown_titles: Optional[List[str]] = None,
+    published: Optional[Dict[str, List[Dict[str, Any]]]] = None,
 ) -> Dict[str, Any]:
-    """오늘 글의 키워드·유형·프롬프트 블록·어울리는 구조 목록을 정한다.
+    """오늘 글의 키워드·유형·프롬프트 블록·어울리는 구조 목록을 정한다. 새로운 내용이 없으면 NoFreshTopic.
 
-    cooldown_titles: 90일치 발행 제목(중복 회피용). 없으면 recent_titles로 대신한다.
+    cooldown_titles는 예전 호출부와 맞추려고 남겨 둔 자리다(이제 published의 전체 글과 비교한다).
+    published: {사이트: [{id,title,link,date_gmt}]}. 없으면 세 안내소에서 직접 읽는다(시험할 때만 넣는다).
     """
-    history = _load_history(site)
-    titles90 = cooldown_titles if cooldown_titles is not None else recent_titles
-    priority_pick = "" if forced_keyword else pick_priority(site, history, titles90)
-    refresh_pick = "" if (forced_keyword or priority_pick) else pick_refresh(site)  # 정책 기준이 바뀐 제도: 쿨다운 무시하고 다시 쓴다
+    import topic_gate
+
+    published = published if published is not None else ({} if forced_keyword else topic_gate.all_published())
+    own = published.get(site, [])
+    everything = [p for posts in published.values() for p in posts]
+    titles = [p["title"] for p in everything]
+    used = [str(e.get("keyword", "")) for e in _load_log(site)]  # 합쳐서 내린 글의 주제도 기록에는 남아 있다
+
+    def covered(keyword: str) -> bool:
+        return topic_gate.already_covered(keyword, titles) or any(topic_gate.core(keyword) == topic_gate.core(u) for u in used if u)
+
+    refresh_pick, target = "", None
+    if not forced_keyword:
+        refresh_pick = pick_refresh(site)  # 정책 기준이 바뀐 제도: 이미 있는 글을 같은 주소에서 고친다
+        target = topic_gate.existing_post(refresh_pick, own) if refresh_pick else None
+        if refresh_pick and not target and covered(refresh_pick):
+            _consume_refresh(site, refresh_pick)  # 다른 안내소가 다루는 제도라 여기서는 고칠 글이 없다
+            refresh_pick = ""
+
+    priority_pick, bank_pick, news = "", None, None
+    if not (forced_keyword or refresh_pick):
+        wait = topic_gate.MIN_DAYS - topic_gate.days_since_last(own)
+        if wait > 0.1:
+            raise NoFreshTopic(f"[Site {site}] 마지막 새 글을 쓴 지 {topic_gate.MIN_DAYS}일이 지나지 않아 쉽니다(약 {wait:.0f}일 남음).")
+        bank_pick = pick_from_bank(site, [], covered)
+        if bank_pick:
+            logger.info("[Site %s] 주제 은행에서 선정: %s (%s, 월 검색 %s)", site, bank_pick["keyword"], bank_pick["group"], bank_pick["volume"])
+        else:
+            priority_pick = next((kw for kw in PRIORITY_TOPICS.get(site, []) if not covered(kw)), "")
+            if not priority_pick:
+                fresh = [s for s in seeds if not covered(s)]
+                news = find_news_for_site(fresh, briefings)
+                if not news and fresh:
+                    priority_pick = pick_keyword(site, fresh, recent_titles)
+        if not (bank_pick or priority_pick or news):
+            raise NoFreshTopic(f"[Site {site}] 아직 다루지 않은 새 주제가 없어 쉽니다.")
     priority = priority_pick or refresh_pick
-    bank_pick = None if (forced_keyword or priority) else pick_from_bank(site, titles90)
-    if bank_pick:
-        logger.info("[Site %s] 주제 은행에서 선정: %s (%s, 월 검색 %s)", site, bank_pick["keyword"], bank_pick["group"], bank_pick["volume"])
-    news = None if (forced_keyword or priority or bank_pick) else find_news_for_site(seeds, briefings)
-    if news:
-        families = {family_of(k) for k in history["keywords"][-_AVOID_RECENT_FAMILIES:]}
-        if family_of(news["keyword"]) in families or _title_distance(news["keyword"], recent_titles[:_AVOID_RECENT_FAMILIES]) == 0:
-            news = None
 
     chosen = forced_keyword or priority or (bank_pick["keyword"] if bank_pick else "")
-    if chosen in FOOD_TOPICS:
-        allowed = _FOOD_TYPES
-    elif "계산" in chosen or "실수령액" in chosen:
-        allowed = ["case_calc", "choose", "checklist"]
+    keyword = chosen or news["keyword"]  # type: ignore[index]
+    if target:
+        content_type = "update"
+    elif news:
+        content_type = "news_hook"
+    elif keyword in FOOD_TOPICS:
+        content_type = "food_guide"
     else:
-        allowed = _PRIORITY_TYPES if (priority or bank_pick) else None
-    content_type = pick_content_type(site, news_available=news is not None, allowed=allowed)
-    if content_type != "news_hook":
-        news = None
+        content_type = "guide"
     subtopic = ""
-    if forced_keyword or priority or bank_pick or news:
-        keyword = forced_keyword or priority or (bank_pick["keyword"] if bank_pick else "") or news["keyword"]  # type: ignore[index]
-    else:
-        fresh = [s for s in seeds if not in_cooldown(site, s, history["keywords"], titles90)]
-        if fresh:
-            keyword = pick_keyword(site, fresh, recent_titles)
-        else:
-            keyword, subtopic = pick_subtopic(site, seeds, history, recent_titles, titles90)
-            if keyword:
-                logger.info("[Site %s] 새 주제가 쿨다운 중이라 세부 주제로 작성: %s / %s", site, keyword, subtopic)
-                if content_type not in _SUBTOPIC_TYPES:
-                    content_type = pick_content_type(site, news_available=False, allowed=_SUBTOPIC_TYPES)
-            elif os.environ.get("ALLOW_REPEAT_TOPIC", "0") == "1":
-                keyword = pick_keyword(site, seeds, recent_titles)  # (옵션) 예전 방식: 가장 오래된 주제를 다시 쓴다
-            else:
-                raise NoFreshTopic(f"[Site {site}] 새 주제와 세부 질문이 모두 최근 글과 겹쳐 오늘 글은 건너뜁니다.")
     if priority:
-        logger.info("[Site %s] %s 주제 큐에서 선정: %s", site, "정책 변경 재작성" if refresh_pick else "우선", priority)
+        logger.info("[Site %s] %s 주제 큐에서 선정: %s", site, "정책 변경" if refresh_pick else "우선", priority)
 
     spec = CONTENT_TYPES[content_type]
     block = ""
@@ -620,13 +660,14 @@ def plan_topic(
             "뉴스에 적힌 사실만 쓰고, 적혀 있지 않은 금액·일정·대상은 지어내지 마세요.\n\n"
         )
 
-    if refresh_pick:
+    if target:
         block += (
-            "[이번 글을 다시 쓰는 이유 - 정책 변경]\n"
-            f"'{keyword}'는 이미 글을 쓴 제도인데 기준·금액·일정이 바뀌어 다시 씁니다. 이전 글과 같은 개요를 반복하지 말고 "
-            "'무엇이 달라졌는지'(바뀐 점, 바뀌기 전과 후, 해당·비해당 대상)를 중심에 두세요. 달라진 내용은 검증된 사실 메모와 "
-            "공식 자료에 있는 것만 쓰고, 확인되지 않은 변경은 지어내지 마세요.\n\n"
+            "[이번 글은 이미 있는 글을 고치는 작업입니다]\n"
+            f"- 고칠 글: {target['title']} ({target['link']}). 같은 주소에서 내용이 통째로 바뀌므로 빠진 내용 없이 전체 안내로 쓰세요.\n"
+            f"- 지금 글의 소제목: {' / '.join(_headings(site, target['id'])) or '(확인 실패)'}. 여전히 맞는 내용은 모두 유지하세요.\n"
+            "- 기준이 바뀐 부분은 검증된 사실 메모와 공식 자료에 있는 것만 쓰고, 확인되지 않은 변경은 지어내지 마세요.\n\n"
         )
+    block += topic_gate.gov24_block(keyword)
     if subtopic:
         block += (
             "[이번 글의 세부 주제]\n"
@@ -661,4 +702,5 @@ def plan_topic(
         "block": block,
         "layouts": spec["layouts"],
         "wp_category": (bank_pick or {}).get("wp") or "",
+        "update_post": {"id": target["id"], "title": target["title"], "link": target["link"]} if target else None,
     }

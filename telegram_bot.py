@@ -138,7 +138,7 @@ def format_approval_card(site: str, draft: Dict[str, Any]) -> Tuple[str, Any]:
 
     timeout_h = settings.auto_publish_timeout_hours
     text = (
-        f"{badge}\n"
+        f"{badge}" + (" · 기존 글 고치기(새 글 아님)" if draft.get("update_post") else "") + "\n"
         f"<b>{title}</b>\n\n"
         f"{summary}\n\n"
         f"롱테일 키워드: {', '.join(draft.get('longtail_keywords', [])[:5])}\n\n"
@@ -333,7 +333,8 @@ async def _publish_stage(approval_id: str) -> None:
 
     wp = WordPressClient(site)
     html = draft.get("html_content", "")
-    draft_post = wp.create_draft_post(
+    target = draft.get("update_post") or None  # 정책이 바뀐 제도: 새 글을 만들지 않고 이미 있는 글을 같은 주소에서 고친다
+    draft_post = {"id": target["id"]} if target else wp.create_draft_post(
         draft.get("title", ""),
         html,
         category=draft.get("category"),
@@ -353,7 +354,8 @@ async def _publish_stage(approval_id: str) -> None:
     html = inject_calculator(html, draft.get("calculator_type"))
     html = inject_affiliate_slots(html, post_id, site, draft.get("keyword", ""))
 
-    published = wp.update_post(post_id, content=html, status="publish")
+    extra = {"title": draft.get("title", ""), "excerpt": draft.get("fact_summary", "")} if target else {}
+    published = wp.update_post(post_id, content=html, status="publish", **extra)  # 예전 본문은 워드프레스 글 수정 기록에 남는다
     if published is None:
         await bot.send_message(
             chat_id=settings.telegram_admin_chat_id,

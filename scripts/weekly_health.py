@@ -127,11 +127,14 @@ def check_wordpress() -> None:
         ps = get(f"https://{h}.dailyfixpoint.com/wp-json/wp/v2/posts", params={"per_page": 10, "_fields": "date_gmt"}).json()
         dates = [dt.datetime.fromisoformat(p["date_gmt"]).replace(tzinfo=dt.timezone.utc) for p in ps]
         week = sum(1 for d in dates if (NOW - d).days < 7)
-        hrs = hours_since(dates[0]) if dates else 999
-        if hrs > 48:
-            add("bad", "자동 글", f"{name} 안내소: 마지막 글이 {int(hrs // 24)}일 전")
+        # 새 글은 새로운 내용이 있을 때만 쓴다(2026-12-17). 쉬는 것은 정상이고, 너무 자주 나가는 것이 문제다.
+        # 자동 글 프로그램이 살아 있는지는 매일 22:30 허브 빌드 시각으로 확인한다(check_hub).
+        if week > 2:
+            add("bad", "자동 글", f"{name} 안내소: 최근 7일에 {week}편 나감(새 내용이 있을 때만 쓰는 규칙 확인 필요)")
+        elif dates:
+            add("ok", "자동 글", f"{name} 안내소: 최근 7일 {week}편(마지막 글 {(NOW - dates[0]).days}일 전, 새 내용이 없으면 쉼)")
         else:
-            add("ok", "자동 글", f"{name} 안내소: 최근 7일 {week}편")
+            add("bad", "자동 글", f"{name} 안내소: 글 목록이 비어 있음")
 
 
 @guard("허브")

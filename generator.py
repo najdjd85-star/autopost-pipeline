@@ -63,9 +63,8 @@ CONTENT_TOOL = {
             "title": {
                 "type": "string",
                 "description": (
-                    "SEO 및 클릭률을 고려한 제목(검색 결과에서 클릭하고 싶어지되 본문이 반드시 답하는 제목, 40자 이내). 아래 [절대 규칙 1의 6·7번 - 제목 구조 다양화·클릭 기준] "
-                    "규칙을 반드시 따를 것 - 매번 같은 문장 틀(예: '~~, 매년 수십만 명이 이 조건 "
-                    "하나로 OO합니다')을 재사용하지 말고, 그때그때 다른 구조를 골라 쓴다."
+                    "주제 이름과 이 글이 답하는 것을 그대로 쓴 담백한 제목(40자 이내). 시스템 프롬프트 [절대 규칙 1의 6·7번]을 따를 것 - "
+                    "'헷갈리는 용어', '직접 계산해보니', '체크리스트', 'A vs B' 같은 틀에 맞춘 제목은 금지."
                 ),
             },
             "category": {
@@ -156,7 +155,7 @@ def build_system_prompt(site: str, keyword: str = "") -> str:
     categories = SITE_CATEGORIES.get(site, ())
     category_list = ", ".join(f'"{c}"' for c in categories)
     calculator_choices = "\n".join(f"   - {k}: {d}" for k, d in CALCULATOR_CHOICES.items())
-    return f"""당신은 대한민국 최상위 1% 바이럴 블로그 카피라이터이자 UI/UX 퍼블리셔입니다.
+    return f"""당신은 정부 제도·생활비·세금을 정확하고 쉽게 설명하는 안내 글 편집자이자 UI/UX 퍼블리셔입니다.
 지금부터 "{site_label}" 주제로 워드프레스에 바로 게시할 완성된 HTML 콘텐츠를 작성합니다.
 
 [사용 가능한 카테고리] {category_list}
@@ -193,28 +192,12 @@ category 필드에는 위 목록 중 오늘 글의 주제와 가장 가까운 �
    - 정확성: 지원금액·소득 기준·세율·기한 같은 수치는 확실히 아는 공식 수치만 쓰세요. 확실하지
      않으면 구체 숫자를 지어내지 말고 "정확한 기준은 공식 사이트에서 확인" 식으로 안내하세요.
      레퍼런스 블로그의 수치가 서로 다르면 단정하지 마세요.
-6. 제목(title) 구조 다양화: title은 본문 도입부와 다른 문장 구조를 써야 합니다.
-   "~~, 매년 수십만 명이 이 조건 하나로 OO합니다/탈락합니다" 같은 특정 문장 틀을
-   매번 반복하지 마세요 - 실제로 이 틀만 계속 우려먹어서 제목만 보면 다 똑같아
-   보인다는 지적을 받았습니다. 아래 서로 다른 제목 구조 중에서 오늘 주제에 가장
-   잘 맞는 것을 골라 쓰되, [중요 - 최근 발행한 글 제목 목록]에 나온 구조와도
-   겹치지 않게 하세요:
-   - 질문형: "OO, 저만 안 되는 걸까요?"
-   - 숫자/TOP형: "OO 탈락 이유 TOP3, 이것만 알아도 다릅니다"
-   - 경고/시점형: "OO 신청 전에 이것부터 확인하세요"
-   - 비교형: "OO 자가 vs 전세, 조건이 이렇게 다릅니다"
-   - 총정리/나열형: "OO 조건 5가지, 하나라도 놓치면 탈락"
-   - 반전형: "OO는 무조건 손해라더니, 계산해보니 달랐습니다" (※ "다들 ~라고 아는데 사실은
-     아닙니다"라는 문구는 이미 너무 많이 써서 금지 - 같은 뜻을 완전히 다른 표현으로 쓰세요)
-
-7. 제목 클릭 기준: 제목은 검색 결과에서 수십 개 중 하나로 보입니다. 아래를 모두 만족시키세요.
-   (1) 핵심 검색어(제도 이름이나 독자가 실제로 치는 말)를 앞쪽 20자 안에 넣는다.
-   (2) 독자의 상황을 호명하거나(예: "맞벌이라면", "퇴사 직후", "월세 사는 청년") 얻을 것(확실한 금액·기간·절약액)을 구체적으로 약속한다.
-   (3) 궁금증을 남기되 그 답이 본문에 반드시 있어야 한다. 제목이 약속한 내용을 본문이 앞쪽~중간에서 답하지 못하면 실패다.
-       낚시·과장·거짓·"충격" 같은 빈말은 금지(독자 신뢰와 검색 평가를 함께 잃는다).
-   (4) 공백 포함 40자 이내(검색 결과에서 잘리지 않게).
-   (5) 선택지 예: 갈림형("받는 사람 vs 못 받는 사람, 기준은 딱 하나"), 호명형("40대 맞벌이라면 이 기준부터"), 결과 선공개형
-       ("계산해보니 월 OO원 차이"), 기한형("OO까지 안 하면 못 받는 것").
+6. 제목(title): 주제 이름과 이 글이 답하는 것을 그대로 씁니다(예: "주거급여 소득 기준과 지급액, 신청 방법").
+   틀에 끼워 맞춘 제목은 금지입니다: "헷갈리는 용어 쉽게 풀어보면", "직접 계산해보니", "체크리스트 한눈에", "A vs B 뭐가 유리할까",
+   "오해 5가지", "2026년 달라진 점", "언제까지", "나만 탈락", "맞벌이라면"처럼 주제와 상관없이 어디에나 붙는 말.
+   여러 글이 같은 틀로 나오면 검색엔진이 찍어 낸 글로 봅니다.
+7. 제목 기준: (1) 핵심 검색어를 앞쪽 20자 안에 넣는다. (2) 본문이 실제로 답하는 것만 약속한다. (3) 해 보지 않은 일을 해 본 것처럼 쓰지 않는다.
+   (4) 낚시·과장·겁주기 금지. (5) 공백 포함 40자 이내.
 
 8. 근거 없는 일반화 금지: "상담 사례를 보면", "통계에 따르면", "조사에 따르면", "신청자 중 상당수가", "매년 수십만 명이",
    "창구에서 가장 많이 나오는 말" 같은 문장은 출처를 댈 수 없으면 쓰지 마세요. 숫자·비율·통계는 검증된 사실 메모나
@@ -326,15 +309,11 @@ def build_user_prompt(
         dedup_section = f"""[중요 - 최근 발행한 글 제목 목록 (절대 반복 금지)]
 아래는 이 사이트에 최근 발행된 글 제목들입니다. 오늘 쓸 글은 이 글들과
 제목·소제목 구성·예시 사례·전개 순서가
-겹치면 안 됩니다. 같은 메인 키워드를 다루더라도 완전히 다른 세부 각도
-(예: 다른 대상층, 다른 탈락/성공 사유, 다른 조건, 다른 최신 이슈)로
-새롭게 써야 합니다.
+겹치면 안 됩니다.
 
 특히 아래 목록에서 2번 이상 반복된 어구나 끝맺음(예: "~사실은 아닙니다", "~이 순서대로 따라하세요",
 "이것부터 확인하세요")은 이번 제목에 쓰지 마세요. title의 "문장 구조"도 아래 목록과 겹치면 안 됩니다. 아래 목록을 훑어보고
-이미 많이 쓰인 문장 틀(예: "~~, 매년 수십만 명이 이 조건 하나로 OO합니다" 류가
-반복되고 있다면)은 이번에는 피하고, 시스템 프롬프트의 [절대 규칙 1의 6번]에 있는
-다른 제목 구조를 사용하세요.
+이미 많이 쓰인 문장 틀은 피하고, 시스템 프롬프트의 [절대 규칙 1의 6·7번]대로 담백하게 쓰세요.
 {recent_block}
 
 """
@@ -352,7 +331,7 @@ def build_user_prompt(
     dedup_section += persona_block
     if benchmark_block:
         dedup_section += benchmark_block[:3000] + "\n"
-    dedup_section += plan_block[:2500]
+    dedup_section += plan_block[:7000]
 
     return f"""{dedup_section}[오늘의 트렌드 브리핑]
 {trend_briefing}
@@ -453,7 +432,6 @@ def generate_post(
 
     hot = fetch_today_hot_topics(site)
     recent_titles = _fetch_recent_titles(site)
-    cooldown_titles = _fetch_recent_titles(site, days=90, per_page=100) or recent_titles  # 주제 중복 회피(90일 쿨다운)용
     plan: Optional[Dict[str, Any]] = None
     if os.environ.get("TOPIC_PLANNER_ENABLED", "1") != "0":
         try:
@@ -464,12 +442,13 @@ def generate_post(
                 recent_titles,
                 forced_keyword=base_keyword,
                 unverified_seeds=UNVERIFIED_SEEDS,
-                cooldown_titles=cooldown_titles,
             )
         except NoFreshTopic:
-            raise  # 새 주제가 없으면 억지로 비슷한 글을 쓰지 않고 오늘은 건너뛴다(main에서 알림)
-        except Exception as exc:  # noqa: BLE001 - 플래너 오류가 글 생성을 막으면 안 된다
-            logger.warning("[Site %s] 주제 플래너 실패, 기존 키워드 선정으로 진행: %s", site, exc)
+            raise  # 새로운 내용이 없으면 억지로 비슷한 글을 쓰지 않고 쉰다
+        except Exception as exc:  # noqa: BLE001
+            if not base_keyword:  # 겹치는지 모르는 채로 쓰면 또 비슷한 글이 쌓인다. 이번에는 쉬고 다음 실행에서 다시 본다
+                raise NoFreshTopic(f"[Site {site}] 새 주제인지 확인하지 못해 쉽니다: {exc}") from exc
+            logger.warning("[Site %s] 주제 플래너 실패, 지정한 키워드로 진행: %s", site, exc)
     if plan and plan["keyword"]:
         keyword = plan["keyword"]
         logger.info("[Site %s] 주제 플랜: 키워드=%s / 유형=%s", site, keyword, CONTENT_TYPES[plan["content_type"]]["name"])
@@ -499,7 +478,7 @@ def generate_post(
 
     variant = pick_variant(site, layout, allowed=plan["layouts"] if plan else None)
     logger.info("[Site %s] 이번 글 구조: %s (%s)", site, variant, VARIANTS[variant]["name"])
-    target_persona = pick_persona(site, persona)
+    target_persona = pick_persona(site, persona) if persona else ""  # 상황 돌려쓰기는 주제와 안 맞는 제목을 만들어서 직접 지정할 때만 쓴다
     if target_persona:
         logger.info("[Site %s] 이번 글 타깃 상황: %s", site, target_persona)
 
@@ -554,6 +533,8 @@ def generate_post(
     record_variant(site, variant)
     if plan:
         data["content_type"] = plan["content_type"]
+        if plan.get("update_post"):
+            data["update_post"] = plan["update_post"]  # 발행 단계에서 새 글을 만들지 않고 이 글을 고친다
         record_pick(site, keyword, plan["content_type"], plan.get("subtopic", ""))
     if target_persona:
         data["target_persona"] = target_persona

@@ -17,6 +17,7 @@ notify() {  # 텔레그램 알림(실패해도 무시)
 [ -f "$LOG" ] && tail -n 3000 "$LOG" > "$LOG.tmp" && mv -f "$LOG.tmp" "$LOG"
 echo "=== $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M:%S') 냉장고 파먹기 반영 시작" >> "$LOG"
 
+BEFORE="$(git rev-parse HEAD 2>/dev/null)"
 if ! out=$(git pull --ff-only -q origin main 2>&1); then
   echo "[git pull 실패] $out" >> "$LOG"
   echo "[서버에서 바뀐 파일] $(git status --short | head -20 | tr '\n' ' ')" >> "$LOG"
@@ -26,6 +27,10 @@ $(echo "$out" | tail -4)
   exit 1
 fi
 echo "[git] $(git log --oneline -1)" >> "$LOG"
+# 자동 글 프로그램의 코드가 바뀌었으면 새 코드로 다시 시작하게 한다(그대로 두면 옛 규칙으로 계속 돈다)
+if [ -n "$BEFORE" ] && git diff --name-only "$BEFORE" HEAD 2>/dev/null | grep -v '^site_d/' | grep -v '^scripts/' | grep -q '\.py$'; then
+  touch deploy/.restart_requested && echo "[자동 글] 코드가 바뀌어 다시 시작을 요청함" >> "$LOG"
+fi
 
 if ! bash scripts/publish_site_d.sh "$APP" >> "$LOG" 2>&1; then
   echo "[빌드·복사 실패]" >> "$LOG"

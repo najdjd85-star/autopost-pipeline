@@ -1202,7 +1202,7 @@ JS_UI = {
 }
 
 ACTIVE: list = ["ko"]       # 이번에 만드는 언어들(번역 파일이 있는 언어만)
-INDEXABLE: list = ["ko"]    # 검색엔진에 알리는 언어(SITE_D_NOINDEX_EN=1 이면 영어는 뺀다)
+INDEXABLE: list = ["ko"]    # 검색엔진에 알리는 언어(영어는 SITE_D_INDEX_EN=1 일 때만 넣는다)
 LANG_PFX = {c[0]: c[3] for c in i18n.LANGS}
 LANG_NAME = {c[0]: c[1] for c in i18n.LANGS}
 HREFLANG = {c[0]: c[2] for c in i18n.LANGS}
@@ -1447,7 +1447,9 @@ def main() -> None:
     aff, tools = load_affiliate_all()
     photos = load_photos()
     ACTIVE = active_langs()
-    INDEXABLE = [c for c in ACTIVE if c == "ko" or os.environ.get("SITE_D_NOINDEX_" + c.upper()) != "1"]
+    # 번역 쪽(영어 832쪽)은 당분간 검색에서 뺀다(2026-12-17): 새 도메인에 기계 번역 쪽이 한꺼번에 올라가 사이트 평가를 떨어뜨릴 수 있다.
+    # 사람은 그대로 볼 수 있다. 다시 검색에 넣으려면 SITE_D_INDEX_EN=1 로 빌드한다.
+    INDEXABLE = [c for c in ACTIVE if c == "ko" or os.environ.get("SITE_D_INDEX_" + c.upper()) == "1"]
     if DIST.exists():
         shutil.rmtree(DIST)
     (DIST / "assets").mkdir(parents=True)
