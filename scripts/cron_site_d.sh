@@ -17,6 +17,15 @@ notify() {  # 텔레그램 알림(실패해도 무시)
 [ -f "$LOG" ] && tail -n 3000 "$LOG" > "$LOG.tmp" && mv -f "$LOG.tmp" "$LOG"
 echo "=== $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M:%S') 냉장고 파먹기 반영 시작" >> "$LOG"
 
+# 서버 저장 공간 점검: 90% 이상이면 수요일마다, 97% 이상이면 매일 알린다(가득 차면 글 발행과 사이트 반영이 모두 멈춘다)
+USED="$(df -P "$HOME" 2>/dev/null | awk 'NR==2 {gsub("%","",$5); print $5}')"
+if [[ "$USED" =~ ^[0-9]+$ ]]; then
+  echo "[저장 공간] ${USED}% 사용 중" >> "$LOG"
+  if [ "$USED" -ge 97 ] || { [ "$USED" -ge 90 ] && [ "$(TZ=Asia/Seoul date +%u)" = 3 ]; }; then
+    notify "⚠️ 서버 저장 공간이 ${USED}% 찼습니다. 가득 차면 자동 글과 사이트 반영이 멈춥니다. 오래된 기록과 백업을 정리해야 합니다."
+  fi
+fi
+
 BEFORE="$(git rev-parse HEAD 2>/dev/null)"
 if ! out=$(git pull --ff-only -q origin main 2>&1); then
   echo "[git pull 실패] $out" >> "$LOG"
