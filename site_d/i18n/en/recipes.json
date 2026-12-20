@@ -4711,6 +4711,24 @@
    "Spread the filling thinly so it cooks all the way through."
   ]
  },
+ "gochujang-myeolchi-bokkeum": {
+  "desc": "Stir-fried in a sweet and spicy sauce, this makes a wonderful side dish for rice.",
+  "h": "36f51085eb",
+  "name": "Stir-Fried Anchovies in Gochujang Sauce (Gochujang Myeolchi Bokkeum)",
+  "steps": [
+   "Put anchovy in a dry, unheated pan and stir-fry over low heat for 3 minutes to remove fishy smells and moisture, then strain through a sieve to shake off the crumbs.",
+   "Slice green onion thinly and set aside.",
+   "Heat cooking oil 1 tbsp in a pan, add minced garlic and sliced green onion, and stir-fry over medium heat for 1 minute to make green onion oil.",
+   "When the green onion oil releases, reduce the heat to low, add gochujang, sugar, and oligosaccharide syrup, and stir-fry bubbling for 1 minute while mixing well to make the sauce.",
+   "Add the stir-fried anchovy and stir-fry over low heat for 2 minutes so the sauce coats evenly.",
+   "Turn off the heat, add sesame oil and sesame seeds, and finish."
+  ],
+  "tips": [
+   "Stir-frying the anchovy in a dry pan beforehand eliminates any off-odors and brings out a crispy texture.",
+   "When stir-frying the sauce, if the heat is too high it may burn, so be sure to cook over low heat.",
+   "After cooling completely, store in an airtight container in the refrigerator to keep them crispy for a long time."
+  ]
+ },
  "gochujapchae": {
   "desc": "Bell pepper and pork stir-fried over high heat.",
   "h": "e3f3f82a2b",
@@ -10811,6 +10829,25 @@
   "tips": [
    "If the heat is too high, only the outside will burn. Pan-fry slowly over medium-low heat.",
    "Eating it with rice and eggs makes a simple meal."
+  ]
+ },
+ "spam-kimchi-bokkeumbap": {
+  "desc": "A hearty fried rice that everyone loves, stir-fried with well-fermented kimchi and salty Spam.",
+  "h": "6442603ae5",
+  "name": "Spam Kimchi Fried Rice (Spam Kimchi Bokkeumbap)",
+  "steps": [
+   "Cut Spam 200g into 0.8 cm thick cubes, and chop kimchi 300g finely into 1 cm widths. Slice green onion 1 thinly into 0.5 cm thickness.",
+   "Heat cooking oil 1 tbsp (15 ml) in a heated pan, add minced garlic 1 tbsp (10g) and sliced green onion, and stir-fry over medium heat for 2 minutes to release the aroma.",
+   "Once the green onion aroma rises, add the cubed Spam and stir-fry over medium heat for 3 minutes until golden brown.",
+   "When the Spam surface becomes crispy, add the chopped kimchi and sugar 0.5 tbsp (6g), and stir-fry over medium heat for 3 minutes until the kimchi becomes translucent.",
+   "Push the ingredients to one side of the pan, pour soy sauce 1 tbsp (17g) into the empty space to let it bubble for 5 seconds, then mix it evenly with all the ingredients.",
+   "Reduce the heat to low, add cooked rice 2 bowls (about 400g), and stir-fry evenly for 2 minutes using the edge of a spatula as if cutting through the grains.",
+   "Once the seasoning coats the rice grains evenly, turn off the heat, drizzle with sesame oil 1 tbsp (13g) and mix, then top with an egg and sesame seeds to taste."
+  ],
+  "tips": [
+   "If the kimchi is too sour, adding another 0.5 tbsp of sugar will smoothly soften the sourness.",
+   "Simmering the soy sauce as if slightly scorching it at the bottom of the pan before stir-frying will further enhance the smoky flavor and umami.",
+   "Using cold leftover rice that has cooled down slightly rather than warm rice prevents the grains from clumping and results in a nice, separated texture."
   ]
  },
  "spam-mayo-bowl": {
