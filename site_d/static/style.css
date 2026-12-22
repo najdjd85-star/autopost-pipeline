@@ -728,3 +728,14 @@ p.hm-sub{margin:6px 0 0}
 .hm-cardsum{margin:0 0 2px;font-size:16px;font-weight:800;letter-spacing:-.02em}
 .hm-card .hm-mc{background:var(--bg)}
 .hm-card .hm-list .hm-row:last-child{border-bottom:0}
+/* 가계부 탭 줄(한국어): 입력 아래, 스크롤하면 위에 붙음. 탭마다 보이는 부분은 main[data-tab] 으로 */
+.hb-tabs{position:sticky;top:58px;z-index:15;display:flex;gap:4px;margin:18px -4px 12px;padding:6px 4px;background:color-mix(in srgb,var(--bg) 94%,transparent);backdrop-filter:blur(8px)}
+.hb-tabs .segb{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:1px;padding:7px 2px 6px;font-size:13px;border-radius:12px;border:1px solid var(--line);background:var(--card)}
+.hb-tabs .segb.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.hb-ti{font-size:18px;line-height:1.1}.hb-tl{font-weight:700;white-space:nowrap}
+.hb.tabbed .hb-sum{margin-bottom:12px}
+.hb.tabbed:not([data-tab=all]):not([data-tab=out]) .hb-sum{display:none}
+.hb.tabbed:not([data-tab=out]) #hb-catsec,.hb.tabbed:not([data-tab=out]) #hb-recs{display:none}
+.hb.tabbed[data-tab=out] #hb-more{display:none}
+.hm-barout i{background:var(--accent)}
+@media (max-width:760px){.hb-tabs{top:0}}

@@ -70,14 +70,29 @@
   };
 
   // ---- 틀 ----
+  // 화면 순서(한국어): 입력(말로 하기·직접 입력) → 탭 줄(스크롤해도 위에 붙음) → 탭 내용
+  // 탭: 한눈에(예산+요약 카드) · 지출(예산+분류별+기록) · 수입 · 납부 · 자산. 보이기/숨기기는 main[data-tab] 과 CSS 로 한다
   box.textContent = "";
-  var tabs = el("div", "seg hm-tabs"); tabs.setAttribute("role", "group"); tabs.setAttribute("aria-label", "수입·납부·자산");
-  [["all", "📋 한눈에"], ["in", "💵 수입"], ["bill", "🧾 납부"], ["asset", "🏦 자산"]].forEach(function (x) {
-    var b = btn("segb", x[1], function () { tab = x[0]; formOpen = ""; payOpen = ""; editAsset = false; draw(); });
+  var main = box.closest("main"), sumSec = main && main.querySelector(".hb-sum"), catSec = document.getElementById("hb-catsec");
+  var tabs = el("div", "hm-tabs hb-tabs"); tabs.setAttribute("role", "group"); tabs.setAttribute("aria-label", "가계부 보기");
+  var anchor = el("div", "hb-tabanchor");
+  [["all", "📋", "한눈에"], ["out", "💸", "지출"], ["in", "💵", "수입"], ["bill", "🧾", "납부"], ["asset", "🏦", "자산"]].forEach(function (x) {
+    var b = btn("segb", null, function () {
+      tab = x[0]; formOpen = ""; payOpen = ""; editAsset = false; draw();
+      var y = anchor.getBoundingClientRect().top + window.scrollY;   // 아래로 내려 와 있었으면 탭 바로 아래부터 보이게
+      if (window.scrollY > y) { window.scrollTo(0, y); }
+    });
+    b.appendChild(el("span", "hb-ti", x[1])); b.appendChild(el("span", "hb-tl", x[2]));
     b.setAttribute("data-k", x[0]); tabs.appendChild(b);
   });
   var panel = el("div", "hm-panel");
-  box.appendChild(tabs); box.appendChild(panel);
+  box.appendChild(panel);
+  if (main && sumSec && catSec) {
+    main.classList.add("tabbed");
+    catSec.parentNode.insertBefore(anchor, catSec);
+    catSec.parentNode.insertBefore(tabs, catSec);
+    catSec.parentNode.insertBefore(sumSec, catSec);   // 예산 카드는 탭 아래(한눈에·지출)로
+  }
 
   function metric(label, val, cls) { var d = el("div", "hm-mc"); d.appendChild(el("small", null, label)); d.appendChild(el("b", cls || null, val)); return d; }
   function h3(t) { return el("h3", "hm-h", t); }
@@ -257,14 +272,28 @@
   function card(title, k, fill) {
     var c = el("section", "hm-card"), hd = el("div", "hm-cardh");
     hd.appendChild(el("b", null, title));
-    hd.appendChild(btn("hm-detail", "자세히 ›", function () { tab = k; formOpen = ""; payOpen = ""; editAsset = false; draw(); }));
+    hd.appendChild(btn("hm-detail", "자세히 ›", function () { tabs.querySelector("[data-k=" + k + "]").click(); }));
     c.appendChild(hd);
     var outer = panel; panel = c; fill(); panel = outer;
     panel.appendChild(c);
   }
   function drawOverview() {
     var P = X.cur(), rows = rowsIn(P), inc = sum(rows, "in"), out = sum(rows, "out"), left = inc - out;
-    card("💵 수입 · " + X.periodLabel(P), "in", function () {
+    card("💸 지출 · " + X.periodLabel(P), "out", function () {
+      var by = {};
+      rows.forEach(function (r) { if (r.t !== "in") { by[r.c] = (by[r.c] || 0) + r.a; } });
+      var ks = Object.keys(by).sort(function (a, b) { return by[b] - by[a]; });
+      if (!ks.length) { panel.appendChild(el("p", "hm-sub", "이 기간에 적은 지출이 없어요. 위에 \"점심 9천원\"처럼 적어 보세요.")); return; }
+      panel.appendChild(el("p", "hm-cardsum", "쓴 돈 " + X.won(out)));
+      ks.slice(0, 4).forEach(function (k) {
+        var r = el("div", "hm-row"), l = el("div", "hm-grow");
+        l.appendChild(el("div", null, catName("out", k) || k));
+        var bar = el("div", "hm-bar hm-barout"), fill = el("i"); fill.style.width = Math.max(2, Math.round(by[k] / out * 100)) + "%"; bar.appendChild(fill); l.appendChild(bar);
+        r.appendChild(l); r.appendChild(el("b", "hm-amtv", man(by[k]) + " · " + Math.round(by[k] / out * 100) + "%")); panel.appendChild(r);
+      });
+      if (ks.length > 4) { panel.appendChild(el("p", "hm-sub", "그 밖에 " + (ks.length - 4) + "개 분류 · 자세히 누르면 모두 보여요")); }
+    });
+    card("💵 수입", "in", function () {
       var g = el("div", "hm-grid3");
       g.appendChild(metric("들어온 돈", man(inc)));
       g.appendChild(metric("나간 돈", man(out)));
@@ -406,6 +435,8 @@
     if (!db.assets || !Array.isArray(db.assets.snaps)) { db.assets = { snaps: [] }; }
     Array.prototype.forEach.call(tabs.children, function (b) { var on = b.getAttribute("data-k") === tab; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
     panel.textContent = "";
+    if (main) { main.setAttribute("data-tab", tab); }
+    if (tab === "out") { return; }   // 지출 탭은 ledger.js 가 그리는 예산·분류별·기록을 그대로 보여 준다
     if (tab === "all") { drawOverview(); } else if (tab === "in") { drawIncome(); } else if (tab === "bill") { drawBills(); } else { drawAssets(); }
   }
 
