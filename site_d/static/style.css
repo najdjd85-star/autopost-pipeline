@@ -720,3 +720,11 @@ p.hm-sub{margin:6px 0 0}
 .hm-navb:disabled{opacity:.35;cursor:default}
 .hm-arow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;grid-template-areas:"n k x" "a a x";padding-bottom:8px;border-bottom:1px solid var(--line);margin-bottom:8px}
 .hm-arow>input:first-child{grid-area:n}.hm-arow>select{grid-area:k}.hm-arow>.hm-amt{grid-area:a}.hm-arow>.hm-x{grid-area:x;align-self:center}
+.hm-tabs .segb{padding-left:4px;padding-right:4px;font-size:13.5px}
+.hm-card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 10px}
+.hm-cardh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0 0 8px}
+.hm-cardh b{font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hm-detail{flex:0 0 auto;font-family:inherit;font-size:13px;font-weight:700;color:var(--accent);background:none;border:0;cursor:pointer;padding:4px 0}
+.hm-cardsum{margin:0 0 2px;font-size:16px;font-weight:800;letter-spacing:-.02em}
+.hm-card .hm-mc{background:var(--bg)}
+.hm-card .hm-list .hm-row:last-child{border-bottom:0}

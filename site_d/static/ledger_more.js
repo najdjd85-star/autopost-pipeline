@@ -12,7 +12,7 @@
   if (!db.assets || !Array.isArray(db.assets.snaps)) { db.assets = { snaps: [] }; }
   var OUT = X.cats.out, IN = X.cats["in"];
   var KINDS = [["bank", "🏦", "통장"], ["save", "💰", "적금·예금"], ["invest", "📈", "투자·연금"], ["cash", "💵", "현금"], ["house", "🏠", "보증금·부동산"], ["debt", "🧾", "갚을 돈(카드·대출)"]];
-  var tab = "in", bOff = 0, payOpen = "", formOpen = "", editAsset = false;
+  var tab = "all", bOff = 0, payOpen = "", formOpen = "", editAsset = false;
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text != null) { e.textContent = text; } return e; }
   function btn(cls, text, fn) { var b = el("button", cls, text); b.type = "button"; b.addEventListener("click", fn); return b; }
@@ -72,7 +72,7 @@
   // ---- 틀 ----
   box.textContent = "";
   var tabs = el("div", "seg hm-tabs"); tabs.setAttribute("role", "group"); tabs.setAttribute("aria-label", "수입·납부·자산");
-  [["in", "💵 수입"], ["bill", "🧾 납부"], ["asset", "🏦 자산"]].forEach(function (x) {
+  [["all", "📋 한눈에"], ["in", "💵 수입"], ["bill", "🧾 납부"], ["asset", "🏦 자산"]].forEach(function (x) {
     var b = btn("segb", x[1], function () { tab = x[0]; formOpen = ""; payOpen = ""; editAsset = false; draw(); });
     b.setAttribute("data-k", x[0]); tabs.appendChild(b);
   });
@@ -149,9 +149,13 @@
     if (id && id !== "1") { X.removeIds([id]); }
     delete f.paid[ym]; save(); X.redraw();
   }
-  function drawFixedList(t) {
-    var ym = t === "in" ? ymOf(0) : ymOf(bOff), list = fixedOf(t), today = todayD();
+  function drawFixedList(t, compact) {
+    var ym = t === "in" || compact ? ymOf(0) : ymOf(bOff), list = fixedOf(t), today = todayD();
     var wrap = el("div", "hm-list");
+    if (!list.length && compact) {   // 한눈에: 안내 한 줄과 등록 버튼만
+      wrap.appendChild(btn("hm-addlink", t === "in" ? "+ 월급처럼 매달 들어오는 돈 등록" : "+ 카드값·관리비처럼 매달 내는 돈 등록", function () { tab = t === "in" ? "in" : "bill"; formOpen = "new:" + t; draw(); var n = document.getElementById("hm-fname"); if (n) { n.focus(); } }));
+      panel.appendChild(wrap); return;
+    }
     if (!list.length) {
       wrap.appendChild(note(t === "in" ? "월급처럼 매달 들어오는 돈을 적어 두면 들어올 날을 알려 주고, '받았어요'를 누르면 수입으로 기록해요." : "카드값·관리비·통신비처럼 매달 내는 돈을 한 번 적어 두면, 달마다 냈는지 체크하고 덜 낸 돈을 알려 드려요."));
       var sug = el("div", "hm-chips");
@@ -166,7 +170,7 @@
       var amt = (f.pa && f.pa[ym]) || f.a;
       l.appendChild(el("div", null, f.n));
       l.appendChild(el("div", "hm-sub", dayLabel(f) + " · " + man(amt) + (f.rec ? "" : (t === "in" ? " · 수입으로 안 셈" : " · 지출로 안 셈"))));
-      l.addEventListener("click", function () { formOpen = "edit:" + f.id; payOpen = ""; draw(); });
+      l.addEventListener("click", function () { if (compact) { tab = t === "in" ? "in" : "bill"; bOff = 0; } formOpen = "edit:" + f.id; payOpen = ""; draw(); });
       l.className = "hm-grow hm-click";
       r.appendChild(l);
       if (!paid) {
@@ -195,6 +199,7 @@
         wrap.appendChild(pr);
       }
     });
+    if (compact) { panel.appendChild(wrap); return; }
     if (formOpen === "new:" + t) { wrap.appendChild(fixedForm(t, null)); }
     else { wrap.appendChild(btn("hm-addlink", t === "in" ? "+ 매달 들어오는 돈 추가" : "+ 매달 내는 돈 추가", function () { formOpen = "new:" + t; payOpen = ""; draw(); var n = document.getElementById("hm-fname"); if (n) { n.focus(); } })); }
     panel.appendChild(wrap);
@@ -246,6 +251,51 @@
       formOpen = ""; save(); draw();
     });
     return fm;
+  }
+
+  // ---- 0. 한눈에: 수입·납부·자산을 한 화면에 짧게(카드마다 '자세히'로 해당 탭) ----
+  function card(title, k, fill) {
+    var c = el("section", "hm-card"), hd = el("div", "hm-cardh");
+    hd.appendChild(el("b", null, title));
+    hd.appendChild(btn("hm-detail", "자세히 ›", function () { tab = k; formOpen = ""; payOpen = ""; editAsset = false; draw(); }));
+    c.appendChild(hd);
+    var outer = panel; panel = c; fill(); panel = outer;
+    panel.appendChild(c);
+  }
+  function drawOverview() {
+    var P = X.cur(), rows = rowsIn(P), inc = sum(rows, "in"), out = sum(rows, "out"), left = inc - out;
+    card("💵 수입 · " + X.periodLabel(P), "in", function () {
+      var g = el("div", "hm-grid3");
+      g.appendChild(metric("들어온 돈", man(inc)));
+      g.appendChild(metric("나간 돈", man(out)));
+      g.appendChild(metric("남은 돈", (left > 0 ? "+" : "") + man(left), left >= 0 ? "hm-pos" : "hm-neg"));
+      panel.appendChild(g);
+      var by = {};
+      rows.forEach(function (r) { if (r.t === "in") { by[r.c] = (by[r.c] || 0) + r.a; } });
+      var ks = Object.keys(by).sort(function (a, b) { return by[b] - by[a]; }).slice(0, 4);
+      var line = ks.map(function (k) { return (catName("in", k) || k) + " " + man(by[k]); }).join(" · ");
+      if (inc > 0) { line = "저축률 " + Math.round(left / inc * 100) + "%" + (line ? " · " + line : ""); }
+      panel.appendChild(el("p", "hm-sub", line || "이 기간에 적은 수입이 없어요."));
+      if (fixedOf("in").length) { drawFixedList("in", true); }
+    });
+    card("🧾 이번 달 납부", "bill", function () {
+      var ym = ymOf(0), list = fixedOf("out"), lft = 0, pd = 0;
+      list.forEach(function (f) { if (isPaid(f, ym)) { pd++; } else { lft += (f.pa && f.pa[ym]) || f.a; } });
+      if (list.length) { panel.appendChild(el("p", "hm-cardsum", (lft ? "낼 돈 " + man(lft) + " 남음" : "모두 냈어요") + " · " + list.length + "개 중 " + pd + "개 냄")); }
+      drawFixedList("out", true);
+    });
+    card("🏦 자산", "asset", function () {
+      var ss = snaps(), last = ss[0];
+      if (!last) {
+        panel.appendChild(btn("hm-addlink", "+ 통장·적금 잔액 적고 순자산 보기", function () { tab = "asset"; editAsset = true; draw(); }));
+        return;
+      }
+      var net = netOf(last), s = el("p", "hm-cardsum", "순자산 " + X.won(net));
+      if (ss[1]) { var df = net - netOf(ss[1]); s.appendChild(el("span", df >= 0 ? "hm-pos" : "hm-neg", "  " + (df >= 0 ? "+" : "") + man(df))); }
+      panel.appendChild(s);
+      panel.appendChild(el("p", "hm-sub", last.items.slice().sort(function (a, b) { return (a.k === "debt") - (b.k === "debt") || b.a - a.a; }).slice(0, 5).map(function (it) { return kindOf(it.k)[1] + " " + it.n + " " + (it.k === "debt" ? "−" : "") + man(it.a); }).join(" · ") + " (" + dLabel(last.d) + ")"));
+      panel.appendChild(btn("hm-addlink", "+ 오늘 잔액 기록하기", function () { tab = "asset"; editAsset = true; draw(); }));
+    });
   }
 
   // ---- 2. 납부 ----
@@ -356,7 +406,7 @@
     if (!db.assets || !Array.isArray(db.assets.snaps)) { db.assets = { snaps: [] }; }
     Array.prototype.forEach.call(tabs.children, function (b) { var on = b.getAttribute("data-k") === tab; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
     panel.textContent = "";
-    if (tab === "in") { drawIncome(); } else if (tab === "bill") { drawBills(); } else { drawAssets(); }
+    if (tab === "all") { drawOverview(); } else if (tab === "in") { drawIncome(); } else if (tab === "bill") { drawBills(); } else { drawAssets(); }
   }
 
   // ---- 백업 불러오기(ledger.js 가 부른다): 같은 id·같은 날짜는 건너뛰고 합친다. 합친 개수를 돌려준다 ----
@@ -404,7 +454,7 @@
         if (isPaid(f, ym)) { return f.n + josa(f.n, "은", "는") + " 이번 달 이미 " + (f.t === "in" ? "받았다고" : "냈다고") + " 체크돼 있어요."; }
         var a = am.length ? am[0].a : ((f.pa && f.pa[ym]) || f.a);
         setPaid(f, ym, a);
-        tab = f.t === "in" ? "in" : "bill"; bOff = 0; draw();
+        if (tab !== "all") { tab = f.t === "in" ? "in" : "bill"; } bOff = 0; draw();
         return f.n + " " + X.won(a) + " " + (f.t === "in" ? "받았다고" : "냈다고") + " 체크했어요" + (f.rec ? (f.t === "in" ? "(수입에도 기록했어요)." : "(지출에도 기록했어요).") : (f.t === "in" ? "." : "(카드값처럼 지출로는 다시 세지 않았어요)."));
       }
     }
@@ -417,7 +467,7 @@
       if (!hit) { items.forEach(function (it) { if (!hit && it.k === kind) { hit = it; } }); }
       if (!hit) { hit = { n: kindOf(kind)[2].replace(/\(.*\)/, ""), k: kind, a: 0 }; items.push(hit); }
       hit.a = am[0].a;
-      saveSnap(items); tab = "asset"; editAsset = false; draw();
+      saveSnap(items); if (tab !== "all") { tab = "asset"; } editAsset = false; draw();
       return "오늘 " + hit.n + " 잔액을 " + X.won(hit.a) + "으로 적었어요. 순자산은 " + X.won(netOf({ items: items })) + "이에요. (아래 '🏦 자산' 탭에서 고칠 수 있어요)";
     }
     // 자산 물어보기
