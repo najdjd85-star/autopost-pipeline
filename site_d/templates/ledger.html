@@ -23,13 +23,14 @@
 <h1>📒 {%t 가계부%}</h1>
 <div class="hb-month"><button id="hb-prev" type="button" aria-label="{%t 이전 기간%}">‹</button><b id="hb-mlabel"></b><button id="hb-next" type="button" aria-label="{%t 다음 기간%}">›</button></div>
 </div>
-<p class="hb-lock">🔒 {%t 로그인 없이 이 기기에만 저장돼요. 서버로 보내지 않아요.%}</p>
+<div class="hb-lockrow"><p class="hb-lock">🔒 {%t 로그인 없이 이 기기에만 저장돼요. 서버로 보내지 않아요.%}</p><button id="hb-reload" class="hb-reload" type="button" title="{%t 최신 화면으로 새로고침 (기록은 지워지지 않아요)%}">🔄 {%t 새로고침%}</button></div>
 
 <section class="hb-sum" aria-live="polite">
 <div class="hb-sumtop"><span id="hb-sumlabel"></span><button id="hb-budbtn" class="hb-link" type="button"></button></div>
 <div id="hb-left" class="hb-big"></div>
 <div class="hb-bar"><i id="hb-barfill"></i></div>
 <div id="hb-daily" class="hb-daily"></div>
+<button id="hb-perbtn" class="hb-perbtn" type="button"></button>
 <form id="hb-budform" class="hb-budform" hidden>
 <label for="hb-budget">{%t 예산%}</label>
 <div class="hb-amtrow"><input id="hb-budget" inputmode="numeric" autocomplete="off" placeholder="1,000,000"><span>{%t 원%}</span></div>

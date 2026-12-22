@@ -1060,6 +1060,8 @@ LEDGER_UI = {
     "leftW": "이번 주 남은 돈", "spentW": "이번 주 쓴 돈", "leftC": "이번 기간 남은 돈", "spentC": "이번 기간 쓴 돈",
     "subEtc": "그 외", "times": "{n}번", "subHint": "'그 외'는 메모가 없거나 처음 보는 말이에요. 메모에 가게나 음식 이름을 적으면 더 잘 나눠져요.",
     "lastDay": "말일", "badRange": "시작 날짜와 끝 날짜를 확인해 주세요.", "longRange": "기간은 400일까지 정할 수 있어요.",
+    "perBtn": "📅 예산 기간: {p} · 바꾸기", "pMonth": "매달 {d}일부터", "pMonthLast": "매달 말일부터", "pWeek": "매주 {w}부터", "pCustom": "직접 정한 기간",
+    "reloading": "새로 받는 중…",
     "freqT": "자주 쓰는 기록", "freqOk": "채웠어요. 날짜를 확인하고 '기록하기'를 누르세요.",
 }
 LEDGER_CATS = {

@@ -619,5 +619,13 @@
  "끝 날짜": "End date",
  "기간이 끝나면 같은 길이의 다음 기간이 이어져요.": "When it ends, the next period of the same length begins.",
  "예산을 정하면 남은 날 동안 하루에 얼마씩 쓰면 되는지 알려 드려요. 예산 기간은 월급날(예: 매달 25일부터), 매주, 직접 정한 날짜 중에서 고를 수 있어요.": "Set a budget to see how much you can spend each day for the rest of the period. The period can start on your payday (e.g. the 25th), run weekly, or use your own dates.",
- "메모에 '뼈해장국', '주유'처럼 적으면 분류를 알아서 골라 드려요. 분류별 막대를 누르면 한식·배달·술처럼 더 자세히 나눠 보여 드려요.": "Tap a category bar to see it broken down further (Korean memos only)."
+ "메모에 '뼈해장국', '주유'처럼 적으면 분류를 알아서 골라 드려요. 분류별 막대를 누르면 한식·배달·술처럼 더 자세히 나눠 보여 드려요.": "Tap a category bar to see it broken down further (Korean memos only).",
+ "📅 예산 기간: {p} · 바꾸기": "📅 Budget period: {p} · Change",
+ "매달 {d}일부터": "monthly from day {d}",
+ "매달 말일부터": "monthly from the last day",
+ "매주 {w}부터": "weekly from {w}",
+ "직접 정한 기간": "custom dates",
+ "새로 받는 중…": "Refreshing…",
+ "새로고침": "Refresh",
+ "최신 화면으로 새로고침 (기록은 지워지지 않아요)": "Load the latest version (your records stay)"
 }

@@ -96,6 +96,8 @@
     var sfx = P.type === "week" ? "W" : P.type === "custom" || !P.plain ? "C" : "T";
     $("hb-sumlabel").textContent = b ? L(cur ? "left" + sfx : "leftM") : L(cur ? "spent" + sfx : "spentM");
     $("hb-budbtn").textContent = db.budget ? L("budgetIs", { won: won(db.budget) }) : L("setBudget");
+    var c0 = cfg(), wd = new Date(2026, 1, c0.start + 1).toLocaleDateString(H.loc, { weekday: "long" });
+    $("hb-perbtn").textContent = L("perBtn", { p: c0.type === "week" ? L("pWeek", { w: wd }) : c0.type === "custom" ? L("pCustom") : c0.start >= 29 ? L("pMonthLast") : L("pMonth", { d: c0.start }) });
     var fill = $("hb-barfill"), daily = $("hb-daily");
     if (!b) {
       $("hb-left").textContent = won(spent);
@@ -286,6 +288,10 @@
     [1, 2, 3, 4, 5, 6, 0].forEach(function (w) { var o2 = el("option", "", new Date(2026, 1, w + 1).toLocaleDateString(H.loc, { weekday: "long" })); o2.value = w; ws.appendChild(o2); });   // 2026-02-01 은 일요일, 02-02 는 월요일
     Array.prototype.forEach.call($("hb-ptype").querySelectorAll("button"), function (b) { b.addEventListener("click", function () { setPType(b.getAttribute("data-p")); }); });
   })();
+  $("hb-perbtn").addEventListener("click", function () {
+    if ($("hb-budform").hidden) { $("hb-budbtn").click(); }
+    $("hb-ptype").scrollIntoView({ block: "center", behavior: "smooth" });
+  });
   $("hb-budbtn").addEventListener("click", function () {
     var f = $("hb-budform"); f.hidden = !f.hidden;
     if (!f.hidden) {
@@ -383,6 +389,15 @@
   $("hb-cancel").addEventListener("click", function () { resetForm(); err(""); draw(); });
   $("hb-prev").addEventListener("click", function () { off -= 1; openCat = ""; draw(); });
   $("hb-next").addEventListener("click", function () { if (off < 0) { off += 1; openCat = ""; draw(); } });
+  $("hb-reload").addEventListener("click", function () {
+    var b = this; b.disabled = true; b.textContent = L("reloading");
+    var done = function () { location.reload(); };
+    try {
+      if (window.caches && caches.keys) {
+        caches.keys().then(function (ks) { return Promise.all(ks.filter(function (k) { return /^fridge-/.test(k); }).map(function (k) { return caches.delete(k); })); }).then(done, done);
+      } else { done(); }
+    } catch (e) { done(); }
+  });
   $("hb-date").value = today(); $("hb-date").max = ymd(new Date(now.getFullYear() + 1, 11, 31));
   if (!canStore) { err(L("noStore")); }
   setType("out"); resetForm(); draw();
