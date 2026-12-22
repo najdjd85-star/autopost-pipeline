@@ -490,7 +490,7 @@
   input.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey && !e.isComposing) { e.preventDefault(); send(input.value); } });
   input.addEventListener("input", autoGrow);
   modes.hidden = false;
-  setMode(X.mode() === "chat" ? "chat" : "form");
+  setMode(X.mode() === "form" ? "form" : "chat");
 
-  window.HBAI = { parseEntries: parseEntries, answer: answer, scanAmounts: scanAmounts, send: send };   // 점검용
+  window.HBAI = { parseEntries: parseEntries, answer: answer, scanAmounts: scanAmounts, send: send, show: setMode };   // 점검용
 })();

@@ -209,6 +209,7 @@
     resetForm(); draw();
   }
   function startEdit(r) {
+    if ($("hb-mform").hidden && window.HBAI) { window.HBAI.show("form"); }   // 말로 하기 화면이면 직접 입력을 열어서 고친다(기본 방식은 그대로)
     editId = r.id; setType(r.t, true); cat = r.c; catTouched = true; drawCats();
     $("hb-date").value = r.d; $("hb-amt").value = fmt(r.a); $("hb-memo").value = r.m || "";
     $("hb-add").textContent = L("update"); $("hb-cancel").hidden = false; err("");
@@ -444,6 +445,6 @@
     remove: remove,
     learned: function () { if (!db.learn || typeof db.learn !== "object") { db.learn = {}; } return db.learn; },
     save: save, catOf: catOf, won: won, fmt: fmt, ymd: ymd, parseD: parseD, cats: { out: OUT, "in": IN },
-    mode: function (m) { if (m) { db.mode = m; save(); } return db.mode || "form"; }
+    mode: function (m) { if (m) { db.m2 = m; save(); } return db.m2 || "chat"; }   // 기본은 말로 하기(예전 저장값 mode 는 직접 입력이 기본이던 때라 쓰지 않는다)
   };
 })();
