@@ -1087,15 +1087,10 @@ def ledger_page(tpl: str) -> str:
 
 
 def price_note() -> str:
-    base = T("예상 재료비는 선택 재료까지 포함해 사용한 양만 계산한 어림값이에요. 지역·브랜드에 따라 달라지고, 재료를 한 팩 단위로 사야 해서 실제 지출은 더 클 수 있어요.")
+    # 모든 레시피 쪽에 들어가는 문장이라 짧게(같은 긴 안내문이 쪽마다 되풀이되면 검색엔진이 얇은 쪽으로 본다). 자세한 기준은 소개 쪽에 있다.
     if LIVE_DATE:
-        parts = []
-        if KAMIS_DATE:
-            parts.append(T("채소·과일·고기·계란·생선은 {d} 기준 KAMIS(한국농수산식품유통공사) 소매가격", d=KAMIS_DATE))
-        if ONLINE_DATE:
-            parts.append(T("라면·양념·장류 등 마트 상품은 {d} 기준 통계청 온라인수집가격", d=ONLINE_DATE))
-        return f"{base} " + T("과 ").join(parts) + T("을 반영했고, 나머지는 평균가 추정치예요.")
-    return base + T(" 대형마트·온라인 평균가 기준이에요.")
+        return T("예상 재료비는 사용한 양만 계산한 어림값이에요(KAMIS·통계청 가격 참고). 실제로는 한 팩 단위로 사서 더 들 수 있어요.")
+    return T("예상 재료비는 사용한 양만 계산한 어림값이에요(대형마트·온라인 평균가 기준). 실제로는 한 팩 단위로 사서 더 들 수 있어요.")
 
 
 def buy_label(n: str, labels: dict) -> str:
@@ -1104,6 +1099,33 @@ def buy_label(n: str, labels: dict) -> str:
     if i18n.is_ko():
         return lab
     return i18n.ing_cap(lab) if lab in i18n.cur().ing else i18n.label(lab)
+
+
+_EXTRA: dict = {}
+
+
+def extra_html(r: dict, name: str) -> str:
+    """recipe_extra.json(tools/enrich_recipes.py 가 만든 요리별 도움말): 손질 요령·바꿔 쓰는 재료·자주 하는 실수·보관법. 한국어 쪽에만 보여 준다."""
+    if i18n.code() != "ko":
+        return ""
+    if not _EXTRA:
+        p = HERE / "recipe_extra.json"
+        _EXTRA["d"] = json.loads(p.read_text(encoding="utf-8")) if p.exists() else {}
+    x = _EXTRA["d"].get(r["slug"])
+    if not x:
+        return ""
+    out = '<h2>' + esc(f"{name} 더 잘 만드는 요령") + '</h2><div class="xtra">'
+    if x.get("prep"):
+        out += "<h3>손질 요령</h3><ul>" + "".join(f"<li>{esc(s)}</li>" for s in x["prep"]) + "</ul>"
+    if x.get("swap"):
+        out += "<h3>재료가 없을 때 바꿔 쓰기</h3><ul>" + "".join(f'<li><b>{esc(s["from"])} → {esc(s["to"])}</b> {esc(s["note"])}</li>' for s in x["swap"]) + "</ul>"
+    if x.get("fail"):
+        out += "<h3>이럴 땐 이렇게</h3><dl>" + "".join(f'<dt>{esc(f["q"])}</dt><dd>{esc(f["a"])}</dd>' for f in x["fail"]) + "</dl>"
+    if x.get("store"):
+        out += "<h3>남았을 때 보관</h3><p>" + esc(x["store"]) + "</p>"
+    if x.get("pair"):
+        out += "<h3>같이 먹으면 좋아요</h3><p>" + esc(x["pair"]) + "</p>"
+    return out + "</div>"
 
 
 def recipe_page(tpl: str, r: dict, aff: dict, photos: dict, tools: dict) -> str:
@@ -1140,9 +1162,10 @@ def recipe_page(tpl: str, r: dict, aff: dict, photos: dict, tools: dict) -> str:
         '<p class="note">' + T("※ 단계별 이미지는 AI로 만든 참고 이미지라 실제 모습과 다를 수 있어요.") + "</p>" if (STEP_IMAGES and any((step_imgs / f'{r["slug"]}-{n}.jpg').exists() for n in range(1, len(r["steps"]) + 1))) else ""
     )
     tip = ("<h2>" + esc(T("요리 팁")) + '</h2><ul class="tips">' + "".join(f"<li>{esc(t)}</li>" for t in tx["tips"]) + "</ul>") if tx.get("tips") else ""
+    tip += extra_html(r, name)
     cat_names = {c[0]: (c[1], c[2]) for c in RECIPE_CATS}
     cats_html = "".join(f'<a class="chip" href="../category/{c}.html" style="text-decoration:none">{cat_names[c][1]} {esc(T(cat_names[c][0]))}</a>' for c in r["cats"])
-    measure = '<p class="note">' + T("계량 기준: 1컵 = 200ml, 1큰술 = 15ml, 1작은술 = 5ml. 숟가락은 가득 채워 윗면을 평평하게 깎은 양이에요. 괄호 안 g(그램)은 대략의 무게입니다.") + "</p>"
+    measure = '<p class="note">' + T("계량: 1컵 200ml · 1큰술 15ml · 1작은술 5ml") + "</p>"
     rel = "".join(f'<a class="chip" href="{esc(o["slug"])}.html" style="text-decoration:none">{esc(i18n.rtext(o)["name"])}</a>' for o in related(r))
     nut = compute(r["slug"])
     per = nut["per"]
@@ -1183,9 +1206,8 @@ def recipe_page(tpl: str, r: dict, aff: dict, photos: dict, tools: dict) -> str:
         "<h3>" + esc(T("재료별 열량·나트륨 (전체 분량)")) + "</h3>"
         f'<table><thead><tr><th>{h_ing}</th><th class="num">{h_amt}</th><th class="num">{h_kcal}</th><th class="num">{h_na}</th></tr></thead><tbody>{nut_rows}'
         f'<tr class="sum"><td>{h_sum}</td><td class="num"></td><td class="num">{tot_kcal} kcal</td><td class="num">{tot_na}mg</td></tr></tbody></table>'
-        '<p class="note">' + T("식품성분표의 일반적인 평균값으로 계산한 추정치예요(선택 재료 포함). ")
-        + f'{rice_note}' + T("특히 나트륨은 소금·간장을 얼마나 넣는지, 국물을 얼마나 먹는지에 따라 크게 달라져요. ")
-        + T("브랜드·부위·양에 따라 달라질 수 있으니 참고용으로만 봐주세요. 질환이나 식단 관리가 필요하면 전문가와 상의하세요.") + "</p></div>"
+        '<p class="note">' + T("식품성분표 평균값으로 계산한 참고용 추정치예요(선택 재료 포함). ")
+        + f'{rice_note}' + T("나트륨은 간을 얼마나 하는지, 국물을 얼마나 먹는지에 따라 크게 달라져요.") + "</p></div>"
     )
     servings_txt = T("{n}인분", n=nut["servings"], s="" if nut["servings"] == 1 else "s")
     jsonld = {
@@ -1211,6 +1233,7 @@ def recipe_page(tpl: str, r: dict, aff: dict, photos: dict, tools: dict) -> str:
     out = tpl_t(tpl)
     vars_ = {
         "SITE_NAME": site_name(), "BASE": BASE, "NAME": esc(name), "SLUG": r["slug"], "MINUTES": str(r["minutes"]), "COST": f"{cost_per_serving(r):,}", "PRICE_NOTE": price_note(),
+        "MDESC": esc(T("{name} 만드는 법: {desc} {m}분, 1인분 {k}kcal.", name=name, desc=tx["desc"], m=r["minutes"], k=format(per["kcal"], ","))),
         "LEVEL": esc(T(r["level"])), "DESC": esc(tx["desc"]), "INGREDIENTS": ing_html, "BUY": (f'<div id="buy">{buy}</div>' if buy else ""),
         "BUY_HINT": ('<p class="note buyhint"><a href="#buy">' + T("없는 재료는 맨 아래에서 바로 살 수 있어요 ↓") + "</a></p>" if buy else ""),
         "STEPS": steps, "STEPS_HINT": steps_hint, "STEPS_NOTE": steps_note, "TIP": tip, "CATS": cats_html, "MEASURE": measure,
@@ -1243,6 +1266,7 @@ JS_UI = {
     "nothing": "딱 맞는 요리를 못 찾았어요. 재료나 양념을 한두 개 더 골라 보세요.",
     "g0": "지금 바로 만들 수 있어요", "g1": "재료는 다 있어요 · 양념만 더 필요해요", "g2": "재료 1가지만 더 있으면", "g3": "재료 2가지가 더 필요해요",
     "viewRecipe": "레시피 보기", "addIngs": "이 요리 재료 담기", "unknown": "아직 모르는 재료·요리예요: {list}",
+    "recentTab": "최근", "pickedT": "내가 고른 재료", "pickedN": "내가 고른 재료 {n}개",
 }
 
 ACTIVE: list = ["ko"]       # 이번에 만드는 언어들(번역 파일이 있는 언어만)
@@ -1274,14 +1298,30 @@ def lang_has_page(code: str, rel: str) -> bool:
     return True
 
 
+def load_seo_keep():
+    """seo_index.json: 검색엔진에 알리는 레시피 목록(검색량 상위). 파일이 없으면 None(= 모든 레시피를 알린다).
+    목록 밖 레시피는 사이트에서는 그대로 쓰지만 noindex 를 달고 사이트맵에서 뺀다(비슷한 틀의 쪽이 너무 많으면 사이트 전체 평가가 떨어진다)."""
+    p = HERE / "seo_index.json"
+    if not p.exists():
+        return None
+    return {"recipes/" + s + ".html" for s in json.loads(p.read_text(encoding="utf-8")).get("slugs", [])}
+
+
+SEO_KEEP = None
+
+
+def noindex_rel(rel: str) -> bool:
+    return SEO_KEEP is not None and rel.startswith("recipes/") and rel not in SEO_KEEP
+
+
 def page_vars(rel: str) -> dict:
     """템플릿 공통 자리: 언어, 주소 앞부분, 다른 언어 쪽 안내(hreflang), 색인 제외 표시."""
     code = i18n.code()
     alts = [c for c in ACTIVE if c in INDEXABLE and lang_has_page(c, rel)]
     alt = ""
-    if len(alts) > 1 and code in INDEXABLE:
+    if len(alts) > 1 and code in INDEXABLE and not noindex_rel(rel):
         alt = "\n" + "\n".join(f'<link rel="alternate" hreflang="{HREFLANG[c]}" href="{lang_url(c, rel)}">' for c in alts) + f'\n<link rel="alternate" hreflang="x-default" href="{lang_url("ko", rel)}">'
-    robots = "" if code in INDEXABLE else '\n<meta name="robots" content="noindex,follow">'
+    robots = "" if (code in INDEXABLE and not noindex_rel(rel)) else '\n<meta name="robots" content="noindex,follow">'
     return {"LANG": HREFLANG[code], "PFX": LANG_PFX[code], "ALT": alt, "ROBOTS": robots}
 
 
@@ -1311,7 +1351,7 @@ def lang_menu(rel: str) -> str:
         items += f'<a href="{href}" hreflang="{HREFLANG[c]}" lang="{HREFLANG[c]}" data-lang="{c}"' + (' class="on"' if c == cur else "") + f">{LANG_NAME[c]}</a>"
     names = " · ".join(LANG_NAME[c] for c in ACTIVE if c != cur)
     hint = f'<div class="langhint" hidden>Language · 언어 : {names}</div>' if cur == "ko" else ""
-    html_ = f'<div class="langsw"><details class="langmenu"><summary aria-label="Language">🌐 {LANG_NAME[cur]}</summary><div class="langpanel">{items}</div></details>{hint}</div>'
+    html_ = f'<div class="langsw"><details class="langmenu"><summary aria-label="Language">🌐 <span class="ln">{LANG_NAME[cur]}</span></summary><div class="langpanel">{items}</div></details>{hint}</div>'
     bar = ""
     other = next((c for c in ACTIVE if c != cur and c in LANG_BANNER), "")
     if cur == "ko" and other:
@@ -1370,15 +1410,32 @@ def build_lang(code: str, aff: dict, tools: dict, photos: dict) -> list:
     }
     if not ko:
         data["names"] = {n: i18n.ing_cap(n) for n in ing_keys}
+    # 첫 화면은 가볍게: 레시피 자료(수백 KB)는 html 안에 넣지 않고 따로 파일로 둔다(브라우저가 저장해 두고 다시 쓴다).
+    # 레시피 전체 목록(수백 개 링크)은 '모든 레시피' 쪽에만 두고, 첫 화면에는 사이트 설명과 카테고리만 둔다.
+    import hashlib as _h
+
+    data_js = "window.FRIDGE=" + json.dumps(data, ensure_ascii=False) + ";\n"
+    (DIST / "assets" / f"data-{code}.js").write_text(data_js, encoding="utf-8")
+    nrec = format(len(rs), ",")
     intro = (
-        categories_section()
-        + "<h2>" + T("이렇게 쓰세요") + "</h2><p>" + T("냉장고에 있는 재료를 눌러 고르면, 부족한 재료가 없는 요리와 1~2가지만 더 있으면 되는 요리를 나눠서 보여드려요. 양념은 마지막 칸 '양념통'에서 집에 있는 것만 고르면 됩니다.") + "</p>"
-        + all_recipes_html()
+        '<section class="about"><h2>' + esc(T("냉장고 파먹기는 이런 곳이에요")) + "</h2><p>"
+        + esc(T("냉장고에 남은 재료로 오늘 무엇을 만들 수 있는지 알려 주는 무료 집밥 도우미예요. 재료를 고르면 지금 바로 만들 수 있는 요리와, 재료 1~2가지만 더 있으면 되는 요리를 나눠서 보여 드려요."))
+        + "</p><p>" + esc(T("모든 레시피에 재료 양, 만드는 순서, 1인분 예상 재료비와 칼로리를 정리했어요. 양념은 '양념' 줄에서 집에 있는 것만 고르면 되고, 고른 재료는 이 기기에만 저장돼요."))
+        + "</p></section>"
+        + categories_section()
+        + '<p class="allrec"><a class="btn ghost" href="all.html">' + esc(T("📖 레시피 {n}개 모두 보기", n=nrec)) + "</a></p>"
     )
+    homeld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebSite", "name": site_name(), "url": BASE + "/" + LANG_PFX[code], "inLanguage": HREFLANG[code]},
+        {"@type": "WebApplication", "name": site_name(), "url": BASE + "/" + LANG_PFX[code], "applicationCategory": "LifestyleApplication", "operatingSystem": "All",
+         "description": T("냉장고에 있는 재료를 고르면 지금 만들 수 있는 요리와 재료 1~2개만 더 있으면 되는 요리를 알려드려요. 칼로리 표가 있는 자취 집밥 레시피 {{COUNT}}개.").replace("{{COUNT}}", str(len(rs))),
+         "offers": {"@type": "Offer", "price": "0", "priceCurrency": "KRW"}, "inLanguage": HREFLANG[code]},
+    ]}
     index = tpl_t((HERE / "templates" / "index.html").read_text(encoding="utf-8"))
     vars_ = {
         "SITE_NAME": site_name(), "BASE": BASE, "COUNT": str(len(rs)), "INTRO": intro,
-        "DISCLOSURE": disclosure(bool(aff or tools)), "DATA": json.dumps(data, ensure_ascii=False).replace("</", "<\\/"),
+        "DISCLOSURE": disclosure(bool(aff or tools)), "DATAFILE": f"{code}.js?v=" + _h.md5(data_js.encode("utf-8")).hexdigest()[:8],
+        "HOMELD": json.dumps(homeld, ensure_ascii=False).replace("</", "<\\/"),
     }
     vars_.update(page_vars("index.html"))
     for k, v in vars_.items():
@@ -1426,7 +1483,8 @@ def build_lang(code: str, aff: dict, tools: dict, photos: dict) -> list:
 def decorate(code: str, root: Path, written: list, rs: list) -> None:
     """어느 화면에서나 보이는 카테고리 막대·왼쪽 목록·인기 요리 칸, 언어 선택을 쪽마다 붙인다. 좁은 화면은 위에 붙는 '카테고리' 버튼(누르면 묶음별로 펼침), 넓은 화면은 왼쪽 고정(묶음 접기) + 오른쪽 인기 요리 칸."""
     nm = {r["slug"]: r for r in rs}
-    top = [nm[x] for x in load_trending()["slugs"] if x in nm][:5]
+    # 오른쪽 '많이 찾는 요리' 칸은 월간 검색량 순(매일 바뀌는 순위를 모든 쪽에 넣으면 쪽 전체가 날마다 바뀐 것처럼 보인다)
+    top = [nm[x] for x in load_popular() if x in nm][:5]
     cat_of = {c[0]: c for c in RECIPE_CATS}
     present = {c[0] for c in RECIPE_CATS if any(c[0] in r["cats"] for r in rs)}
     groups = [(g, [x for x in slugs_ if x in cat_of and x in present]) for g, slugs_ in CAT_GROUPS]
@@ -1443,8 +1501,10 @@ def decorate(code: str, root: Path, written: list, rs: list) -> None:
         prefix = "" if len(rel) == 1 else "../"
         active = page.stem if rel[0] == "category" else ""
         on = ' class="on"'
-        def cbl(long_: str, short_: str) -> str:   # 넓은 화면은 긴 이름, 좁은 화면은 짧은 이름
-            return '<span class="lg">' + T(long_) + '</span><span class="sh">' + T(short_) + "</span>"
+        def cbl(long_: str, short_: str) -> str:   # 넓은 화면은 긴 이름, 좁은 화면(아래 고정 메뉴)은 아이콘 + 짧은 이름
+            ic, _, lt = T(long_).partition(" ")
+            st = T(short_).partition(" ")[2]
+            return '<span class="ci" aria-hidden="true">' + ic + '</span><span class="lg">' + lt + '</span><span class="sh">' + st + "</span>"
 
         home = '<a class="cb-link"' if rel != ("index.html",) else '<a class="cb-link on"'
         home += ' href="' + (prefix or "./") + '">' + cbl("🧊 재료로 찾기", "🧊 재료") + "</a>"
@@ -1471,7 +1531,7 @@ def decorate(code: str, root: Path, written: list, rs: list) -> None:
         toprail = ""
         for i, r in enumerate(top, 1):
             toprail += '<a href="' + prefix + "recipes/" + r["slug"] + '.html"><b>' + str(i) + "</b>" + esc(i18n.rtext(r)["name"]) + "</a>"
-        side = '<aside class="toprail" aria-label="' + esc(T("오늘 많이 찾은 요리")) + '"><b class="catnav-t">' + esc(T("오늘 많이 찾은 요리")) + "</b>" + toprail + "</aside>"
+        side = '<aside class="toprail" aria-label="' + esc(T("많이 찾는 요리")) + '"><b class="catnav-t">' + esc(T("많이 찾는 요리")) + "</b>" + toprail + "</aside>"
         close_js = (
             "<script>(function(){var d=document.querySelector('.catmenu');if(!d){return;}"
             "d.addEventListener('toggle',function(){document.documentElement.classList.toggle('menu-open',d.open);});"
@@ -1488,8 +1548,9 @@ def decorate(code: str, root: Path, written: list, rs: list) -> None:
 
 
 def main() -> None:
-    global ACTIVE, INDEXABLE
+    global ACTIVE, INDEXABLE, SEO_KEEP
     validate()
+    SEO_KEEP = load_seo_keep()
     aff, tools = load_affiliate_all()
     photos = load_photos()
     ACTIVE = active_langs()
@@ -1524,18 +1585,43 @@ def main() -> None:
     shutil.copy(HERE / "static" / "steps.js", DIST / "assets" / "steps.js")
     shutil.copy(HERE / "static" / "ledger.js", DIST / "assets" / "ledger.js")
     shutil.copy(HERE / "static" / "ledger_ai.js", DIST / "assets" / "ledger_ai.js")
+    shutil.copy(HERE / "static" / "ledger_more.js", DIST / "assets" / "ledger_more.js")
     shutil.copy(HERE / "static" / "ledger_dict.js", DIST / "assets" / "ledger_dict.js")
     if (HERE / "promo_media").exists():   # 홍보 영상 등(인스타·스레드가 공개 주소로 가져간다): https://…/promo/<파일>
         shutil.copytree(HERE / "promo_media", DIST / "promo")
     multi = len([c for c in INDEXABLE if pages.get(c)]) > 1
+    # lastmod: 쪽 내용이 실제로 바뀐 날만 적는다. 매일 빌드해도 글이 그대로면 날짜가 그대로다.
+    # 비교할 때 숫자(가격·검색량·개수)와 파일 버전 꼬리표(?v=)는 빼고 본다. 기록은 서버에만 둔다(.lastmod.json, git 에 올리지 않음).
+    import hashlib as _hl
+    import time as _tm
+
+    lm_path = HERE / ".lastmod.json"
+    try:
+        lm_old = json.loads(lm_path.read_text(encoding="utf-8")) if lm_path.exists() else {}
+    except ValueError:
+        lm_old = {}
+    lm_new: dict = {}
+    today = _tm.strftime("%Y-%m-%d", _tm.gmtime(_tm.time() + 9 * 3600))
     entries = []
     for code in INDEXABLE:
         for rel in pages[code]:
+            if noindex_rel(rel):
+                continue
+            loc = lang_url(code, rel)
+            f = (DIST / LANG_PFX[code].rstrip("/") / rel) if LANG_PFX[code] else (DIST / rel)
+            body = re.sub(r"\d", "", re.sub(r"\?v=[0-9a-f]+", "", f.read_text(encoding="utf-8"))) if f.exists() else ""
+            hsh = _hl.md5(body.encode("utf-8")).hexdigest()[:12]
+            prev = lm_old.get(loc)
+            lm_new[loc] = prev if (prev and prev[0] == hsh) else [hsh, today]
             links = ""
             alts = [c for c in INDEXABLE if rel in pages[c]]
             if len(alts) > 1:
                 links = "".join(f'<xhtml:link rel="alternate" hreflang="{HREFLANG[c]}" href="{lang_url(c, rel)}"/>' for c in alts) + f'<xhtml:link rel="alternate" hreflang="x-default" href="{lang_url("ko", rel)}"/>'
-            entries.append(f"<url><loc>{lang_url(code, rel)}</loc>{links}</url>")
+            entries.append(f"<url><loc>{loc}</loc><lastmod>{lm_new[loc][1]}</lastmod>{links}</url>")
+    try:
+        lm_path.write_text(json.dumps(lm_new, ensure_ascii=False), encoding="utf-8")
+    except OSError:
+        pass
     xmlns = ' xmlns:xhtml="http://www.w3.org/1999/xhtml"' if multi else ""
     sitemap = f'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"{xmlns}>\n' + "\n".join(entries) + "\n</urlset>\n"
     (DIST / "sitemap.xml").write_text(sitemap, encoding="utf-8")
@@ -1544,7 +1630,7 @@ def main() -> None:
     # 브라우저·서버 캐시가 옛 css/js 를 계속 쓰지 않도록 파일 주소에 내용 해시를 붙인다
     import hashlib
 
-    ver = hashlib.md5((HERE / "static" / "app.js").read_bytes() + (HERE / "static" / "style.css").read_bytes() + (HERE / "static" / "list.js").read_bytes() + (HERE / "static" / "catsearch.js").read_bytes() + (HERE / "static" / "meal.js").read_bytes() + (HERE / "static" / "steps.js").read_bytes() + (HERE / "static" / "ledger.js").read_bytes() + (HERE / "static" / "ledger_ai.js").read_bytes() + (HERE / "static" / "ledger_dict.js").read_bytes()).hexdigest()[:8]
+    ver = hashlib.md5((HERE / "static" / "app.js").read_bytes() + (HERE / "static" / "style.css").read_bytes() + (HERE / "static" / "list.js").read_bytes() + (HERE / "static" / "catsearch.js").read_bytes() + (HERE / "static" / "meal.js").read_bytes() + (HERE / "static" / "steps.js").read_bytes() + (HERE / "static" / "ledger.js").read_bytes() + (HERE / "static" / "ledger_ai.js").read_bytes() + (HERE / "static" / "ledger_dict.js").read_bytes() + (HERE / "static" / "ledger_more.js").read_bytes()).hexdigest()[:8]
     import re as _re2
 
     img_re = _re2.compile(r"assets/img/(?:t/)?[A-Za-z0-9_.\-]+\.jpg")
@@ -1559,10 +1645,15 @@ def main() -> None:
 
     for page in DIST.rglob("*.html"):
         t = img_re.sub(img_ver, page.read_text(encoding="utf-8"))
-        t2 = t.replace('assets/style.css"', f'assets/style.css?v={ver}"').replace('assets/app.js"', f'assets/app.js?v={ver}"').replace('assets/list.js"', f'assets/list.js?v={ver}"').replace('assets/catsearch.js"', f'assets/catsearch.js?v={ver}"').replace('assets/meal.js"', f'assets/meal.js?v={ver}"').replace('assets/steps.js"', f'assets/steps.js?v={ver}"').replace('assets/ledger.js"', f'assets/ledger.js?v={ver}"').replace('assets/ledger_ai.js"', f'assets/ledger_ai.js?v={ver}"').replace('assets/ledger_dict.js"', f'assets/ledger_dict.js?v={ver}"')
+        t2 = t.replace('assets/style.css"', f'assets/style.css?v={ver}"').replace('assets/app.js"', f'assets/app.js?v={ver}"').replace('assets/list.js"', f'assets/list.js?v={ver}"').replace('assets/catsearch.js"', f'assets/catsearch.js?v={ver}"').replace('assets/meal.js"', f'assets/meal.js?v={ver}"').replace('assets/steps.js"', f'assets/steps.js?v={ver}"').replace('assets/ledger.js"', f'assets/ledger.js?v={ver}"').replace('assets/ledger_ai.js"', f'assets/ledger_ai.js?v={ver}"').replace('assets/ledger_dict.js"', f'assets/ledger_dict.js?v={ver}"').replace('assets/ledger_more.js"', f'assets/ledger_more.js?v={ver}"')
         t2 = t2.replace("</body>", SW_REGISTER + "</body>", 1) if "serviceWorker" not in t2 else t2
         if t2 != t:
             page.write_text(t2, encoding="utf-8")
+    for dfile in (DIST / "assets").glob("data-*.js"):   # 첫 화면 레시피 자료 속 사진 주소에도 버전 꼬리표를 붙인다
+        dt = dfile.read_text(encoding="utf-8")
+        dt2 = img_re.sub(img_ver, dt)
+        if dt2 != dt:
+            dfile.write_text(dt2, encoding="utf-8")
     # 쪽마다 새로고침하지 않아도 최신 화면이 보이게 하는 서비스 워커(루트에 둬야 사이트 전체에 적용된다)
     import time as _time
 

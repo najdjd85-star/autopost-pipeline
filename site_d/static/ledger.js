@@ -337,8 +337,8 @@
     download("ledger-" + stamp() + ".csv", "﻿" + lines.join("\r\n"), "text/csv;charset=utf-8");
   });
   $("hb-save").addEventListener("click", function () {
-    if (!db.rows.length) { bkMsg(L("nothing")); return; }
-    download("ledger-backup-" + stamp() + ".json", JSON.stringify({ app: "fridge-ledger", v: 1, budget: db.budget, rows: db.rows }), "application/json");
+    if (!db.rows.length && !(db.fixed || []).length && !(db.assets && db.assets.snaps && db.assets.snaps.length)) { bkMsg(L("nothing")); return; }
+    download("ledger-backup-" + stamp() + ".json", JSON.stringify({ app: "fridge-ledger", v: 1, budget: db.budget, rows: db.rows, fixed: db.fixed || [], assets: db.assets || null }), "application/json");
     db.bk = Date.now(); save(); bkMsg(L("saved", { n: fmt(db.rows.length) }));
   });
   $("hb-load").addEventListener("click", function () { $("hb-file").click(); });
@@ -357,6 +357,7 @@
         have[r.id] = 1; n++;
       });
       if (!db.budget && +j.budget > 0) { db.budget = Math.min(Math.round(+j.budget), 9999999999); }
+      if (window.HBMORE) { n += window.HBMORE.restore(j); }   // 매달 내는 돈·자산 기록도 합친다(같은 것은 건너뜀)
       if (save()) { bkMsg(L("loaded", { n: fmt(n) })); draw(); }
     };
     rd.readAsText(f);
@@ -424,7 +425,7 @@
     });
   }
   var draw0 = draw;
-  draw = function () { draw0(); drawFreq(); };
+  draw = function () { draw0(); drawFreq(); if (window.HBMORE) { window.HBMORE.draw(); } };   // 수입·납부·자산 탭(ledger_more.js)도 같이 다시 그린다
   draw();
 
   // ---- 대화형 입력(ledger_ai.js)이 쓰는 연결 고리 ----
@@ -444,6 +445,7 @@
     lastRow: function () { var b = null; db.rows.forEach(function (r) { if (!b || r.id > b.id) { b = r; } }); return b; },
     remove: remove,
     learned: function () { if (!db.learn || typeof db.learn !== "object") { db.learn = {}; } return db.learn; },
+    db: function () { return db; }, cur: function () { return periodAt(off); }, redraw: function () { draw(); },
     save: save, catOf: catOf, won: won, fmt: fmt, ymd: ymd, parseD: parseD, cats: { out: OUT, "in": IN },
     mode: function (m) { if (m) { db.m2 = m; save(); } return db.m2 || "chat"; }   // 기본은 말로 하기(예전 저장값 mode 는 직접 입력이 기본이던 때라 쓰지 않는다)
   };

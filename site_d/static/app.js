@@ -19,7 +19,7 @@
   var recent = [];     // 최근에 고른 재료(다음에 한 번에 다시 담을 수 있게 맨 위에 보여 준다)
   var focus = "";      // 방금 눌러 담은 인기 요리(결과 맨 위에 따로 보여 준다)
   var pantryOpen = false;
-  var TOP = 10;        // 칸마다 먼저 보여 주는 재료 수(레시피에 많이 쓰이는 순)
+  var TOP = window.matchMedia && window.matchMedia("(min-width:640px)").matches ? 16 : 10;   // 칸마다 먼저 보여 주는 재료 수(레시피에 많이 쓰이는 순, 넓은 화면은 한 줄 8칸이라 두 줄)
   var moreOpen = {};   // '더 보기'를 펼친 칸
   var usage = {};      // 재료별로 쓰이는 레시피 수
   D.recipes.forEach(function (r) { r.ingredients.forEach(function (i) { usage[i.n] = (usage[i.n] || 0) + 1; }); });
@@ -125,9 +125,81 @@
     return b;
   }
 
+  // 재료 칸은 위쪽 탭으로 한 칸씩만 보여 준다(화면이 짧아져서 고르면 바로 아래 결과가 보인다). 최근 고른 재료가 있으면 '최근' 탭이 맨 앞.
+  var curTab = "";
+  var tabScroll = 0;
   function buildCats() {
     $cats.textContent = "";
-    // 맨 위 한 줄 안내: 양념은 대부분 집에 있으니 요약만 보여 주고, 누르면 양념통이 열린다
+    var redo = recent.filter(function (n) { return !have[n]; }).slice(0, 10);
+    var tabs = [];
+    if (redo.length) { tabs.push({ name: L("recentTab"), items: redo, recent: true }); }
+    shelves().forEach(function (sh) { tabs.push(sh); });
+    if (!tabs.some(function (t) { return t.name === curTab; })) { curTab = tabs[0].name; }
+    var bar = el("div", "gtabs");
+    bar.setAttribute("role", "tablist");
+    tabs.forEach(function (tb) {
+      var n = tb.recent ? 0 : tb.items.filter(function (x) { return have[x]; }).length;
+      var b = el("button", "gtab" + (tb.name === curTab ? " on" : ""), tb.name);
+      b.type = "button";
+      b.setAttribute("role", "tab");
+      b.setAttribute("aria-selected", tb.name === curTab ? "true" : "false");
+      if (n) { b.appendChild(el("span", "gcnt", String(n))); }
+      b.addEventListener("click", function () { curTab = tb.name; tabScroll = bar.scrollLeft; buildCats(); });
+      bar.appendChild(b);
+    });
+    $cats.appendChild(bar);
+    bar.scrollLeft = tabScroll;
+    bar.addEventListener("scroll", function () { tabScroll = bar.scrollLeft; });
+    var cur = tabs.filter(function (t) { return t.name === curTab; })[0];
+    if (cur.recent) {   // 최근 고른 재료: 한 번에 다시 담거나, 하나씩(✕) 또는 모두 기록에서 지운다
+      var rr = el("section", "aisle recent");
+      var rh = el("div", "aisle-acts");
+      var all = el("button", "linkbtn", L("addAll"));
+      all.type = "button";
+      all.addEventListener("click", function () { redo.forEach(function (n) { have[n] = true; }); focus = ""; persist(); render(); });
+      rh.appendChild(all);
+      var wipe = el("button", "linkbtn linkbtn2", L("wipeAll"));
+      wipe.type = "button";
+      wipe.setAttribute("aria-label", L("recentWipeAria"));
+      wipe.addEventListener("click", function () { recent = []; persist(); buildCats(); });
+      rh.appendChild(wipe);
+      rr.appendChild(rh);
+      var rbox = el("div", "tiles");
+      redo.forEach(function (n) {
+        var cell = el("div", "rtile");   // 타일 하나마다 ✕ 를 달아 기록에서 하나씩 지운다
+        cell.appendChild(tile(n));
+        var x = el("button", "rx", "✕");
+        x.type = "button";
+        x.setAttribute("aria-label", L("removeRecentAria", { n: nm(n) }));
+        x.addEventListener("click", function (e) { e.stopPropagation(); recent = recent.filter(function (m) { return m !== n; }); persist(); buildCats(); });
+        cell.appendChild(x);
+        rbox.appendChild(cell);
+      });
+      rr.appendChild(rbox);
+      $cats.appendChild(rr);
+    } else {
+      // 자주 쓰이는 재료 위주로 먼저 보여 주고, 나머지는 '더 보기'로 펼친다(고른 재료는 늘 보인다)
+      var sec = el("section", "aisle");
+      var sorted = cur.items.slice().sort(function (a, b) { return (usage[b] || 0) - (usage[a] || 0); });
+      var open = !!moreOpen[cur.name];
+      var shown = sorted.filter(function (n, i) { return open || i < TOP || have[n]; });
+      var hidden = cur.items.length - shown.length;
+      var box = el("div", "tiles");
+      shown.forEach(function (n) { box.appendChild(tile(n)); });
+      sec.appendChild(box);
+      if (hidden > 0 || (open && cur.items.length > TOP)) {
+        var more = el("button", "morelink", open ? L("less") : L("more", { n: hidden }));
+        more.type = "button";
+        more.addEventListener("click", function () { moreOpen[cur.name] = !open; buildCats(); });
+        sec.appendChild(more);
+      }
+      $cats.appendChild(sec);
+    }
+    buildPantry();
+  }
+
+  function buildPantry() {
+    // 양념은 대부분 집에 있으니 요약 한 줄만 보여 주고, 누르면 양념통이 열린다
     var mine = PANTRY.filter(function (n) { return have[n]; });
     var det = el("details", "pantry-line");
     det.open = pantryOpen;
@@ -152,63 +224,15 @@
     PANTRY.forEach(function (n) { pbox.appendChild(tile(n, " staple")); });
     det.appendChild(pbox);
     $cats.appendChild(det);
-    var redo = recent.filter(function (n) { return !have[n]; }).slice(0, 8);
-    if (redo.length) {   // 자주 쓰는 재료는 맨 위에서 한 번에 다시 담는다
-      var rr = el("section", "aisle recent");
-      var rh = el("h2", "aisle-h", L("recentH"));
-      var all = el("button", "linkbtn", L("addAll"));
-      all.type = "button";
-      all.addEventListener("click", function () { redo.forEach(function (n) { have[n] = true; }); focus = ""; persist(); render(); });
-      rh.appendChild(all);
-      var wipe = el("button", "linkbtn linkbtn2", L("wipeAll"));
-      wipe.type = "button";
-      wipe.setAttribute("aria-label", L("recentWipeAria"));
-      wipe.addEventListener("click", function () { recent = []; persist(); buildCats(); });
-      rh.appendChild(wipe);
-      rr.appendChild(rh);
-      var rbox = el("div", "tiles");
-      redo.forEach(function (n) {
-        var cell = el("div", "rtile");   // 타일 하나마다 ✕ 를 달아 기록에서 하나씩 지운다
-        cell.appendChild(tile(n));
-        var x = el("button", "rx", "✕");
-        x.type = "button";
-        x.setAttribute("aria-label", L("removeRecentAria", { n: nm(n) }));
-        x.addEventListener("click", function (e) { e.stopPropagation(); recent = recent.filter(function (m) { return m !== n; }); persist(); buildCats(); });
-        cell.appendChild(x);
-        rbox.appendChild(cell);
-      });
-      rr.appendChild(rbox);
-      $cats.appendChild(rr);
-    }
-    shelves().forEach(function (sh, idx) {
-      var picked = sh.items.filter(function (n) { return have[n]; }).length;
-      var sec = el("section", "aisle");
-      var h = el("h2", "aisle-h");
-      h.appendChild(el("span", "no", String(idx + 1)));
-      h.appendChild(document.createTextNode(sh.name));
-      if (picked) { h.appendChild(el("small", "cnt", L("nSelected", { n: picked }))); }
-      sec.appendChild(h);
-      // 자주 쓰이는 재료 위주로 먼저 보여 주고, 나머지는 '더 보기'로 펼친다(고른 재료는 늘 보인다)
-      var sorted = sh.items.slice().sort(function (a, b) { return (usage[b] || 0) - (usage[a] || 0); });
-      var open = !!moreOpen[sh.name];
-      var shown = sorted.filter(function (n, i) { return open || i < TOP || have[n]; });
-      var hidden = sh.items.length - shown.length;
-      var box = el("div", "tiles");
-      shown.forEach(function (n) { box.appendChild(tile(n)); });
-      sec.appendChild(box);
-      if (hidden > 0 || (open && sh.items.length > TOP)) {
-        var more = el("button", "morelink", open ? L("less") : L("more", { n: hidden }));
-        more.type = "button";
-        more.addEventListener("click", function () { moreOpen[sh.name] = !open; buildCats(); });
-        sec.appendChild(more);
-      }
-      $cats.appendChild(sec);
-    });
   }
 
   function buildSelected() {
     $sel.textContent = "";
     var names = foods();
+    var $pt = document.getElementById("pickedT");
+    if ($pt) { $pt.textContent = names.length ? L("pickedN", { n: names.length }) : L("pickedT"); }
+    var $pk = $sel.closest ? $sel.closest(".picked") : null;
+    if ($pk) { $pk.hidden = !names.length; }   // 아직 고른 재료가 없으면 칸을 숨긴다(아래 결과 칸이 안내를 대신한다)
     if (!names.length) { $sel.appendChild(el("span", "sel-empty", L("selEmpty"))); return; }
     names.forEach(function (n) {
       var b = el("button", "chip on", (D.emoji[n] || "") + " " + nm(n) + " ✕");
@@ -509,7 +533,6 @@
     undo = {}; focus = ""; $q.value = ""; $sug.textContent = ""; persist(); render();
   }
   document.getElementById("clear").addEventListener("click", clearFoods);
-  document.getElementById("clear2").addEventListener("click", clearFoods);
   document.getElementById("barGo").addEventListener("click", function () { $res.scrollIntoView({ behavior: "smooth", block: "start" }); });
 
   // 결과가 화면에 보이면 아래 고정 바는 숨긴다

@@ -376,6 +376,7 @@
     ["📂 분류·항목별", ["식비 얼마야?", "커피 몇 번 마셨어?", "어디에 제일 많이 썼어?", "제일 큰 지출 뭐야?"]],
     ["💰 예산·저축", ["얼마 남았어?", "하루에 얼마 써도 돼?", "이번 달 얼마 모았어?", "이대로면 이번 달 얼마 쓸까?"]],
     ["📊 정리·비교", ["이번 달 정리해줘", "지난달이랑 비교해줘", "하루 평균 얼마 써?", "구독료 얼마야?"]],
+    ["🧾 납부·자산", ["관리비 냈어", "아직 안 낸 거 뭐야?", "통장 잔액 320만", "순자산 얼마야?"]],
     ["⚙️ 명령", ["예산 150만원으로 해줘", "방금 기록 지워줘", "어떻게 아낄 수 있어?"]]
   ];
   function scrollEnd() { chat.scrollTop = chat.scrollHeight; }
@@ -458,6 +459,8 @@
     greet();
     bubble("me", text); input.value = ""; autoGrow();
     var q = text, items = [];
+    var more = window.HBMORE && window.HBMORE.chat(q);   // 매달 내는 돈 체크·잔액 적기·자산 질문(ledger_more.js)
+    if (more) { bubble("bot", more); return; }
     var cmdBudget = /예산/.test(q) && /(으로|로)?\s*(해|설정|바꿔|변경|정해|잡아|맞춰|올려|내려|늘려|줄여)/.test(q);
     var askOnly = /\?$|얼마(?!\s*원)|몇\s*번|몇번|어디|뭐야|알려|비교|평균|예상|남았|정리해|요약|분석/.test(q) && !/썼어|냈어|들어왔|받았|샀어|결제했/.test(q);
     if (!cmdBudget && !(askOnly && !/\d\s*원|[천만]\s*원/.test(q))) { items = parseEntries(q); }

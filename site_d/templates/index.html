@@ -10,6 +10,7 @@
 <meta property="og:title" content="{{SITE_NAME}}">
 <meta property="og:description" content="{%t 냉장고 속 재료를 고르면 만들 수 있는 요리를 바로 찾아드려요.%}">
 <meta property="og:type" content="website">
+<script type="application/ld+json">{{HOMELD}}</script>
 <link rel="icon" type="image/png" sizes="32x32" href="assets/mascot/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/mascot/favicon-180.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -22,28 +23,27 @@
 <header class="top">
 <a class="brand" href="./"><img class="brand-face" src="assets/mascot/face.png" width="30" height="30" alt="">{{SITE_NAME}}</a>
 </header>
-<main>
+<main class="home">
 <section class="hero">
-<h1>{%t 오늘 냉장고에 뭐가 있어?%}</h1>
-<p>{%t 눌러서 담으면 바로 만들 수 있는 요리가 나와요.%}</p>
+<h1>{%t 냉장고 재료로 요리 찾기%}</h1>
+<p>{%t 냉장고에 있는 재료를 눌러 보세요. 누를 때마다 바로 아래에 만들 수 있는 요리가 나와요.%}</p>
 <div class="search">
 <input id="q" type="text" inputmode="text" autocomplete="off" placeholder="{%t 재료나 요리 이름 (예: 계란, 닭갈비)%}" aria-label="{%t 재료 입력%}">
 <button id="add" class="btn" type="button">{%t 추가%}</button>
-<button id="clear2" class="btn ghost clearbtn" type="button" aria-label="{%t 고른 재료 모두 지우기%}">{%t 모두 지우기%}</button>
 </div>
 <div id="sug" class="suggest" aria-live="polite"></div>
 </section>
-<div id="quick"></div>
-<a class="mealpromo" href="meal.html"><b>{%t 🍱 오늘 뭐 먹지? 오늘의 추천식단%}</b><span>{%t 보러 가기 →%}</span></a>
 <div id="cats"></div>
-<section class="panel" aria-label="{%t 고른 재료%}">
+<section class="picked" aria-label="{%t 고른 재료%}">
 <div class="row">
-<strong>{%t 내가 고른 재료%}</strong>
+<strong id="pickedT">{%t 내가 고른 재료%}</strong>
 <button id="clear" class="btn ghost small" type="button">{%t 모두 지우기%}</button>
 </div>
-<div id="selected" class="chips" style="margin-top:10px"></div>
+<div id="selected" class="chips"></div>
 </section>
 <section id="results" aria-live="polite"></section>
+<div id="quick"></div>
+<a class="mealpromo" href="meal.html"><b>{%t 🍱 오늘 뭐 먹지? 오늘의 추천식단%}</b><span>{%t 보러 가기 →%}</span></a>
 {{INTRO}}
 </main>
 <footer>
@@ -52,7 +52,7 @@
 </footer>
 </div>
 <div id="bar" class="bar" hidden><span id="barText"></span><button id="barGo" class="btn" type="button">{%t 결과 보기 ↓%}</button></div>
-<script>window.FRIDGE={{DATA}};</script>
+<script src="assets/data-{{DATAFILE}}"></script>
 <script src="assets/app.js"></script>
 </body>
 </html>

@@ -627,5 +627,21 @@
  "직접 정한 기간": "custom dates",
  "새로 받는 중…": "Refreshing…",
  "새로고침": "Refresh",
- "최신 화면으로 새로고침 (기록은 지워지지 않아요)": "Load the latest version (your records stay)"
+ "최신 화면으로 새로고침 (기록은 지워지지 않아요)": "Load the latest version (your records stay)",
+ "냉장고 재료로 요리 찾기": "Find recipes from your fridge",
+ "냉장고에 있는 재료를 눌러 보세요. 누를 때마다 바로 아래에 만들 수 있는 요리가 나와요.": "Tap what's in your fridge. Dishes you can make show up right below as you tap.",
+ "냉장고 파먹기는 이런 곳이에요": "What this site does",
+ "냉장고에 남은 재료로 오늘 무엇을 만들 수 있는지 알려 주는 무료 집밥 도우미예요. 재료를 고르면 지금 바로 만들 수 있는 요리와, 재료 1~2가지만 더 있으면 되는 요리를 나눠서 보여 드려요.": "A free home-cooking helper that tells you what you can make today with what's left in your fridge. Pick ingredients and you'll see dishes you can make right now, and dishes that need just one or two more items.",
+ "모든 레시피에 재료 양, 만드는 순서, 1인분 예상 재료비와 칼로리를 정리했어요. 양념은 '양념' 줄에서 집에 있는 것만 고르면 되고, 고른 재료는 이 기기에만 저장돼요.": "Every recipe lists amounts, steps, estimated cost and calories per serving. Pick the seasonings you have in the seasoning row; your choices are saved only on this device.",
+ "📖 레시피 {n}개 모두 보기": "📖 See all {n} recipes",
+ "계량: 1컵 200ml · 1큰술 15ml · 1작은술 5ml": "Measures: 1 cup 200 ml · 1 Tbsp 15 ml · 1 tsp 5 ml",
+ "식품성분표 평균값으로 계산한 참고용 추정치예요(선택 재료 포함). ": "Estimates from average food composition data, optional ingredients included. ",
+ "나트륨은 간을 얼마나 하는지, 국물을 얼마나 먹는지에 따라 크게 달라져요.": "Sodium varies a lot with how much you season and how much broth you eat.",
+ "예상 재료비는 사용한 양만 계산한 어림값이에요(KAMIS·통계청 가격 참고). 실제로는 한 팩 단위로 사서 더 들 수 있어요.": "Estimated cost covers only the amounts used (based on KAMIS and Statistics Korea prices). You may spend more since ingredients come in packs.",
+ "예상 재료비는 사용한 양만 계산한 어림값이에요(대형마트·온라인 평균가 기준). 실제로는 한 팩 단위로 사서 더 들 수 있어요.": "Estimated cost covers only the amounts used (average supermarket and online prices). You may spend more since ingredients come in packs.",
+ "{name} 만드는 법: {desc} {m}분, 1인분 {k}kcal.": "How to make {name}: {desc} {m} min, {k} kcal per serving.",
+ "최근": "Recent",
+ "내가 고른 재료 {n}개": "My ingredients ({n})",
+ "수입·납부·자산": "Income, bills and assets",
+ "'🧾 납부' 탭에 카드값·관리비처럼 매달 내는 돈을 한 번 등록하면 달마다 냈는지 체크하고 덜 낸 돈을 알려 드려요. '🏦 자산' 탭에는 원하는 날 통장·적금 잔액을 적어 순자산이 얼마나 늘었는지 볼 수 있어요.": "The income, bills and assets tabs are available on the Korean page for now."
 }
