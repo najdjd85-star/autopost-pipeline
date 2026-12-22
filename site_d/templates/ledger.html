@@ -37,7 +37,16 @@
 </form>
 </section>
 
-<section class="hb-form" aria-label="{%t 기록하기%}">
+<div id="hb-modes" class="seg hb-modes" role="group" aria-label="{%t 입력 방식%}" hidden><button type="button" data-m="form" class="segb on">✏️ {%t 직접 입력%}</button><button type="button" data-m="chat" class="segb">💬 {%t 말로 하기·물어보기%}</button></div>
+
+<section id="hb-mchat" class="hb-form hb-chatbox" aria-label="{%t 말로 하기·물어보기%}" hidden>
+<div id="hb-chat" class="hb-chat" aria-live="polite"></div>
+<div class="hb-qrow"><textarea id="hb-q" rows="1" maxlength="1000" placeholder="{%t 예: 어제 마트 3만2천원, 커피 4500원 썼어 / 이번 달 정리해줘%}" aria-label="{%t 적거나 물어보기%}"></textarea><button id="hb-qgo" class="btn" type="button">{%t 보내기%}</button></div>
+<p class="note">🎤 {%t 키보드의 마이크를 누르면 말로 입력할 수 있어요. 문장은 이 기기 안에서만 읽고 어디로도 보내지 않아요.%}</p>
+</section>
+
+<section id="hb-mform" class="hb-form" aria-label="{%t 기록하기%}">
+<div id="hb-freq" class="hb-freq" hidden></div>
 <div class="hb-formtop">
 <div id="hb-type" class="seg" role="group" aria-label="{%t 지출·수입%}"><button type="button" data-t="out" class="segb on">{%t 지출%}</button><button type="button" data-t="in" class="segb">{%t 수입%}</button></div>
 <input id="hb-date" type="date" aria-label="{%t 날짜%}">
@@ -86,6 +95,7 @@
 <h2>{%t 이렇게 쓰세요%}</h2>
 <ul class="hb-how">
 <li>{%t 결제하자마자 금액과 분류만 눌러 두세요. 몰아서 쓰면 빠뜨리기 쉬워요.%}</li>
+<li>{%t '말로 하기'에 "월급 320만원 들어왔고 관리비 18만, 마트 8만2천원 썼어"처럼 적으면 항목별로 나눠서 한 번에 기록해요. "이번 달 정리해줘", "식비 얼마야?"처럼 물어봐도 돼요.%}</li>
 <li>{%t 한 달 예산을 정하면 남은 날 동안 하루에 얼마씩 쓰면 되는지 알려 드려요.%}</li>
 <li>{%t 기록을 누르면 고칠 수 있어요.%}</li>
 <li>{%t 월세·관리비·통신비처럼 매달 나가는 돈은 나가는 날 바로 적어 두면 한 달 지출이 정확해져요.%}</li>
@@ -98,5 +108,6 @@
 </div>
 <script>window.HB={{HBDATA}};</script>
 <script src="assets/ledger.js"></script>
+<script src="assets/ledger_ai.js"></script>
 </body>
 </html>

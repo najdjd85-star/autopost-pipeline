@@ -580,5 +580,15 @@
  "교육": "Education",
  "경조사·선물": "Gifts and events",
  "부수입": "Side income",
- "이자·배당": "Interest and dividends"
+ "이자·배당": "Interest and dividends",
+ "'말로 하기'에 \"월급 320만원 들어왔고 관리비 18만, 마트 8만2천원 썼어\"처럼 적으면 항목별로 나눠서 한 번에 기록해요. \"이번 달 정리해줘\", \"식비 얼마야?\"처럼 물어봐도 돼요.": "Tap an item under 'Frequent' to fill in the form with one touch.",
+ "말로 하기·물어보기": "Say it or ask",
+ "보내기": "Send",
+ "예: 어제 마트 3만2천원, 커피 4500원 썼어 / 이번 달 정리해줘": "Korean sentences only",
+ "입력 방식": "Input method",
+ "자주 쓰는 기록": "Frequent",
+ "적거나 물어보기": "Write or ask",
+ "직접 입력": "Type it in",
+ "채웠어요. 날짜를 확인하고 '기록하기'를 누르세요.": "Filled in. Check the date and tap 'Record'.",
+ "키보드의 마이크를 누르면 말로 입력할 수 있어요. 문장은 이 기기 안에서만 읽고 어디로도 보내지 않아요.": "Tap the microphone on your keyboard to speak. Sentences are read only on this device and never sent anywhere."
 }

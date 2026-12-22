@@ -308,4 +308,48 @@
   $("hb-date").value = today(); $("hb-date").max = ymd(new Date(now.getFullYear() + 1, 11, 31));
   if (!canStore) { err(L("noStore")); }
   setType("out"); resetForm(); draw();
+
+  // ---- 자주 쓰는 기록(최근 120일에 2번 이상 같은 분류·메모·금액) → 누르면 입력 칸을 채운다 ----
+  function drawFreq() {
+    var box = $("hb-freq"); if (!box) { return; }
+    var since = ymd(new Date(now.getFullYear(), now.getMonth(), now.getDate() - 120)), cnt = {}, ex = {};
+    db.rows.forEach(function (r) { if (r.d >= since && r.m) { var k = r.t + "|" + r.c + "|" + r.m + "|" + r.a; cnt[k] = (cnt[k] || 0) + 1; ex[k] = r; } });
+    var keys = Object.keys(cnt).filter(function (k) { return cnt[k] >= 2; }).sort(function (a, b) { return cnt[b] - cnt[a]; }).slice(0, 6);
+    box.textContent = ""; box.hidden = !keys.length;
+    if (!keys.length) { return; }
+    box.appendChild(el("span", "hb-freqt", L("freqT")));
+    keys.forEach(function (k) {
+      var r = ex[k], b = el("button", "hb-fchip", catOf(r).e + " " + r.m + " " + fmt(r.a)); b.type = "button";
+      b.addEventListener("click", function () {
+        if (editId) { resetForm(); }
+        setType(r.t, true); cat = r.c; drawCats();
+        $("hb-amt").value = fmt(r.a); $("hb-memo").value = r.m; $("hb-date").value = today();
+        err(L("freqOk"), true); $("hb-add").focus();
+      });
+      box.appendChild(b);
+    });
+  }
+  var draw0 = draw;
+  draw = function () { draw0(); drawFreq(); };
+  draw();
+
+  // ---- 대화형 입력(ledger_ai.js)이 쓰는 연결 고리 ----
+  window.HBX = {
+    rows: function () { return db.rows; },
+    budget: function () { return db.budget || 0; },
+    setBudget: function (n) { db.budget = Math.min(Math.max(0, Math.round(n)), 9999999999); save(); draw(); },
+    add: function (list) {
+      var ids = [], last = "";
+      list.forEach(function (x) { var r = fixCat({ id: newId() + ids.length, d: x.d, t: x.t, c: x.c, a: Math.min(Math.round(x.a), 9999999999), m: String(x.m || "").slice(0, 40) }); db.rows.push(r); ids.push(r.id); if (r.d > last) { last = r.d; } });
+      if (!save()) { return []; }
+      if (last) { var p = parseD(last); view = { y: p.getFullYear(), m: p.getMonth() }; }
+      draw(); return ids;
+    },
+    removeIds: function (ids) { var s = {}; ids.forEach(function (i) { s[i] = 1; }); db.rows = db.rows.filter(function (r) { return !s[r.id]; }); save(); draw(); },
+    lastRow: function () { var b = null; db.rows.forEach(function (r) { if (!b || r.id > b.id) { b = r; } }); return b; },
+    remove: remove,
+    learned: function () { if (!db.learn || typeof db.learn !== "object") { db.learn = {}; } return db.learn; },
+    save: save, catOf: catOf, won: won, fmt: fmt, ymd: ymd, parseD: parseD, cats: { out: OUT, "in": IN },
+    mode: function (m) { if (m) { db.mode = m; save(); } return db.mode || "form"; }
+  };
 })();

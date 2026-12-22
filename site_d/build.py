@@ -1057,6 +1057,7 @@ LEDGER_UI = {
     "nothing": "아직 저장할 기록이 없어요.", "csvHead": "날짜,구분,분류,금액,메모", "inc": "수입", "exp": "지출",
     "saved": "기록 {n}개를 백업 파일로 저장했어요.", "loaded": "새 기록 {n}개를 불러왔어요.", "badFile": "이 가계부의 백업 파일이 아니에요.",
     "bkHint": "마지막 백업 후 한 달이 지났어요. 백업 파일로 저장해 두세요.",
+    "freqT": "자주 쓰는 기록", "freqOk": "채웠어요. 날짜를 확인하고 '기록하기'를 누르세요.",
 }
 LEDGER_CATS = {
     "out": [("food", "🍚", "식비"), ("cafe", "☕", "카페·간식"), ("mart", "🛒", "마트·생활"), ("house", "🏠", "주거·관리비"),
@@ -1517,6 +1518,7 @@ def main() -> None:
     shutil.copy(HERE / "static" / "meal.js", DIST / "assets" / "meal.js")
     shutil.copy(HERE / "static" / "steps.js", DIST / "assets" / "steps.js")
     shutil.copy(HERE / "static" / "ledger.js", DIST / "assets" / "ledger.js")
+    shutil.copy(HERE / "static" / "ledger_ai.js", DIST / "assets" / "ledger_ai.js")
     if (HERE / "promo_media").exists():   # 홍보 영상 등(인스타·스레드가 공개 주소로 가져간다): https://…/promo/<파일>
         shutil.copytree(HERE / "promo_media", DIST / "promo")
     multi = len([c for c in INDEXABLE if pages.get(c)]) > 1
@@ -1536,7 +1538,7 @@ def main() -> None:
     # 브라우저·서버 캐시가 옛 css/js 를 계속 쓰지 않도록 파일 주소에 내용 해시를 붙인다
     import hashlib
 
-    ver = hashlib.md5((HERE / "static" / "app.js").read_bytes() + (HERE / "static" / "style.css").read_bytes() + (HERE / "static" / "list.js").read_bytes() + (HERE / "static" / "catsearch.js").read_bytes() + (HERE / "static" / "meal.js").read_bytes() + (HERE / "static" / "steps.js").read_bytes() + (HERE / "static" / "ledger.js").read_bytes()).hexdigest()[:8]
+    ver = hashlib.md5((HERE / "static" / "app.js").read_bytes() + (HERE / "static" / "style.css").read_bytes() + (HERE / "static" / "list.js").read_bytes() + (HERE / "static" / "catsearch.js").read_bytes() + (HERE / "static" / "meal.js").read_bytes() + (HERE / "static" / "steps.js").read_bytes() + (HERE / "static" / "ledger.js").read_bytes() + (HERE / "static" / "ledger_ai.js").read_bytes()).hexdigest()[:8]
     import re as _re2
 
     img_re = _re2.compile(r"assets/img/(?:t/)?[A-Za-z0-9_.\-]+\.jpg")
@@ -1551,7 +1553,7 @@ def main() -> None:
 
     for page in DIST.rglob("*.html"):
         t = img_re.sub(img_ver, page.read_text(encoding="utf-8"))
-        t2 = t.replace('assets/style.css"', f'assets/style.css?v={ver}"').replace('assets/app.js"', f'assets/app.js?v={ver}"').replace('assets/list.js"', f'assets/list.js?v={ver}"').replace('assets/catsearch.js"', f'assets/catsearch.js?v={ver}"').replace('assets/meal.js"', f'assets/meal.js?v={ver}"').replace('assets/steps.js"', f'assets/steps.js?v={ver}"').replace('assets/ledger.js"', f'assets/ledger.js?v={ver}"')
+        t2 = t.replace('assets/style.css"', f'assets/style.css?v={ver}"').replace('assets/app.js"', f'assets/app.js?v={ver}"').replace('assets/list.js"', f'assets/list.js?v={ver}"').replace('assets/catsearch.js"', f'assets/catsearch.js?v={ver}"').replace('assets/meal.js"', f'assets/meal.js?v={ver}"').replace('assets/steps.js"', f'assets/steps.js?v={ver}"').replace('assets/ledger.js"', f'assets/ledger.js?v={ver}"').replace('assets/ledger_ai.js"', f'assets/ledger_ai.js?v={ver}"')
         t2 = t2.replace("</body>", SW_REGISTER + "</body>", 1) if "serviceWorker" not in t2 else t2
         if t2 != t:
             page.write_text(t2, encoding="utf-8")
