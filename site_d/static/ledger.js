@@ -2,6 +2,8 @@
   // 가계부(생활 전체): 금액 → 분류 → 기록하기. 기록은 이 브라우저(localStorage "fridge_ledger")에만 저장하고 어디로도 보내지 않는다.
   var H = window.HB, U = H.ui, KEY = "fridge_ledger";
   var OUT = H.cats.out, IN = H.cats["in"];
+  var DICT = window.HBDICT || { match: function () { return null; }, subs: function () { return []; } };
+  var KO = H.loc === "ko-KR";
   function L(k, v) { var s = U[k] != null ? U[k] : k; if (v) { Object.keys(v).forEach(function (n) { s = s.split("{" + n + "}").join(v[n]); }); } return s; }
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text != null) { e.textContent = text; } return e; }
@@ -24,10 +26,46 @@
   function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 
   // ---- 화면 상태 ----
-  var now = new Date(), view = { y: now.getFullYear(), m: now.getMonth() };
-  var type = "out", cat = OUT[0].k, editId = null, undo = null, undoTimer = 0;
-  function mkey(y, m) { return y + "-" + pad(m + 1); }
-  function inMonth(r) { return r.d.slice(0, 7) === mkey(view.y, view.m); }
+  var now = new Date(), off = 0;   // off: 지금 예산 기간에서 몇 칸 앞/뒤를 보는지
+  var type = "out", cat = OUT[0].k, catTouched = false, editId = null, undo = null, undoTimer = 0, openCat = "";
+
+  // ---- 예산 기간: 매달(시작일) · 매주(시작 요일) · 직접 정한 기간(같은 길이로 이어짐) ----
+  function lastDay(y, m) { return new Date(y, m + 1, 0).getDate(); }
+  function addD(d, n) { return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+  function cfg() {
+    var p = db.period || {}, t = p.type === "week" || p.type === "custom" ? p.type : "month";
+    if (t === "custom" && !(/^\d{4}-\d{2}-\d{2}$/.test(p.from || "") && /^\d{4}-\d{2}-\d{2}$/.test(p.to || "") && p.to >= p.from)) { t = "month"; }
+    return { type: t, start: t === "week" ? ((+p.start || 0) % 7 + 7) % 7 : Math.min(Math.max(+p.start || 1, 1), 31), from: p.from, to: p.to };
+  }
+  function mStart(y, m, S) { var d = new Date(y, m, 1); return new Date(d.getFullYear(), d.getMonth(), Math.min(S, lastDay(d.getFullYear(), d.getMonth()))); }
+  function periodAt(o) {
+    var c = cfg(), t = new Date(now.getFullYear(), now.getMonth(), now.getDate()), f, e;
+    if (c.type === "custom") {
+      var a = parseD(c.from), b = parseD(c.to), len = Math.round((b - a) / 864e5) + 1;
+      f = addD(a, len * o); e = addD(b, len * o);
+    } else if (c.type === "week") {
+      f = addD(t, -((t.getDay() - c.start + 7) % 7) + 7 * o); e = addD(f, 6);
+    } else {
+      var y = t.getFullYear(), m = t.getMonth();
+      if (t < mStart(y, m, c.start)) { m -= 1; }
+      f = mStart(y, m + o, c.start); e = addD(mStart(y, m + o + 1, c.start), -1);
+    }
+    return { f: ymd(f), to: ymd(e), type: c.type, plain: c.type === "month" && c.start === 1, off: o };
+  }
+  function offsetOf(d) {   // 날짜 d 가 들어 있는 기간의 칸 번호
+    var o = 0, p = periodAt(0), n = 0;
+    while (d < p.f && n++ < 2000) { p = periodAt(--o); }
+    while (d > p.to && n++ < 2000) { p = periodAt(++o); }
+    return o;
+  }
+  function pLabel(p) {
+    if (p.plain) { return parseD(p.f).toLocaleDateString(H.loc, { year: "numeric", month: "long" }); }
+    var a = parseD(p.f), b = parseD(p.to), o = { month: "short", day: "numeric" };
+    if (a.getFullYear() !== now.getFullYear() || b.getFullYear() !== now.getFullYear()) { o.year = "2-digit"; }
+    return a.toLocaleDateString(H.loc, o) + " ~ " + b.toLocaleDateString(H.loc, o);
+  }
+  var P = periodAt(0);
+  function inView(r) { return r.d >= P.f && r.d <= P.to; }
 
   function err(msg, ok) { var e = $("hb-err"); e.textContent = msg || ""; e.className = "hb-err" + (ok ? " ok" : ""); }
 
@@ -38,13 +76,13 @@
       var b = el("button", "hb-cat" + (c.k === cat ? " on" : "")); b.type = "button";
       b.setAttribute("aria-pressed", c.k === cat ? "true" : "false");
       b.appendChild(el("span", "em", c.e)); b.appendChild(el("span", "", c.n));
-      b.addEventListener("click", function () { cat = c.k; drawCats(); });
+      b.addEventListener("click", function () { cat = c.k; catTouched = true; drawCats(); });
       box.appendChild(b);
     });
   }
   function setType(t, keepCat) {
     type = t;
-    if (!keepCat) { cat = (t === "out" ? OUT : IN)[0].k; }
+    if (!keepCat) { cat = (t === "out" ? OUT : IN)[0].k; catTouched = false; autoCat(); }
     Array.prototype.forEach.call($("hb-type").querySelectorAll("button"), function (b) { b.classList.toggle("on", b.getAttribute("data-t") === t); });
     drawCats();
   }
@@ -53,10 +91,10 @@
   function drawSummary(rows) {
     var spent = 0, inc = 0;
     rows.forEach(function (r) { if (r.t === "in") { inc += r.a; } else { spent += r.a; } });
-    var cur = view.y === now.getFullYear() && view.m === now.getMonth();
-    var past = view.y < now.getFullYear() || (view.y === now.getFullYear() && view.m < now.getMonth());
-    var b = (rows.length || cur || !past) ? db.budget || 0 : 0;   // 기록이 없는 지난달에는 예산을 적용하지 않는다
-    $("hb-sumlabel").textContent = b ? L(cur ? "leftT" : "leftM") : L(cur ? "spentT" : "spentM");
+    var td = today(), cur = P.f <= td && td <= P.to, past = P.to < td;
+    var b = (rows.length || cur || !past) ? db.budget || 0 : 0;   // 기록이 없는 지난 기간에는 예산을 적용하지 않는다
+    var sfx = P.type === "week" ? "W" : P.type === "custom" || !P.plain ? "C" : "T";
+    $("hb-sumlabel").textContent = b ? L(cur ? "left" + sfx : "leftM") : L(cur ? "spent" + sfx : "spentM");
     $("hb-budbtn").textContent = db.budget ? L("budgetIs", { won: won(db.budget) }) : L("setBudget");
     var fill = $("hb-barfill"), daily = $("hb-daily");
     if (!b) {
@@ -74,7 +112,7 @@
     $("hb-left").classList.toggle("over", left < 0);
     if (left < 0) { daily.textContent = L("over", { won: won(-left) }); }
     else if (cur) {
-      var last = new Date(view.y, view.m + 1, 0).getDate(), days = last - now.getDate() + 1;
+      var days = Math.round((parseD(P.to) - parseD(td)) / 864e5) + 1;
       daily.textContent = L("daily", { d: days, won: won(Math.floor(left / days)) });
     } else if (past) { daily.textContent = L("pastLeft", { won: won(left) }); }
     else { daily.textContent = L("future"); }
@@ -90,11 +128,26 @@
     keys.forEach(function (k) { mx = Math.max(mx, by[k]); });
     var tot = 0; keys.forEach(function (k) { tot += by[k]; });
     keys.forEach(function (k) {
-      var c = catOf({ t: "out", c: k }), row = el("div", "hb-crow");
+      var c = catOf({ t: "out", c: k }), row = el(KO ? "button" : "div", "hb-crow" + (KO ? " tap" : "") + (openCat === k ? " open" : ""));
+      if (KO) { row.type = "button"; row.setAttribute("aria-expanded", openCat === k ? "true" : "false"); }
       row.appendChild(el("span", "hb-cname", c.e + " " + c.n));
       var bar = el("span", "hb-cbar"), f = el("i"); f.style.width = (by[k] / mx * 100) + "%"; bar.appendChild(f); row.appendChild(bar);
       row.appendChild(el("span", "hb-camt", won(by[k]) + " · " + Math.round(by[k] / tot * 100) + "%"));
       box.appendChild(row);
+      if (!KO) { return; }
+      row.addEventListener("click", function () { openCat = openCat === k ? "" : k; drawByCat(rows); });
+      if (openCat !== k) { return; }
+      var sb = {}, sn = {}, other = L("subEtc");   // 세부 항목: 메모의 단어로 나눈다(옛 기록도 바로 나뉜다)
+      rows.forEach(function (r) { if (r.t === "in" || r.c !== k) { return; } var m = DICT.match(r.m, "out", k), s2 = m ? m.s : other; sb[s2] = (sb[s2] || 0) + r.a; sn[s2] = (sn[s2] || 0) + 1; });
+      var sub = el("div", "hb-subs");
+      Object.keys(sb).sort(function (a, b2) { return a === other ? 1 : b2 === other ? -1 : sb[b2] - sb[a]; }).forEach(function (s2) {
+        var line = el("div", "hb-sub");
+        line.appendChild(el("span", "", s2 + " · " + L("times", { n: sn[s2] })));
+        line.appendChild(el("b", "", won(sb[s2])));
+        sub.appendChild(line);
+      });
+      if (sb[other]) { sub.appendChild(el("p", "hb-subnote", L("subHint"))); }
+      box.appendChild(sub);
     });
     $("hb-inc").textContent = inc ? L("incT", { won: won(inc) }) : "";
   }
@@ -128,15 +181,16 @@
   }
 
   function draw() {
-    $("hb-mlabel").textContent = new Date(view.y, view.m, 1).toLocaleDateString(H.loc, { year: "numeric", month: "long" });
-    $("hb-next").disabled = view.y === now.getFullYear() && view.m === now.getMonth();
-    var rows = db.rows.filter(inMonth);
+    P = periodAt(off);
+    $("hb-mlabel").textContent = pLabel(P);
+    $("hb-next").disabled = off >= 0;
+    var rows = db.rows.filter(inView);
     drawSummary(rows); drawByCat(rows); drawList(rows); drawBackupHint();
   }
 
   // ---- 입력 ----
   function resetForm() {
-    editId = null; $("hb-amt").value = ""; $("hb-memo").value = "";
+    editId = null; catTouched = false; $("hb-amt").value = ""; $("hb-memo").value = "";
     $("hb-add").textContent = L("add"); $("hb-cancel").hidden = true;
   }
   function submit() {
@@ -148,12 +202,12 @@
     if (editId) { db.rows = db.rows.map(function (r) { return r.id === editId ? row : r; }); }
     else { db.rows.push(row); }
     if (!save()) { return; }
-    var p = parseD(d); view = { y: p.getFullYear(), m: p.getMonth() };
+    off = Math.min(0, offsetOf(d));
     err(editId ? L("updated") : L("added", { won: won(a) }), true);
     resetForm(); draw();
   }
   function startEdit(r) {
-    editId = r.id; setType(r.t, true); cat = r.c; drawCats();
+    editId = r.id; setType(r.t, true); cat = r.c; catTouched = true; drawCats();
     $("hb-date").value = r.d; $("hb-amt").value = fmt(r.a); $("hb-memo").value = r.m || "";
     $("hb-add").textContent = L("update"); $("hb-cancel").hidden = false; err("");
     draw();
@@ -174,18 +228,6 @@
   });
 
   // ---- 카드 결제 문자 ----
-  var GUESS = [
-    ["food", /배달의민족|배민|요기요|쿠팡이츠|땡겨요|식당|김밥|분식|치킨|피자|버거|맥도날드|롯데리아|버거킹|국밥|고기|횟집|반점|짬뽕|뷔페|레스토랑|주점|포차|정육|청과|반찬/],
-    ["cafe", /카페|커피|스타벅스|투썸|이디야|메가커피|메가MGC|빽다방|컴포즈|베이커리|파리바게뜨|뚜레쥬르|배스킨|던킨/],
-    ["mart", /마트|이마트|홈플러스|롯데슈퍼|하나로|농협|컬리|쿠팡|식자재|더프레시|노브랜드|트레이더스|코스트코|다이소|편의점|CU|GS25|세븐일레븐|이마트24|세탁/],
-    ["trans", /택시|카카오T|티머니|버스|지하철|코레일|KTX|SRT|주유|오일|에너지|칼텍스|S-OIL|하이패스|주차|자동차|정비/],
-    ["phone", /통신|SKT|KT|LG유플러스|U\+|알뜰폰/],
-    ["house", /관리비|월세|도시가스|한전|전기|수도|아파트/],
-    ["health", /병원|의원|약국|치과|한의원|안과|피부과|정형외과|내과|소아과/],
-    ["shop", /올리브영|무신사|지그재그|에이블리|미용실|헤어|네일|유니클로|자라|백화점|아울렛/],
-    ["fun", /넷플릭스|유튜브|티빙|웨이브|디즈니|CGV|메가박스|롯데시네마|서점|교보|예스24|알라딘|여행|호텔|숙박|야놀자|여기어때/],
-    ["edu", /학원|교습|학습지|인강|강의|클래스/]
-  ];
 
   function parseSms(t) {
     if (/취소/.test(t)) { return { cancel: true }; }
@@ -211,7 +253,7 @@
     }
     shop = shop.replace(/(누적|잔액|사용가능).*$/, "").replace(/\s+/g, " ").trim().slice(0, 24);
     if (shop) { out.m = shop; }
-    for (var i = 0; i < GUESS.length; i++) { if (GUESS[i][1].test(shop || t)) { out.c = GUESS[i][0]; break; } }
+    var g = DICT.match(shop, "out") || DICT.match(t, "out"); if (g) { out.c = g.c; }
     return out;
   }
   $("hb-smsgo").addEventListener("click", function () {
@@ -220,7 +262,7 @@
     if (!r.a) { err(L("smsNone")); return; }
     if (editId) { resetForm(); }
     setType("out");
-    if (r.c) { cat = r.c; drawCats(); }
+    if (r.c) { cat = r.c; catTouched = true; drawCats(); }
     $("hb-amt").value = fmt(r.a);
     if (r.d) { $("hb-date").value = r.d; }
     if (r.m) { $("hb-memo").value = r.m; }
@@ -230,14 +272,44 @@
   });
 
   // ---- 예산 ----
+  var ptype = "month";
+  function setPType(t) {
+    ptype = t;
+    Array.prototype.forEach.call($("hb-ptype").querySelectorAll("button"), function (b) { var on = b.getAttribute("data-p") === t; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
+    $("hb-pmonth").hidden = t !== "month"; $("hb-pweek").hidden = t !== "week"; $("hb-pcustom").hidden = t !== "custom";
+    $("hb-perr").textContent = "";
+  }
+  (function fillPeriodOpts() {
+    var ds = $("hb-pday"), ws = $("hb-pwday");
+    for (var d = 1; d <= 28; d++) { var o = el("option", "", String(d)); o.value = d; ds.appendChild(o); }
+    var lo = el("option", "", L("lastDay")); lo.value = 31; ds.appendChild(lo);
+    [1, 2, 3, 4, 5, 6, 0].forEach(function (w) { var o2 = el("option", "", new Date(2026, 1, w + 1).toLocaleDateString(H.loc, { weekday: "long" })); o2.value = w; ws.appendChild(o2); });   // 2026-02-01 은 일요일, 02-02 는 월요일
+    Array.prototype.forEach.call($("hb-ptype").querySelectorAll("button"), function (b) { b.addEventListener("click", function () { setPType(b.getAttribute("data-p")); }); });
+  })();
   $("hb-budbtn").addEventListener("click", function () {
     var f = $("hb-budform"); f.hidden = !f.hidden;
-    if (!f.hidden) { $("hb-budget").value = db.budget ? fmt(db.budget) : ""; $("hb-budget").focus(); }
+    if (!f.hidden) {
+      var c = cfg(), p0 = periodAt(0);
+      $("hb-budget").value = db.budget ? fmt(db.budget) : "";
+      $("hb-pday").value = c.type === "month" ? Math.min(c.start, 28) === c.start ? c.start : 31 : 1;
+      $("hb-pwday").value = c.type === "week" ? c.start : 1;
+      $("hb-pfrom").value = c.type === "custom" ? c.from : p0.f; $("hb-pto").value = c.type === "custom" ? c.to : p0.to;
+      setPType(c.type); $("hb-budget").focus();
+    }
   });
   $("hb-budcancel").addEventListener("click", function () { $("hb-budform").hidden = true; });
   $("hb-budform").addEventListener("submit", function (e) {
     e.preventDefault();
+    var per;
+    if (ptype === "custom") {
+      var a = $("hb-pfrom").value, b = $("hb-pto").value;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(a) || !/^\d{4}-\d{2}-\d{2}$/.test(b) || b < a) { $("hb-perr").textContent = L("badRange"); return; }
+      if ((parseD(b) - parseD(a)) / 864e5 > 400) { $("hb-perr").textContent = L("longRange"); return; }
+      per = { type: "custom", from: a, to: b };
+    } else if (ptype === "week") { per = { type: "week", start: +$("hb-pwday").value }; }
+    else { per = { type: "month", start: +$("hb-pday").value || 1 }; }
     db.budget = Math.min(num($("hb-budget").value), 9999999999);
+    db.period = per; off = 0;
     if (save()) { $("hb-budform").hidden = true; draw(); }
   });
 
@@ -298,13 +370,19 @@
   Array.prototype.forEach.call(document.querySelectorAll(".hb-quick button"), function (b) {
     b.addEventListener("click", function () { err(""); $("hb-amt").value = fmt(num($("hb-amt").value) + (+b.getAttribute("data-v"))); });
   });
+  function autoCat() {   // 분류를 직접 누르지 않았으면 메모 단어로 분류를 골라 준다(예: 뼈해장국 → 식비)
+    if (catTouched || editId) { return; }
+    var g = DICT.match($("hb-memo").value, type);
+    if (g && g.c !== cat) { cat = g.c; drawCats(); }
+  }
+  $("hb-memo").addEventListener("input", autoCat);
   ["hb-amt", "hb-memo"].forEach(function (id) {
     $(id).addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); submit(); } });
   });
   $("hb-add").addEventListener("click", submit);
   $("hb-cancel").addEventListener("click", function () { resetForm(); err(""); draw(); });
-  $("hb-prev").addEventListener("click", function () { view.m -= 1; if (view.m < 0) { view.m = 11; view.y -= 1; } draw(); });
-  $("hb-next").addEventListener("click", function () { view.m += 1; if (view.m > 11) { view.m = 0; view.y += 1; } draw(); });
+  $("hb-prev").addEventListener("click", function () { off -= 1; openCat = ""; draw(); });
+  $("hb-next").addEventListener("click", function () { if (off < 0) { off += 1; openCat = ""; draw(); } });
   $("hb-date").value = today(); $("hb-date").max = ymd(new Date(now.getFullYear() + 1, 11, 31));
   if (!canStore) { err(L("noStore")); }
   setType("out"); resetForm(); draw();
@@ -337,12 +415,13 @@
   window.HBX = {
     rows: function () { return db.rows; },
     budget: function () { return db.budget || 0; },
-    setBudget: function (n) { db.budget = Math.min(Math.max(0, Math.round(n)), 9999999999); save(); draw(); },
+    setBudget: function (n, per) { if (n != null) { db.budget = Math.min(Math.max(0, Math.round(n)), 9999999999); } if (per) { db.period = per; off = 0; } save(); draw(); },
+    period: periodAt, periodLabel: pLabel, periodCfg: cfg, dict: DICT,
     add: function (list) {
       var ids = [], last = "";
       list.forEach(function (x) { var r = fixCat({ id: newId() + ids.length, d: x.d, t: x.t, c: x.c, a: Math.min(Math.round(x.a), 9999999999), m: String(x.m || "").slice(0, 40) }); db.rows.push(r); ids.push(r.id); if (r.d > last) { last = r.d; } });
       if (!save()) { return []; }
-      if (last) { var p = parseD(last); view = { y: p.getFullYear(), m: p.getMonth() }; }
+      if (last) { off = Math.min(0, offsetOf(last)); }
       draw(); return ids;
     },
     removeIds: function (ids) { var s = {}; ids.forEach(function (i) { s[i] = 1; }); db.rows = db.rows.filter(function (r) { return !s[r.id]; }); save(); draw(); },

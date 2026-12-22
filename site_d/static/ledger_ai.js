@@ -17,28 +17,6 @@
   function pct(a, b) { return b ? Math.round(a / b * 100) : 0; }
 
   // ---------------------------------------------------------------- 분류 단어
-  var KW = [
-    ["gift", /축의금|조의금|부조|경조사|결혼식|돌잔치|장례|선물|생일|기념일|용돈\s*(?:을\s*)?(?:드렸|드림|드리|줬|주고|보냈)|세뱃돈|헌금|기부|후원/],
-    ["house", /관리비|월세|전세|임대료|이자\s*(?:냈|납부)|대출\s*이자|가스비|가스요금|도시가스|전기세|전기료|전기요금|한전|수도세|수도요금|난방비|공과금|아파트|집세|보험료|보험/],
-    ["phone", /통신비|통신요금|휴대폰|핸드폰|폰\s*요금|폰값|인터넷|요금제|SKT|KT(?!X)|LG\s*U|유플러스|알뜰폰|와이파이/],
-    ["health", /병원|의원|약국|약값|약\s|치과|한의원|안과|피부과|정형외과|내과|소아과|진료|검진|건강검진|영양제|헬스|필라테스|요가|운동|PT|마사지/],
-    ["edu", /학원|교육비|강의|인강|학습지|등록금|교재|수업료|수업|과외|문제집|레슨|클래스/],
-    ["trans", /택시|카카오T|버스|지하철|교통비|교통카드|티머니|주유|기름값|기름|충전비|주차|톨비|통행료|하이패스|KTX|SRT|기차|코레일|고속버스|항공|비행기|자동차|차량|정비|세차|타이어|자동차세|따릉이|킥보드/],
-    ["fun", /영화|CGV|메가박스|롯데시네마|넷플릭스|유튜브\s*프리미엄|유튜브|티빙|웨이브|쿠팡플레이|디즈니|왓챠|멜론|스포티파이|지니|구독|게임|여행|숙박|호텔|펜션|캠핑|공연|콘서트|전시|뮤지컬|책|서점|교보|예스24|알라딘|취미|노래방|PC방|볼링|골프|낚시|놀이공원/],
-    ["shop", /옷|의류|신발|가방|쇼핑|무신사|지그재그|에이블리|유니클로|자라|백화점|아울렛|미용실|헤어|파마|염색|네일|화장품|올리브영|향수|액세서리|안경|렌즈/],
-    ["cafe", /카페|커피|아메리카노|라떼|스타벅스|스벅|투썸|이디야|메가커피|빽다방|컴포즈|할리스|폴바셋|간식|빵|베이커리|파리바게뜨|뚜레쥬르|디저트|케이크|아이스크림|배스킨|던킨|도넛|과자|음료/],
-    ["food", /식비|밥값|아침|점심|저녁|야식|외식|식당|회식|배달|배민|배달의민족|요기요|쿠팡이츠|김밥|분식|떡볶이|라면|치킨|피자|햄버거|버거|맥도날드|롯데리아|버거킹|맘스터치|국밥|찌개|고기|삼겹살|소고기|횟집|회|초밥|스시|짜장|짬뽕|중국집|돈까스|파스타|샐러드|도시락|편의점\s*도시락|반찬|정육|청과|과일|채소|야채|장보기|장\s*봄|장\s*봤|식재료|쌀|술|맥주|소주|와인|안주|술집|호프|포차|뷔페|레스토랑/],
-    ["food", /만두|두부|계란|달걀|우유|오이|양파|감자|고구마|대파|배추|김치|생선|닭|돼지|햄|소시지|떡|쌀|밀가루|요거트|치즈/],
-    ["mart", /마트|이마트|홈플러스|롯데마트|코스트코|트레이더스|노브랜드|하나로|쿠팡|컬리|마켓컬리|다이소|편의점|CU|GS25|세븐일레븐|이마트24|생필품|생활용품|세제|휴지|화장지|샴푸|치약|기저귀|분유|세탁|청소|가구|이케아|가전|생활/],
-    ["gift", /부모님|어머니|아버지|엄마|아빠|조카|할머니|할아버지|시댁|처가|친정|용돈/]
-  ];
-  var INKW = [
-    ["salary", /월급|급여|연봉|상여|보너스|성과급|인센티브|월급날/],
-    ["side", /알바|아르바이트|부업|부수입|수당|강의료|원고료|프리랜서|외주|판매|팔았|당근|중고/],
-    ["allow", /용돈/],
-    ["interest", /이자|배당/],
-    ["inetc", /환급|캐시백|지원금|보상|정산|돌려받/]
-  ];
   var IN_RE = /월급|급여|연봉|상여|보너스|성과급|인센티브|알바비|알바|부업|부수입|수당|원고료|강의료|받았|받음|받고|받은|들어왔|들어옴|들어와|들어온|입금|수입|벌었|이자\s*(?:받|들어|입금)|배당|환급|캐시백|팔았|판매|당근|지원금|돌려받/;
   var OUT_OVER = /드렸|드림|드리|줬|주고|보냈|냈|납부|송금했|이체했|결제|썼|샀|지출/;
 
@@ -49,9 +27,8 @@
   }
   function guessCat(seg, t) {
     var lc = learnedCat(seg, t); if (lc) { return lc; }
-    var list = t === "in" ? INKW : KW;
-    for (var i = 0; i < list.length; i++) { if (list[i][1].test(seg)) { return list[i][0]; } }
-    return t === "in" ? "inetc" : "etc";
+    var g = X.dict.match(seg, t);
+    return g ? g.c : (t === "in" ? "inetc" : "etc");
   }
 
   // ---------------------------------------------------------------- 금액(아라비아 숫자 + 한글 숫자)
@@ -183,12 +160,27 @@
     else if (/올해|올\s*한\s*해|금년|연간|일년|1년|이번\s*년/.test(q)) { f = y + "-01-01"; to = ymd(t); label = "올해"; kind = "year"; }
     else if (/작년|지난해/.test(q)) { f = (y - 1) + "-01-01"; to = (y - 1) + "-12-31"; label = "작년"; kind = "year"; }
     else if (/전체|지금까지|여태|모든\s*기록|누적/.test(q)) { f = "0000-01-01"; to = "9999-12-31"; label = "지금까지"; kind = "all"; }
-    else if (/지난\s*달|저번\s*달|전달|지난달|전월/.test(q)) { var p = new Date(y, mo - 1, 1); f = ymd(p); to = ymd(new Date(p.getFullYear(), p.getMonth(), lastDay(p.getFullYear(), p.getMonth()))); label = (p.getMonth() + 1) + "월"; }
+    else if (/지난\s*달|저번\s*달|전달|지난달|전월/.test(q) && X.periodCfg().type !== "month") { var p = new Date(y, mo - 1, 1); f = ymd(p); to = ymd(new Date(p.getFullYear(), p.getMonth(), lastDay(p.getFullYear(), p.getMonth()))); label = (p.getMonth() + 1) + "월"; }
     else if ((m = q.match(/(\d{1,2})\s*월(?!\s*\d{1,2}\s*일)/)) && +m[1] >= 1 && +m[1] <= 12) { var M = +m[1] - 1, Y = M > mo ? y - 1 : y; f = Y + "-" + pad(M + 1) + "-01"; to = Y + "-" + pad(M + 1) + "-" + pad(lastDay(Y, M)); label = (M + 1) + "월"; }
-    else { f = y + "-" + pad(mo + 1) + "-01"; to = ymd(t) > f ? y + "-" + pad(mo + 1) + "-" + pad(lastDay(y, mo)) : f; label = "이번 달"; }
+    else if (/지난\s*달|저번\s*달|전달|지난달|전월|지난\s*기간|저번\s*기간/.test(q)) { return bp(-1); }
+    else if (/이번\s*달|이번달|요번\s*달|금월|한\s*달/.test(q) && X.periodCfg().type !== "month") { f = y + "-" + pad(mo + 1) + "-01"; to = y + "-" + pad(mo + 1) + "-" + pad(lastDay(y, mo)); label = "이번 달"; }
+    else { return bp(0); }
     return { f: f, to: to, label: label, kind: kind };
   }
+  function bp(o) {   // 예산 기간(매달 1일이면 그냥 달, 아니면 '이번 기간(12/25~1/24)')
+    var p = X.period(o), cur = o === 0, name;
+    if (p.plain) { name = cur ? "이번 달" : (parseD(p.f).getMonth() + 1) + "월"; }
+    else if (p.type === "week" && cur) { name = "이번 주"; }
+    else { name = (cur ? "이번 기간" : o === -1 ? "지난 기간" : "그 기간") + "(" + X.periodLabel(p) + ")"; }
+    return { f: p.f, to: p.to, label: name, kind: "bp", off: o };
+  }
+  function shortName(p) { return p.label.replace(/\(.*\)$/, ""); }
   function prevPeriod(p) {
+    if (p.kind === "bp") {
+      var q2 = bp(p.off - 1), t0 = ymd(now()), pe = X.period(p.off - 1).to;
+      if (p.f <= t0 && t0 <= p.to) { var n0 = Math.round((parseD(t0) - parseD(p.f)) / 864e5); q2.to = ymd(addDays(parseD(q2.f), n0)); if (q2.to > pe) { q2.to = pe; } q2.label = shortName(q2) + " 같은 날짜까지"; }
+      return q2;
+    }
     var f = parseD(p.f), to = parseD(p.to), t = now();
     if (p.kind === "month") { var a = new Date(f.getFullYear(), f.getMonth() - 1, 1), cut = p.label === "이번 달" ? Math.min(t.getDate(), lastDay(a.getFullYear(), a.getMonth())) : lastDay(a.getFullYear(), a.getMonth()); return { f: ymd(a), to: ymd(new Date(a.getFullYear(), a.getMonth(), cut)), label: (a.getMonth() + 1) + "월" + (p.label === "이번 달" ? " 같은 기간" : "") }; }
     if (p.kind === "week") { return { f: ymd(addDays(f, -7)), to: ymd(addDays(p.label === "이번 주" ? t : to, -7)), label: p.label === "이번 주" ? "지난주 같은 기간" : "그 전주" }; }
@@ -218,6 +210,15 @@
     }
     return "";
   }
+  function subIn(q) {   // 질문 속 세부 항목 이름(한식·중식·배달·술·주유 등)
+    var best = null;
+    X.cats.out.forEach(function (c) {
+      X.dict.subs(c.k, "out").forEach(function (sn) {
+        sn.split(/[·()]/).forEach(function (part) { part = part.trim(); if (part.length >= 2 && q.indexOf(part) > -1 && (!best || part.length > best.len)) { best = { c: c.k, s: sn, len: part.length }; } });
+      });
+    });
+    return best;
+  }
   function catIn(q) { var ks = Object.keys(CATWORDS); for (var i = 0; i < ks.length; i++) { if (CATWORDS[ks[i]].test(q)) { return ks[i]; } } return ""; }
 
   // ---------------------------------------------------------------- 답하기
@@ -225,14 +226,14 @@
   function noData(p) { return p.label + " 기록이 아직 없어요. 예를 들어 \"어제 마트 3만원, 커피 4500원 썼어\"처럼 적어 주세요."; }
   function budgetLine() {
     var b = X.budget(), t = now(); if (!b) { return ""; }
-    var p = period("이번 달"), s = stats(p), left = b - s.out, days = lastDay(t.getFullYear(), t.getMonth()) - t.getDate() + 1;
-    return left >= 0 ? "예산 " + won(b) + " 중 " + won(left) + " 남았어요. 남은 " + days + "일 동안 하루 " + won(Math.floor(left / days)) + "씩 쓰면 돼요." : "이번 달 예산 " + won(b) + "을 " + won(-left) + " 넘었어요.";
+    var p = bp(0), s = stats(p), left = b - s.out, days = Math.round((parseD(p.to) - parseD(ymd(t))) / 864e5) + 1, nm = shortName(p);
+    return left >= 0 ? nm + " 예산 " + won(b) + " 중 " + won(left) + " 남았어요. 남은 " + days + "일 동안 하루 " + won(Math.floor(left / days)) + "씩 쓰면 돼요." : nm + " 예산 " + won(b) + "을 " + won(-left) + " 넘었어요.";
   }
   function forecast() {
-    var t = now(), p = period("이번 달"), s = stats(p), d = t.getDate(), L2 = lastDay(t.getFullYear(), t.getMonth());
+    var t = now(), p = bp(0), s = stats(p), d = Math.round((parseD(ymd(t)) - parseD(p.f)) / 864e5) + 1, L2 = Math.round((parseD(p.to) - parseD(p.f)) / 864e5) + 1;
     if (!s.out) { return ""; }
     var est = Math.round(s.out / d * L2 / 1000) * 1000;
-    return "지금 속도(하루 평균 " + won(Math.round(s.out / d)) + ")면 이번 달 지출은 약 " + won(est) + "이 될 것 같아요." + (X.budget() ? (est > X.budget() ? " 예산보다 약 " + won(est - X.budget()) + " 많아요." : " 예산 안이에요.") : "");
+    return "지금 속도(하루 평균 " + won(Math.round(s.out / d)) + ")면 " + shortName(p) + " 지출은 약 " + won(est) + "이 될 것 같아요." + (X.budget() ? (est > X.budget() ? " 예산보다 약 " + won(est - X.budget()) + " 많아요." : " 예산 안이에요.") : "");
   }
   function catLine(by, tot, k) { return topCats(by, k).map(function (c) { return catEm("out", c) + " " + catName("out", c) + " " + won(by[c]) + " (" + pct(by[c], tot) + "%)"; }).join("\n"); }
   function report(p) {
@@ -244,8 +245,8 @@
       s.out ? "많이 쓴 곳\n" + catLine(s.by, s.out, 3) : "",
       s.out && p.kind !== "day" ? "하루 평균 " + won(Math.round(s.out / days)) + " (" + days + "일 기준)" : "",
       ps.out ? pp.label + "보다 " + won(Math.abs(diff)) + (diff >= 0 ? " 더 썼어요." : " 덜 썼어요.") : "",
-      p.label === "이번 달" ? forecast() : "",
-      p.label === "이번 달" ? budgetLine() : ""
+      p.kind === "bp" && p.off === 0 ? forecast() : "",
+      p.kind === "bp" && p.off === 0 ? budgetLine() : ""
     ]);
   }
   function answer(q) {
@@ -258,15 +259,21 @@
       var lr = X.lastRow(); if (!lr) { return "지울 기록이 없어요."; }
       X.remove(lr.id); return "마지막 기록(" + catName(lr.t, lr.c) + (lr.m ? " " + lr.m : "") + " " + won(lr.a) + ")을 지웠어요. 아래 '되돌리기'로 되살릴 수 있어요.";
     }
-    if (/예산/.test(q) && /(으로|로)?\s*(해|설정|바꿔|변경|정해|잡아|맞춰|올려|내려|늘려|줄여)/.test(q)) {
-      var am = scanAmounts(q); if (!am.length) { return "예산 금액을 같이 적어 주세요. 예: \"예산 150만원으로 해줘\""; }
-      X.setBudget(am[0].a); return "한 달 예산을 " + won(am[0].a) + "으로 정했어요.\n" + budgetLine();
+    if (/예산|월급날|시작일/.test(q) && /(으로|로)?\s*(해|설정|바꿔|변경|정해|잡아|맞춰|올려|내려|늘려|줄여)/.test(q)) {
+      var am = scanAmounts(q), per = null, pm;
+      if (/매주|주간|일주일|한\s*주|주\s*단위/.test(q)) { per = { type: "week", start: 1 }; }
+      else if ((pm = q.match(/(\d{1,2})\s*일\s*(?:부터|시작|기준|로|으로|에)|월급날\D{0,6}(\d{1,2})\s*일|(말일)/))) { per = { type: "month", start: pm[3] ? 31 : Math.min(Math.max(+(pm[1] || pm[2]), 1), 31) }; }
+      else if (/매달|한\s*달|월간|월\s*단위/.test(q)) { per = { type: "month", start: X.periodCfg().type === "month" ? X.periodCfg().start : 1 }; }
+      if (!am.length && !per) { return "예산 금액이나 기간을 같이 적어 주세요. 예: \"예산 150만원으로 해줘\", \"예산 기간 매달 25일부터로 해줘\", \"매주 예산 30만원으로 해줘\""; }
+      X.setBudget(am.length ? am[0].a : null, per);
+      var c2 = X.periodCfg(), desc = c2.type === "week" ? "매주(월요일부터 7일)" : c2.type === "custom" ? "직접 정한 기간" : c2.start === 1 ? "매달 1일부터" : c2.start >= 29 ? "매달 말일부터" : "매달 " + c2.start + "일부터";
+      return lines([(am.length ? "예산을 " + won(am[0].a) + "으로, " : "") + "예산 기간을 " + desc + "로 정했어요. (" + X.periodLabel(X.period(0)) + ")", X.budget() ? budgetLine() : "예산 금액도 정해 주세요. 예: \"예산 150만원으로 해줘\""]);
     }
     if (/예산\s*(?:없애|지워|삭제|빼)/.test(q)) { X.setBudget(0); return "예산을 지웠어요."; }
     s = stats(p);
     if (/정리|요약|분석|리포트|보고서|결산|한눈에|어땠|어때|상황|현황/.test(q)) { return report(p); }
     if (/비교|대비|보다|늘었|줄었|차이|변화/.test(q)) {
-      if (/(지난|저번)\s*(달|주)|전달|전월|전주/.test(q) && !/(전전|그\s*전)/.test(q)) { p = period(/주/.test(q) ? "이번 주" : "이번 달"); s = stats(p); }   // '지난달이랑 비교' = 이번 달 vs 지난달
+      if (/(지난|저번)\s*(달|주|기간)|전달|전월|전주/.test(q) && !/(전전|그\s*전)/.test(q)) { p = /주/.test(q) ? period("이번 주") : bp(0); s = stats(p); }   // '지난달이랑 비교' = 이번 달 vs 지난달
       var pp = prevPeriod(p), ps = stats(pp); if (!s.list.length && !ps.list.length) { return noData(p); }
       var d = s.out - ps.out, ch = [];
       var keys = {}; Object.keys(s.by).concat(Object.keys(ps.by)).forEach(function (k) { keys[k] = 1; });
@@ -287,10 +294,10 @@
       return lines([p.label + " 구독료 " + won(tot), ks.map(function (k) { return "· " + k + " " + won(subs[k]); }).join("\n"), "1년이면 약 " + won(tot * (p.kind === "month" ? 12 : 1)) + "이에요. 안 쓰는 구독은 정리해 보세요."]);
     }
     if (/남았|남은|예산|써도|더\s*쓸|쓸\s*수|초과|넘었|넘을|하루에\s*얼마|하루\s*얼마/.test(q) && !/평균/.test(q)) {
-      if (!X.budget()) { var ss = stats(period("이번 달")); return "아직 예산을 정하지 않았어요. \"예산 150만원으로 해줘\"라고 해 보세요." + (ss.out ? "\n이번 달 지금까지 " + won(ss.out) + " 썼어요." : ""); }
+      if (!X.budget()) { var b0 = bp(0), ss = stats(b0); return "아직 예산을 정하지 않았어요. \"예산 150만원으로 해줘\"라고 해 보세요." + (ss.out ? "\n" + b0.label + " 지금까지 " + won(ss.out) + " 썼어요." : ""); }
       return lines([budgetLine(), forecast()]);
     }
-    if (/예상|이대로|이\s*속도|말까지|월말|얼마\s*쓸|쓸\s*것\s*같/.test(q)) { return forecast() || "이번 달 지출 기록이 아직 없어요."; }
+    if (/예상|이대로|이\s*속도|말까지|월말|얼마\s*쓸|쓸\s*것\s*같/.test(q)) { return forecast() || "이번 기간 지출 기록이 아직 없어요."; }
     if (/평균/.test(q)) {
       if (!s.out) { return noData(p); }
       var dd = daysElapsed(p);
@@ -301,7 +308,16 @@
       if (!big.length) { return noData(p); }
       return p.label + " 큰 지출\n" + big.map(function (r, i) { return (i + 1) + ". " + r.d.slice(5).replace("-", "/") + " " + catEm(r.t, r.c) + " " + (r.m || catName(r.t, r.c)) + " " + won(r.a); }).join("\n");
     }
+    var sq = subIn(q);
+    if (sq) {
+      var sh = s.list.filter(function (r) { if (r.t === "in" || r.c !== sq.c) { return false; } var g = X.dict.match(r.m, "out", r.c); return g && g.s === sq.s; });
+      if (sh.length) {
+        var ssum = sh.reduce(function (a, r) { return a + r.a; }, 0);
+        return lines([p.label + " " + catEm("out", sq.c) + " " + sq.s + " " + won(ssum) + " (" + sh.length + "번" + (s.out ? ", 지출의 " + pct(ssum, s.out) + "%" : "") + ")", "최근: " + sh.slice().sort(function (a, b) { return a.d < b.d ? 1 : -1; }).slice(0, 3).map(function (r) { return r.d.slice(5).replace("-", "/") + " " + (r.m || "") + " " + won(r.a); }).join(", ")]);
+      }
+    }
     w = memoTerm(q); c = catIn(q);
+    if (sq && !w && !(c && c !== sq.c)) { return p.label + " " + catEm("out", sq.c) + " " + sq.s + " 기록이 없어요. 메모에 음식·가게 이름을 적으면 세부 항목으로 모아 드려요."; }
     if (w) {
       var hits = s.list.filter(function (r) { return (r.m || "").indexOf(w) > -1; }), sum = hits.reduce(function (a, r) { return a + r.a; }, 0);
       if (!hits.length) { return p.label + "에는 '" + w + "' 기록이 없어요."; }
@@ -328,12 +344,12 @@
     }
     if (/얼마|썼|지출|쓴\s*돈|총|합계|나갔/.test(q)) {
       if (!s.list.length) { return noData(p); }
-      return lines([p.label + " 지출 " + won(s.out) + " (" + s.n + "건)" + (s.inc ? " · 수입 " + won(s.inc) : ""), s.out ? "많이 쓴 곳: " + topCats(s.by, 2).map(function (k) { return catName("out", k) + " " + won(s.by[k]); }).join(", ") : "", p.label === "이번 달" ? budgetLine() : ""]);
+      return lines([p.label + " 지출 " + won(s.out) + " (" + s.n + "건)" + (s.inc ? " · 수입 " + won(s.inc) : ""), s.out ? "많이 쓴 곳: " + topCats(s.by, 2).map(function (k) { return catName("out", k) + " " + won(s.by[k]); }).join(", ") : "", p.kind === "bp" && p.off === 0 ? budgetLine() : ""]);
     }
     return null;
   }
   function tips() {
-    var p = period("이번 달"), s = stats(p), out = [];
+    var p = bp(0), s = stats(p), out = [];
     if (s.n < 3) { return "기록이 조금 더 쌓이면 어디서 아낄 수 있는지 찾아 드릴게요. 우선 결제할 때마다 바로 적어 보세요."; }
     var cafeN = s.list.filter(function (r) { return r.t !== "in" && r.c === "cafe"; }).length;
     if (cafeN >= 5) { var avg = Math.round((s.by.cafe || 0) / cafeN); out.push("☕ 카페·간식에 " + cafeN + "번, " + won(s.by.cafe) + " 썼어요. 일주일에 2번만 줄여도 한 달 약 " + won(avg * 8) + " 아껴요."); }
@@ -348,7 +364,7 @@
     if (!out.length && top) { out.push(catEm("out", top) + " 가장 많이 쓴 곳은 " + catName("out", top) + "(" + won(s.by[top]) + ", " + pct(s.by[top], s.out) + "%)예요. 여기서 10%만 줄여도 " + won(Math.round(s.by[top] * 0.1)) + " 아낄 수 있어요."); }
     var f = forecast(); if (f) { out.push("📈 " + f); }
     if (!X.budget()) { out.push("💡 한 달 예산을 정하면 하루에 쓸 돈을 알려 드려요. \"예산 150만원으로 해줘\"라고 해 보세요."); }
-    return "이번 달 기록을 보고 찾은 것\n" + out.join("\n");
+    return p.label + " 기록을 보고 찾은 것\n" + out.join("\n");
   }
 
   // ---------------------------------------------------------------- 대화 화면

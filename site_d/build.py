@@ -1046,9 +1046,9 @@ def save_page(tpl: str, rs: list, photos: dict) -> str:
 LEDGER_UI = {
     "won": "{n}원", "leftT": "이번 달 남은 돈", "spentT": "이번 달 쓴 돈", "leftM": "남은 돈", "spentM": "쓴 돈", "budgetIs": "예산 {won} ✏️", "setBudget": "예산 정하기 ✏️",
     "noBudget": "예산을 정하면 하루에 얼마씩 쓰면 되는지 알려 드려요.", "over": "예산보다 {won} 더 썼어요.",
-    "daily": "남은 {d}일 동안 하루 {won}씩 쓰면 돼요.", "pastLeft": "예산에서 {won}이 남았어요.", "future": "아직 오지 않은 달이에요.",
+    "daily": "남은 {d}일 동안 하루 {won}씩 쓰면 돼요.", "pastLeft": "예산에서 {won}이 남았어요.", "future": "아직 오지 않은 기간이에요.",
     "incT": "수입 {won}",
-    "empty": "이 달에는 아직 기록이 없어요. 위에서 금액을 넣고 분류를 누르세요.", "editRow": "이 기록 고치기", "delRow": "이 기록 지우기",
+    "empty": "이 기간에는 아직 기록이 없어요. 위에서 금액을 넣고 분류를 누르세요.", "editRow": "이 기록 고치기", "delRow": "이 기록 지우기",
     "add": "기록하기", "update": "고치기", "needAmt": "금액을 먼저 넣어 주세요.", "tooBig": "금액이 너무 커요.", "needDate": "날짜를 골라 주세요.",
     "added": "{won} 기록했어요.", "updated": "고쳤어요.", "deleted": "{won} 기록을 지웠어요.",
     "smsCancel": "결제 취소 문자예요. 이미 기록했다면 그 기록을 지워 주세요.", "smsNone": "문자에서 금액을 찾지 못했어요. 직접 넣어 주세요.",
@@ -1057,6 +1057,9 @@ LEDGER_UI = {
     "nothing": "아직 저장할 기록이 없어요.", "csvHead": "날짜,구분,분류,금액,메모", "inc": "수입", "exp": "지출",
     "saved": "기록 {n}개를 백업 파일로 저장했어요.", "loaded": "새 기록 {n}개를 불러왔어요.", "badFile": "이 가계부의 백업 파일이 아니에요.",
     "bkHint": "마지막 백업 후 한 달이 지났어요. 백업 파일로 저장해 두세요.",
+    "leftW": "이번 주 남은 돈", "spentW": "이번 주 쓴 돈", "leftC": "이번 기간 남은 돈", "spentC": "이번 기간 쓴 돈",
+    "subEtc": "그 외", "times": "{n}번", "subHint": "'그 외'는 메모가 없거나 처음 보는 말이에요. 메모에 가게나 음식 이름을 적으면 더 잘 나눠져요.",
+    "lastDay": "말일", "badRange": "시작 날짜와 끝 날짜를 확인해 주세요.", "longRange": "기간은 400일까지 정할 수 있어요.",
     "freqT": "자주 쓰는 기록", "freqOk": "채웠어요. 날짜를 확인하고 '기록하기'를 누르세요.",
 }
 LEDGER_CATS = {
@@ -1519,6 +1522,7 @@ def main() -> None:
     shutil.copy(HERE / "static" / "steps.js", DIST / "assets" / "steps.js")
     shutil.copy(HERE / "static" / "ledger.js", DIST / "assets" / "ledger.js")
     shutil.copy(HERE / "static" / "ledger_ai.js", DIST / "assets" / "ledger_ai.js")
+    shutil.copy(HERE / "static" / "ledger_dict.js", DIST / "assets" / "ledger_dict.js")
     if (HERE / "promo_media").exists():   # 홍보 영상 등(인스타·스레드가 공개 주소로 가져간다): https://…/promo/<파일>
         shutil.copytree(HERE / "promo_media", DIST / "promo")
     multi = len([c for c in INDEXABLE if pages.get(c)]) > 1
@@ -1538,7 +1542,7 @@ def main() -> None:
     # 브라우저·서버 캐시가 옛 css/js 를 계속 쓰지 않도록 파일 주소에 내용 해시를 붙인다
     import hashlib
 
-    ver = hashlib.md5((HERE / "static" / "app.js").read_bytes() + (HERE / "static" / "style.css").read_bytes() + (HERE / "static" / "list.js").read_bytes() + (HERE / "static" / "catsearch.js").read_bytes() + (HERE / "static" / "meal.js").read_bytes() + (HERE / "static" / "steps.js").read_bytes() + (HERE / "static" / "ledger.js").read_bytes() + (HERE / "static" / "ledger_ai.js").read_bytes()).hexdigest()[:8]
+    ver = hashlib.md5((HERE / "static" / "app.js").read_bytes() + (HERE / "static" / "style.css").read_bytes() + (HERE / "static" / "list.js").read_bytes() + (HERE / "static" / "catsearch.js").read_bytes() + (HERE / "static" / "meal.js").read_bytes() + (HERE / "static" / "steps.js").read_bytes() + (HERE / "static" / "ledger.js").read_bytes() + (HERE / "static" / "ledger_ai.js").read_bytes() + (HERE / "static" / "ledger_dict.js").read_bytes()).hexdigest()[:8]
     import re as _re2
 
     img_re = _re2.compile(r"assets/img/(?:t/)?[A-Za-z0-9_.\-]+\.jpg")
@@ -1553,7 +1557,7 @@ def main() -> None:
 
     for page in DIST.rglob("*.html"):
         t = img_re.sub(img_ver, page.read_text(encoding="utf-8"))
-        t2 = t.replace('assets/style.css"', f'assets/style.css?v={ver}"').replace('assets/app.js"', f'assets/app.js?v={ver}"').replace('assets/list.js"', f'assets/list.js?v={ver}"').replace('assets/catsearch.js"', f'assets/catsearch.js?v={ver}"').replace('assets/meal.js"', f'assets/meal.js?v={ver}"').replace('assets/steps.js"', f'assets/steps.js?v={ver}"').replace('assets/ledger.js"', f'assets/ledger.js?v={ver}"').replace('assets/ledger_ai.js"', f'assets/ledger_ai.js?v={ver}"')
+        t2 = t.replace('assets/style.css"', f'assets/style.css?v={ver}"').replace('assets/app.js"', f'assets/app.js?v={ver}"').replace('assets/list.js"', f'assets/list.js?v={ver}"').replace('assets/catsearch.js"', f'assets/catsearch.js?v={ver}"').replace('assets/meal.js"', f'assets/meal.js?v={ver}"').replace('assets/steps.js"', f'assets/steps.js?v={ver}"').replace('assets/ledger.js"', f'assets/ledger.js?v={ver}"').replace('assets/ledger_ai.js"', f'assets/ledger_ai.js?v={ver}"').replace('assets/ledger_dict.js"', f'assets/ledger_dict.js?v={ver}"')
         t2 = t2.replace("</body>", SW_REGISTER + "</body>", 1) if "serviceWorker" not in t2 else t2
         if t2 != t:
             page.write_text(t2, encoding="utf-8")

@@ -21,7 +21,7 @@
 <main class="hb">
 <div class="hb-head">
 <h1>📒 {%t 가계부%}</h1>
-<div class="hb-month"><button id="hb-prev" type="button" aria-label="{%t 이전 달%}">‹</button><b id="hb-mlabel"></b><button id="hb-next" type="button" aria-label="{%t 다음 달%}">›</button></div>
+<div class="hb-month"><button id="hb-prev" type="button" aria-label="{%t 이전 기간%}">‹</button><b id="hb-mlabel"></b><button id="hb-next" type="button" aria-label="{%t 다음 기간%}">›</button></div>
 </div>
 <p class="hb-lock">🔒 {%t 로그인 없이 이 기기에만 저장돼요. 서버로 보내지 않아요.%}</p>
 
@@ -31,8 +31,14 @@
 <div class="hb-bar"><i id="hb-barfill"></i></div>
 <div id="hb-daily" class="hb-daily"></div>
 <form id="hb-budform" class="hb-budform" hidden>
-<label for="hb-budget">{%t 한 달 예산%}</label>
+<label for="hb-budget">{%t 예산%}</label>
 <div class="hb-amtrow"><input id="hb-budget" inputmode="numeric" autocomplete="off" placeholder="1,000,000"><span>{%t 원%}</span></div>
+<p class="hb-plbl">{%t 예산 기간%}</p>
+<div id="hb-ptype" class="seg hb-ptype" role="group" aria-label="{%t 예산 기간%}"><button type="button" data-p="month" class="segb on">{%t 매달%}</button><button type="button" data-p="week" class="segb">{%t 매주%}</button><button type="button" data-p="custom" class="segb">{%t 직접 정하기%}</button></div>
+<div id="hb-pmonth" class="hb-popt"><label>{%t 매달%} <select id="hb-pday" aria-label="{%t 시작일%}"></select> {%t 일부터 한 달%}</label><p class="note">{%t 월급날로 맞추면 월급 받은 날부터 다음 월급 전날까지를 한 기간으로 계산해요.%}</p></div>
+<div id="hb-pweek" class="hb-popt" hidden><label>{%t 매주%} <select id="hb-pwday" aria-label="{%t 시작 요일%}"></select>{%t 부터 7일%}</label></div>
+<div id="hb-pcustom" class="hb-popt" hidden><div class="hb-prange"><input id="hb-pfrom" type="date" aria-label="{%t 시작 날짜%}"><span>~</span><input id="hb-pto" type="date" aria-label="{%t 끝 날짜%}"></div><p class="note">{%t 기간이 끝나면 같은 길이의 다음 기간이 이어져요.%}</p></div>
+<p id="hb-perr" class="hb-err" role="alert"></p>
 <div class="hb-btns"><button class="btn small" type="submit">{%t 저장%}</button><button id="hb-budcancel" class="btn ghost small" type="button">{%t 닫기%}</button></div>
 </form>
 </section>
@@ -96,7 +102,8 @@
 <ul class="hb-how">
 <li>{%t 결제하자마자 금액과 분류만 눌러 두세요. 몰아서 쓰면 빠뜨리기 쉬워요.%}</li>
 <li>{%t '말로 하기'에 "월급 320만원 들어왔고 관리비 18만, 마트 8만2천원 썼어"처럼 적으면 항목별로 나눠서 한 번에 기록해요. "이번 달 정리해줘", "식비 얼마야?"처럼 물어봐도 돼요.%}</li>
-<li>{%t 한 달 예산을 정하면 남은 날 동안 하루에 얼마씩 쓰면 되는지 알려 드려요.%}</li>
+<li>{%t 예산을 정하면 남은 날 동안 하루에 얼마씩 쓰면 되는지 알려 드려요. 예산 기간은 월급날(예: 매달 25일부터), 매주, 직접 정한 날짜 중에서 고를 수 있어요.%}</li>
+<li>{%t 메모에 '뼈해장국', '주유'처럼 적으면 분류를 알아서 골라 드려요. 분류별 막대를 누르면 한식·배달·술처럼 더 자세히 나눠 보여 드려요.%}</li>
 <li>{%t 기록을 누르면 고칠 수 있어요.%}</li>
 <li>{%t 월세·관리비·통신비처럼 매달 나가는 돈은 나가는 날 바로 적어 두면 한 달 지출이 정확해져요.%}</li>
 <li>{%t 분류별 막대에서 가장 많이 쓴 곳부터 줄여 보세요.%}</li>
@@ -107,6 +114,7 @@
 </footer>
 </div>
 <script>window.HB={{HBDATA}};</script>
+<script src="assets/ledger_dict.js"></script>
 <script src="assets/ledger.js"></script>
 <script src="assets/ledger_ai.js"></script>
 </body>
