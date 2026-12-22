@@ -1,5 +1,5 @@
 (function () {
-  // 집밥 가계부: 금액 → 분류 → 기록하기. 기록은 이 브라우저(localStorage "fridge_ledger")에만 저장하고 어디로도 보내지 않는다.
+  // 가계부(생활 전체): 금액 → 분류 → 기록하기. 기록은 이 브라우저(localStorage "fridge_ledger")에만 저장하고 어디로도 보내지 않는다.
   var H = window.HB, U = H.ui, KEY = "fridge_ledger";
   var OUT = H.cats.out, IN = H.cats["in"];
   function L(k, v) { var s = U[k] != null ? U[k] : k; if (v) { Object.keys(v).forEach(function (n) { s = s.split("{" + n + "}").join(v[n]); }); } return s; }
@@ -17,6 +17,9 @@
   // ---- 저장 ----
   var db = { v: 1, budget: 0, rows: [], bk: 0 }, canStore = true;
   try { var sv = JSON.parse(localStorage.getItem(KEY) || "null"); if (sv && Array.isArray(sv.rows)) { db = sv; } } catch (e) { canStore = false; }
+  var OLD = { grocery: "food", dine: "food", deliv: "food", home: "mart", fixed: "house" };   // 첫 판(식비 위주) 분류를 새 분류로
+  function fixCat(r) { if (r.t !== "in" && OLD[r.c]) { r.c = OLD[r.c]; } return r; }
+  db.rows.forEach(fixCat);
   function save() { try { localStorage.setItem(KEY, JSON.stringify(db)); return true; } catch (e) { canStore = false; err(L("noStore")); return false; } }
   function newId() { return Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 
@@ -77,17 +80,6 @@
     else { daily.textContent = L("future"); }
   }
 
-  // ---- 외식·배달 → 집밥 ----
-  function drawFood(rows) {
-    var eat = 0;
-    rows.forEach(function (r) { if (r.t !== "in" && (r.c === "dine" || r.c === "deliv")) { eat += r.a; } });
-    var box = $("hb-food");
-    if (!eat || !H.avg) { box.hidden = true; return; }
-    box.hidden = false;
-    $("hb-foodt").textContent = L("foodT", { won: won(eat) });
-    $("hb-foods").textContent = L("foodS", { n: fmt(Math.max(1, Math.round(eat / H.avg))) });
-  }
-
   // ---- 분류별 ----
   function drawByCat(rows) {
     var by = {}, inc = 0, any = false;
@@ -139,7 +131,7 @@
     $("hb-mlabel").textContent = new Date(view.y, view.m, 1).toLocaleDateString(H.loc, { year: "numeric", month: "long" });
     $("hb-next").disabled = view.y === now.getFullYear() && view.m === now.getMonth();
     var rows = db.rows.filter(inMonth);
-    drawSummary(rows); drawFood(rows); drawByCat(rows); drawList(rows); drawBackupHint();
+    drawSummary(rows); drawByCat(rows); drawList(rows); drawBackupHint();
   }
 
   // ---- 입력 ----
@@ -183,14 +175,18 @@
 
   // ---- 카드 결제 문자 ----
   var GUESS = [
-    ["deliv", /배달의민족|배민|요기요|쿠팡이츠|땡겨요|위메프오/],
-    ["grocery", /마트|이마트|홈플러스|롯데슈퍼|하나로|농협|컬리|쿠팡|정육|청과|식자재|더프레시|노브랜드|트레이더스|코스트코|시장/],
-    ["cafe", /카페|커피|스타벅스|투썸|이디야|메가|빽다방|컴포즈|베이커리|파리바게뜨|뚜레쥬르|편의점|CU|GS25|세븐일레븐|이마트24|배스킨|던킨/],
-    ["trans", /택시|카카오T|티머니|버스|지하철|코레일|주유|오일|에너지|SK에너지|GS칼텍스|하이패스|주차/],
-    ["fixed", /통신|SKT|KT|LG유플러스|넷플릭스|유튜브|구독|보험|관리비|도시가스|한전/],
-    ["home", /다이소|올리브영|약국|생활|세탁/],
-    ["dine", /식당|김밥|분식|치킨|피자|버거|맥도날드|롯데리아|버거킹|국밥|고기|횟집|반점|짬뽕|뷔페|레스토랑|주점|포차/]
+    ["food", /배달의민족|배민|요기요|쿠팡이츠|땡겨요|식당|김밥|분식|치킨|피자|버거|맥도날드|롯데리아|버거킹|국밥|고기|횟집|반점|짬뽕|뷔페|레스토랑|주점|포차|정육|청과|반찬/],
+    ["cafe", /카페|커피|스타벅스|투썸|이디야|메가커피|메가MGC|빽다방|컴포즈|베이커리|파리바게뜨|뚜레쥬르|배스킨|던킨/],
+    ["mart", /마트|이마트|홈플러스|롯데슈퍼|하나로|농협|컬리|쿠팡|식자재|더프레시|노브랜드|트레이더스|코스트코|다이소|편의점|CU|GS25|세븐일레븐|이마트24|세탁/],
+    ["trans", /택시|카카오T|티머니|버스|지하철|코레일|KTX|SRT|주유|오일|에너지|칼텍스|S-OIL|하이패스|주차|자동차|정비/],
+    ["phone", /통신|SKT|KT|LG유플러스|U\+|알뜰폰/],
+    ["house", /관리비|월세|도시가스|한전|전기|수도|아파트/],
+    ["health", /병원|의원|약국|치과|한의원|안과|피부과|정형외과|내과|소아과/],
+    ["shop", /올리브영|무신사|지그재그|에이블리|미용실|헤어|네일|유니클로|자라|백화점|아울렛/],
+    ["fun", /넷플릭스|유튜브|티빙|웨이브|디즈니|CGV|메가박스|롯데시네마|서점|교보|예스24|알라딘|여행|호텔|숙박|야놀자|여기어때/],
+    ["edu", /학원|교습|학습지|인강|강의|클래스/]
   ];
+
   function parseSms(t) {
     if (/취소/.test(t)) { return { cancel: true }; }
     var out = {}, m, re = /([0-9]{1,3}(?:,[0-9]{3})+|[0-9]+)\s*원/g;
@@ -278,7 +274,7 @@
       var have = {}, n = 0; db.rows.forEach(function (r) { have[r.id] = 1; });
       j.rows.forEach(function (r) {
         if (!r || typeof r.id !== "string" || have[r.id] || !/^\d{4}-\d{2}-\d{2}$/.test(r.d) || !(r.a > 0)) { return; }
-        db.rows.push({ id: r.id.slice(0, 20), d: r.d, t: r.t === "in" ? "in" : "out", c: String(r.c || "etc").slice(0, 10), a: Math.min(Math.round(+r.a), 9999999999), m: String(r.m || "").slice(0, 40) });
+        db.rows.push(fixCat({ id: r.id.slice(0, 20), d: r.d, t: r.t === "in" ? "in" : "out", c: String(r.c || "etc").slice(0, 10), a: Math.min(Math.round(+r.a), 9999999999), m: String(r.m || "").slice(0, 40) }));
         have[r.id] = 1; n++;
       });
       if (!db.budget && +j.budget > 0) { db.budget = Math.min(Math.round(+j.budget), 9999999999); }

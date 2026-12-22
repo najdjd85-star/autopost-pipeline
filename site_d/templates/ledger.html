@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{%t 집밥 가계부 - 로그인 없이 3초 만에 쓰는 간편 가계부%} - {{SITE_NAME}}</title>
-<meta name="description" content="{%t 금액을 넣고 분류만 누르면 끝나는 간편 가계부예요. 이번 달 남은 돈과 하루에 쓸 수 있는 돈을 바로 보여 주고, 외식·배달비를 집밥 몇 끼인지로 바꿔 보여 줘요. 로그인 없이 내 기기에만 저장돼요.%}">
+<title>{%t 가계부 - 로그인 없이 3초 만에 쓰는 무료 간편 가계부%} - {{SITE_NAME}}</title>
+<meta name="description" content="{%t 금액을 넣고 분류만 누르면 끝나는 무료 간편 가계부예요. 식비·주거비·통신비·교통비 등 생활비 전체를 기록하고, 이번 달 남은 돈과 하루에 쓸 수 있는 돈을 바로 보여 줘요. 로그인 없이 내 기기에만 저장돼요.%}">
 <link rel="canonical" href="{{BASE}}/{{PFX}}ledger.html">{{ALT}}{{ROBOTS}}
-<meta property="og:title" content="{%t 집밥 가계부%}">
-<meta property="og:description" content="{%t 로그인 없이 3초 만에 쓰는 간편 가계부. 남은 돈, 하루 쓸 돈, 외식·배달비를 집밥으로 바꾸면 몇 끼인지까지.%}">
+<meta property="og:title" content="{%t 간편 가계부%}">
+<meta property="og:description" content="{%t 로그인 없이 3초 만에 쓰는 간편 가계부. 생활비 기록, 남은 돈, 하루 쓸 돈까지 한눈에.%}">
 <link rel="icon" type="image/png" sizes="32x32" href="assets/mascot/favicon-32.png">
 <link rel="apple-touch-icon" href="assets/mascot/favicon-180.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -20,7 +20,7 @@
 <header class="top"><a class="brand" href="./"><img class="brand-face" src="assets/mascot/face.png" width="30" height="30" alt="">{{SITE_NAME}}</a><p><a href="./">{%t ← 내 냉장고 재료로 찾기%}</a></p></header>
 <main class="hb">
 <div class="hb-head">
-<h1>📒 {%t 집밥 가계부%}</h1>
+<h1>📒 {%t 가계부%}</h1>
 <div class="hb-month"><button id="hb-prev" type="button" aria-label="{%t 이전 달%}">‹</button><b id="hb-mlabel"></b><button id="hb-next" type="button" aria-label="{%t 다음 달%}">›</button></div>
 </div>
 <p class="hb-lock">🔒 {%t 로그인 없이 이 기기에만 저장돼요. 서버로 보내지 않아요.%}</p>
@@ -57,8 +57,6 @@
 </details>
 </section>
 
-<a id="hb-food" class="hb-food" href="./" hidden><b id="hb-foodt"></b><span id="hb-foods"></span></a>
-
 <section id="hb-catsec" hidden>
 <h2>{%t 분류별%}</h2>
 <div id="hb-bycat"></div>
@@ -90,9 +88,9 @@
 <li>{%t 결제하자마자 금액과 분류만 눌러 두세요. 몰아서 쓰면 빠뜨리기 쉬워요.%}</li>
 <li>{%t 한 달 예산을 정하면 남은 날 동안 하루에 얼마씩 쓰면 되는지 알려 드려요.%}</li>
 <li>{%t 기록을 누르면 고칠 수 있어요.%}</li>
-<li>{%t 외식·배달이 많다면 냉장고에 있는 재료로 만들 수 있는 요리부터 찾아보세요.%}</li>
+<li>{%t 월세·관리비·통신비처럼 매달 나가는 돈은 나가는 날 바로 적어 두면 한 달 지출이 정확해져요.%}</li>
+<li>{%t 분류별 막대에서 가장 많이 쓴 곳부터 줄여 보세요.%}</li>
 </ul>
-<p class="note">{{AVG_NOTE}}</p>
 </main>
 <footer>
 {%t <p>가계부 기록은 이 기기의 브라우저에만 저장되고 사이트 운영자나 서버로 전송되지 않아요.</p>%}
