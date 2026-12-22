@@ -1042,6 +1042,51 @@ def save_page(tpl: str, rs: list, photos: dict) -> str:
     return out
 
 
+# 집밥 가계부(ledger.html): 화면 문구(JS)와 분류. 분류 키(k)는 저장되는 값이라 바꾸지 않는다.
+LEDGER_UI = {
+    "won": "{n}원", "leftT": "이번 달 남은 돈", "spentT": "이번 달 쓴 돈", "leftM": "남은 돈", "spentM": "쓴 돈", "budgetIs": "예산 {won} ✏️", "setBudget": "예산 정하기 ✏️",
+    "noBudget": "예산을 정하면 하루에 얼마씩 쓰면 되는지 알려 드려요.", "over": "예산보다 {won} 더 썼어요.",
+    "daily": "남은 {d}일 동안 하루 {won}씩 쓰면 돼요.", "pastLeft": "예산에서 {won}이 남았어요.", "future": "아직 오지 않은 달이에요.",
+    "foodT": "외식·배달 {won}", "foodS": "집밥으로 바꾸면 약 {n}끼예요 · 냉장고 재료로 찾기 →", "incT": "수입 {won}",
+    "empty": "이 달에는 아직 기록이 없어요. 위에서 금액을 넣고 분류를 누르세요.", "editRow": "이 기록 고치기", "delRow": "이 기록 지우기",
+    "add": "기록하기", "update": "고치기", "needAmt": "금액을 먼저 넣어 주세요.", "tooBig": "금액이 너무 커요.", "needDate": "날짜를 골라 주세요.",
+    "added": "{won} 기록했어요.", "updated": "고쳤어요.", "deleted": "{won} 기록을 지웠어요.",
+    "smsCancel": "결제 취소 문자예요. 이미 기록했다면 그 기록을 지워 주세요.", "smsNone": "문자에서 금액을 찾지 못했어요. 직접 넣어 주세요.",
+    "smsOk": "찾았어요. 금액·날짜·분류를 확인하고 '기록하기'를 누르세요.",
+    "noStore": "이 브라우저에서는 저장할 수 없어요(사생활 보호 모드 등). 일반 모드로 열어 주세요.",
+    "nothing": "아직 저장할 기록이 없어요.", "csvHead": "날짜,구분,분류,금액,메모", "inc": "수입", "exp": "지출",
+    "saved": "기록 {n}개를 백업 파일로 저장했어요.", "loaded": "새 기록 {n}개를 불러왔어요.", "badFile": "이 가계부의 백업 파일이 아니에요.",
+    "bkHint": "마지막 백업 후 한 달이 지났어요. 백업 파일로 저장해 두세요.",
+}
+LEDGER_CATS = {
+    "out": [("grocery", "🛒", "장보기"), ("dine", "🍽️", "외식"), ("deliv", "🛵", "배달"), ("cafe", "☕", "카페·간식"),
+            ("home", "🏠", "생활"), ("trans", "🚌", "교통"), ("fixed", "📱", "고정비"), ("etc", "✨", "기타")],
+    "in": [("salary", "💵", "월급"), ("allow", "🪙", "용돈"), ("inetc", "🎁", "기타 수입")],
+}
+
+
+def ledger_avg() -> int:
+    """외식·배달비를 '집밥 몇 끼'로 바꿀 때 쓰는 값: 한 끼가 되는 요리(밥·면·원팬, 300kcal 이상)의 1인분 재료비 중앙값(100원 단위)."""
+    xs = sorted(cost_per_serving(r) for r in RECIPES if not is_special(r) and {"rice", "noodle", "onepan"} & set(r["cats"]) and compute(r["slug"])["per"]["kcal"] >= 300)
+    return int(round(xs[len(xs) // 2] / 100) * 100) if xs else 0
+
+
+def ledger_page(tpl: str) -> str:
+    avg = ledger_avg()
+    data = {
+        "ui": {k: T(v) for k, v in LEDGER_UI.items()},
+        "cats": {t: [{"k": k, "e": e, "n": T(n)} for k, e, n in xs] for t, xs in LEDGER_CATS.items()},
+        "avg": avg, "loc": "ko-KR" if i18n.is_ko() else "en-US",
+    }
+    out = tpl_t(tpl)
+    note = T("집밥 끼니 수는 이 사이트에서 한 끼가 되는 요리(밥·면·한 그릇)의 1인분 재료비 중앙값 약 {won}원으로 나눈 어림값이에요.", won=format(avg, ","))
+    vars_ = {"SITE_NAME": site_name(), "BASE": BASE, "AVG_NOTE": esc(note), "HBDATA": json.dumps(data, ensure_ascii=False).replace("</", "<\\/")}
+    vars_.update(page_vars("ledger.html"))
+    for k, v in vars_.items():
+        out = out.replace("{{" + k + "}}", v)
+    return out
+
+
 def price_note() -> str:
     base = T("예상 재료비는 선택 재료까지 포함해 사용한 양만 계산한 어림값이에요. 지역·브랜드에 따라 달라지고, 재료를 한 팩 단위로 사야 해서 실제 지출은 더 클 수 있어요.")
     if LIVE_DATE:
@@ -1350,6 +1395,7 @@ def build_lang(code: str, aff: dict, tools: dict, photos: dict) -> list:
 
     emit("meal.html", meal_page((HERE / "templates" / "meal.html").read_text(encoding="utf-8"), rs, photos, aff))
     emit("save.html", save_page((HERE / "templates" / "save.html").read_text(encoding="utf-8"), rs, photos))
+    emit("ledger.html", ledger_page((HERE / "templates" / "ledger.html").read_text(encoding="utf-8")))
 
     from site_pages import PAGES, UPDATED
 
@@ -1405,6 +1451,7 @@ def decorate(code: str, root: Path, written: list, rs: list) -> None:
         home += ' href="' + (prefix or "./") + '">' + cbl("🧊 재료로 찾기", "🧊 재료") + "</a>"
         mealink = '<a class="cb-link' + (" on" if rel == ("meal.html",) else "") + '" href="' + prefix + 'meal.html">' + cbl("🍱 오늘의 식단", "🍱 식단") + "</a>"
         savelink = '<a class="cb-link' + (" on" if rel == ("save.html",) else "") + '" href="' + prefix + 'save.html">' + cbl("💰 식비 절약", "💰 식비") + "</a>"
+        savelink += '<a class="cb-link' + (" on" if rel == ("ledger.html",) else "") + '" href="' + prefix + 'ledger.html">' + cbl("📒 가계부", "📒 가계부") + "</a>"
         panel = ""
         rail = ""
         for gname, xs in groups:
@@ -1420,7 +1467,7 @@ def decorate(code: str, root: Path, written: list, rs: list) -> None:
         allink = '<a class="cb-link' + (" on" if rel == ("all.html",) else "") + '" href="' + prefix + 'all.html">' + cbl("📖 모든 레시피", "📖 전체") + "</a>"
         cur = ('<span class="cb-cur">' + cat_of[active][2] + " " + esc(T(cat_of[active][1])) + "</span>") if active in cat_of else ""
         aria = esc(T("요리 카테고리"))
-        bar = '<nav class="catbar" aria-label="' + aria + '">' + home + mealink + savelink + '<details class="catmenu"><summary' + (' class="on"' if active in cat_of else "") + ">" + cbl("☰ 카테고리", "☰ 카테고리" if code == "ko" else "☰ 분류") + '</summary><div class="catpanel">' + panel + "</div></details>" + allink + cur + "</nav>"
+        bar = '<nav class="catbar" aria-label="' + aria + '">' + home + mealink + savelink + '<details class="catmenu"><summary' + (' class="on"' if active in cat_of else "") + ">" + cbl("☰ 카테고리", "☰ 분류") + '</summary><div class="catpanel">' + panel + "</div></details>" + allink + cur + "</nav>"
         railhtml = '<nav class="catrail" aria-label="' + aria + '"><b class="catnav-t">' + aria + "</b>" + home.replace("cb-link", "rail-home") + mealink.replace("cb-link", "rail-home") + savelink.replace("cb-link", "rail-home") + allink.replace("cb-link", "rail-home") + rail + "</nav>"
         toprail = ""
         for i, r in enumerate(top, 1):
@@ -1476,6 +1523,7 @@ def main() -> None:
     shutil.copy(HERE / "static" / "catsearch.js", DIST / "assets" / "catsearch.js")
     shutil.copy(HERE / "static" / "meal.js", DIST / "assets" / "meal.js")
     shutil.copy(HERE / "static" / "steps.js", DIST / "assets" / "steps.js")
+    shutil.copy(HERE / "static" / "ledger.js", DIST / "assets" / "ledger.js")
     if (HERE / "promo_media").exists():   # 홍보 영상 등(인스타·스레드가 공개 주소로 가져간다): https://…/promo/<파일>
         shutil.copytree(HERE / "promo_media", DIST / "promo")
     multi = len([c for c in INDEXABLE if pages.get(c)]) > 1
@@ -1495,7 +1543,7 @@ def main() -> None:
     # 브라우저·서버 캐시가 옛 css/js 를 계속 쓰지 않도록 파일 주소에 내용 해시를 붙인다
     import hashlib
 
-    ver = hashlib.md5((HERE / "static" / "app.js").read_bytes() + (HERE / "static" / "style.css").read_bytes() + (HERE / "static" / "list.js").read_bytes() + (HERE / "static" / "catsearch.js").read_bytes() + (HERE / "static" / "meal.js").read_bytes() + (HERE / "static" / "steps.js").read_bytes()).hexdigest()[:8]
+    ver = hashlib.md5((HERE / "static" / "app.js").read_bytes() + (HERE / "static" / "style.css").read_bytes() + (HERE / "static" / "list.js").read_bytes() + (HERE / "static" / "catsearch.js").read_bytes() + (HERE / "static" / "meal.js").read_bytes() + (HERE / "static" / "steps.js").read_bytes() + (HERE / "static" / "ledger.js").read_bytes()).hexdigest()[:8]
     import re as _re2
 
     img_re = _re2.compile(r"assets/img/(?:t/)?[A-Za-z0-9_.\-]+\.jpg")
@@ -1510,7 +1558,7 @@ def main() -> None:
 
     for page in DIST.rglob("*.html"):
         t = img_re.sub(img_ver, page.read_text(encoding="utf-8"))
-        t2 = t.replace('assets/style.css"', f'assets/style.css?v={ver}"').replace('assets/app.js"', f'assets/app.js?v={ver}"').replace('assets/list.js"', f'assets/list.js?v={ver}"').replace('assets/catsearch.js"', f'assets/catsearch.js?v={ver}"').replace('assets/meal.js"', f'assets/meal.js?v={ver}"').replace('assets/steps.js"', f'assets/steps.js?v={ver}"')
+        t2 = t.replace('assets/style.css"', f'assets/style.css?v={ver}"').replace('assets/app.js"', f'assets/app.js?v={ver}"').replace('assets/list.js"', f'assets/list.js?v={ver}"').replace('assets/catsearch.js"', f'assets/catsearch.js?v={ver}"').replace('assets/meal.js"', f'assets/meal.js?v={ver}"').replace('assets/steps.js"', f'assets/steps.js?v={ver}"').replace('assets/ledger.js"', f'assets/ledger.js?v={ver}"')
         t2 = t2.replace("</body>", SW_REGISTER + "</body>", 1) if "serviceWorker" not in t2 else t2
         if t2 != t:
             page.write_text(t2, encoding="utf-8")
