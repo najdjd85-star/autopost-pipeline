@@ -5,7 +5,7 @@
 - 무료 Gemini 키 풀(gemini_llm)만 쓴다. 키가 없거나 모두 실패하면 그 요리는 건너뛴다(다음에 다시 실행하면 이어서 한다).
 - 이미 만든 요리는 건너뛴다. 다시 만들려면 --redo 슬러그 ...
 - 결과는 사람이 훑어보고 고칠 수 있게 보기 좋은 JSON으로 저장한다. 빌드(build.py)는 한국어 쪽에만 이 내용을 보여 준다.
-실행: venv/Scripts/python.exe -X utf8 site_d/tools/enrich_recipes.py [--limit N] [--redo slug ...]
+실행: venv/Scripts/python.exe -X utf8 site_d/tools/enrich_recipes.py [--lite] [--limit N] [--redo slug ...]
 """
 from __future__ import annotations
 
@@ -82,7 +82,13 @@ def valid(x, r: dict) -> str:
         return "fail"
     if not (isinstance(store, str) and 10 <= len(store) <= 200 and isinstance(pair, str) and 5 <= len(pair) <= 150):
         return "store/pair"
-    flat = json.dumps(x, ensure_ascii=False)
+    def vals(v):   # 키 이름(prep·swap 등)은 빼고 글자만 검사
+        if isinstance(v, dict):
+            return " ".join(vals(y) for y in v.values())
+        if isinstance(v, list):
+            return " ".join(vals(y) for y in v)
+        return str(v)
+    flat = vals(x)
     if BAD.search(flat):
         return "영어·이모지·마크다운"
     for t in r.get("tips") or []:   # 기존 팁을 그대로 베끼지 않았는지
@@ -97,6 +103,9 @@ def main() -> None:
     args = sys.argv[1:]
     limit = 0
     redo: set = set()
+    model = "lite" if "--lite" in args else "flash"   # flash 가 계속 503(붐빔)일 때 --lite 로 가벼운 모델 사용
+    if "--lite" in args:
+        args.remove("--lite")
     if "--limit" in args:
         limit = int(args[args.index("--limit") + 1])
     if "--redo" in args:
@@ -114,7 +123,7 @@ def main() -> None:
         res = None
         why = ""
         for _ in range(2):
-            res = gemini_llm.generate_json(PROMPT.format(**recipe_text(r)), purpose="site_d_recipe_extra", system=SYSTEM, model="flash", allow_lite=False, max_output=4096)
+            res = gemini_llm.generate_json(PROMPT.format(**recipe_text(r)), purpose="site_d_recipe_extra", system=SYSTEM, model=model, allow_lite=False, max_output=4096)
             why = valid(res, r) if res is not None else "응답 없음"
             if not why:
                 break
