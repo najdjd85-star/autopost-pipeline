@@ -48,7 +48,7 @@
     var r = total + sec + (n === null ? 0 : n);
     return r > 0 ? Math.round(r) : null;
   }
-  var TOK = /[0-9일이삼사오육칠팔구십백천만억](?:[0-9,.일이삼사오육칠팔구십백천만억]|\s(?=[0-9일이삼사오육칠팔구십백천만억]))*/g;
+  var TOK = /[0-9일이삼사오육칠팔구십백천만억](?:[0-9,.일이삼사오육칠팔구십백천만억]|[ \t](?=[0-9일이삼사오육칠팔구십백천만억]))*/g;   // 줄바꿈은 넘지 않는다
   var AFTER_OK = /^(?:씩|정도|쯤|어치|짜리|이|가|을|를|은|는|에|으로|로|도|이고|이요|이야|이었|였|입|이에요|예요|임|짜|들|만|밖에|넘게|가량|남짓|내외)/;
   function scanAmounts(s) {
     var out = [], m;
@@ -56,15 +56,17 @@
     while ((m = TOK.exec(s))) {
       var raw = m[0].replace(/[\s,.]+$/, ""), start = m.index;
       var words = raw.split(/\s+/), found = null;
-      for (var i = 0; i < words.length && !found; i++) {   // 앞쪽 낱말이 숫자가 아니면(예: '오이 3천') 하나씩 떼어 본다
-        var cand = words.slice(i).join(" "), off = raw.indexOf(cand, i ? raw.indexOf(words[i]) : 0);
+      for (var q = 0; q < words.length * words.length && !found; q++) {   // 앞쪽·뒤쪽 낱말이 숫자가 아니면(예: '오이 3천', '24,900 2026-12-23') 하나씩 떼어 본다
+        var i = Math.floor(q / words.length), j = words.length - (q % words.length);
+        if (j <= i) { continue; }
+        var cand = words.slice(i, j).join(" "), off = raw.indexOf(cand, i ? raw.indexOf(words[i]) : 0);
         var st = start + off, en = st + cand.length, after = s.slice(en), hasWon = /^\s*원/.test(after);
         var before = s.charAt(st - 1), kor = /[일이삼사오육칠팔구십백천만억]/.test(cand), unit = /[십백천만억]/.test(cand);
         if (kor && /[가-힣]/.test(before) && !/^\d/.test(cand)) { continue; }   // '이마트', '통신비' 같은 낱말 속 글자
         var v = numValue(cand); if (!v) { continue; }
         var next = after.replace(/^\s*원/, "");
         if (hasWon) { found = { a: v, s: st, e: en + after.match(/^\s*원/)[0].length }; break; }
-        if (/^\s*[:\/\-]?\d/.test(after) || /^\s*(?:[일월시분초년번개명잔병권장층호kg%세살]|박|주|주일|달|개월|시간|인분)/.test(after) && !/^\s*(?:일시불)/.test(after)) { continue; }
+        if (/^[ \t]*[:\/\-]?\d/.test(after) || /^[ \t]*(?:[일월시분초년번개명잔병권장층호kg%세살]|박|주|주일|달|개월|시간|인분)/.test(after) && !/^\s*(?:일시불)/.test(after)) { continue; }   // 다음 줄 맨 앞 숫자(날짜)는 보지 않는다
         if (kor || unit) {
           if (!unit) { continue; }
           if (/^[가-힣]/.test(after) && !AFTER_OK.test(after)) { continue; }   // '만두', '천천히', '백화점'
@@ -83,6 +85,10 @@
   var WD = { "일": 0, "월": 1, "화": 2, "수": 3, "목": 4, "금": 5, "토": 6 };
   function dateIn(seg, ctx) {
     var t = now(), m;
+    if ((m = seg.match(/(20\d\d)\s*[-.\/년]\s*(\d{1,2})\s*[-.\/월]\s*(\d{1,2})/))) {
+      var YY = +m[1], MM = +m[2], DD = +m[3];
+      if (MM >= 1 && MM <= 12 && DD >= 1 && DD <= 31) { return YY + "-" + pad(MM) + "-" + pad(Math.min(DD, lastDay(YY, MM - 1))); }
+    }
     if (/엊그제|그제|그저께/.test(seg)) { return ymd(addDays(t, -2)); }
     if (/어제|어저께/.test(seg)) { return ymd(addDays(t, -1)); }
     if (/오늘|금일|방금|아까/.test(seg)) { return ymd(t); }
@@ -116,7 +122,7 @@
   var VERB = /^\s*(?:씩|정도|쯤|어치|짜리)?\s*(썼|씀|쓰고|쓴|냈|내고|납부|들어왔|들어옴|들어와|들어온|받았|받음|받고|받은|드렸|드림|드리고|줬|주고|결제|지출|나갔|나감|입금|샀|사고|구매|했|하고|였|이었|입니다|이에요|예요|이고|이요|지불|계산|충전|송금|보냈|보냄|이체|벌었|벌고|팔았|팔고|나왔|빠져|빠짐|시켜|먹었|먹고|먹음|사먹|마셨|마시고|주문)[가-힣]*/;
   var VERBW = /^(썼|씀|쓰고|쓴|냈|내고|납부|들어왔|들어옴|들어와|들어온|받았|받음|받고|받은|드렸|드림|드리고|줬|주고|결제|지출|나갔|나감|입금|샀|사고|구매|했|하고|였|이었|입니다|이에요|예요|이고|이요|지불|계산|송금|보냈|보냄|이체|벌었|벌고|팔았|팔고|나왔|빠져|빠짐|시켜|먹었|먹고|먹음|사먹|마셨|마시고|주문)[가-힣]{0,4}$/;
   var CONNECT = /^\s*(그리고|또|하고|랑|이랑|및|와|과)(?![가-힣])/;
-  var STOP = /이번\s*달|이번달|지난\s*달|저번\s*달|지난주|저번\s*주|이번\s*주|오늘|어제|어저께|그제|그저께|엊그제|방금|아까|금일|(\d+|하루|이틀|사흘|나흘|닷새|일주일)\s*(?:일\s*)?전|[일월화수목금토]요일|\d{1,2}\s*월\s*\d{1,2}\s*일|\d{1,2}\s*일|\d{1,2}[\/.]\d{1,2}|정리\s*해\s*줘|정리해주세요|기록\s*해\s*줘|기록해주세요|적어\s*줘|넣어\s*줘|해\s*줘|좀|그리고|또|총|합쳐서/g;
+  var STOP = /이번\s*달|이번달|지난\s*달|저번\s*달|지난주|저번\s*주|이번\s*주|오늘|어제|어저께|그제|그저께|엊그제|방금|아까|금일|(\d+|하루|이틀|사흘|나흘|닷새|일주일)\s*(?:일\s*)?전|[일월화수목금토]요일|20\d\d\s*[-.\/년]\s*\d{1,2}\s*[-.\/월]\s*\d{1,2}\s*일?|\d{1,2}\s*월\s*\d{1,2}\s*일|\d{1,2}\s*일|\d{1,2}[\/.]\d{1,2}|정리\s*해\s*줘|정리해주세요|기록\s*해\s*줘|기록해주세요|적어\s*줘|넣어\s*줘|해\s*줘|좀|그리고|또|총|합쳐서|이렇게|요렇게|이런\s*식으로|이거|다\s*(?=썼|정리|기록)/g;
   function memoOf(seg, amt) {
     var s = seg.slice(0, amt.s - amt.base) + " " + seg.slice(amt.e - amt.base);
     s = s.replace(STOP, " ").replace(/[,.!?~·…"'()\[\]]/g, " ");
@@ -134,8 +140,8 @@
       var end = a.e, rest = s.slice(end), m;
       while ((m = rest.match(VERB)) || (m = rest.match(CONNECT))) { end += m[0].length; rest = s.slice(end); }
       if (i + 1 >= amts.length) { end = s.length; }   // 마지막 금액 뒤 말(예: '삼만 원 커피')은 이 항목에 붙인다
-      else { var k = s.slice(end, amts[i + 1].s).search(/[,.\n·]|그리고/); if (k > 0) { end += k; } }
-      var segStart = prevEnd, chunk = s.slice(prevEnd, a.s), sep = Math.max(chunk.lastIndexOf("\n"), chunk.lastIndexOf(","), chunk.lastIndexOf("."), chunk.lastIndexOf("그리고"));
+      else { var k = s.slice(end, amts[i + 1].s).replace(/(\d)[.,](?=\d)/g, "$1_").search(/[,.\n·]|그리고/); if (k > 0) { end += k; } }
+      var segStart = prevEnd, chunk = s.slice(prevEnd, a.s).replace(/(\d)[.,](?=\d)/g, "$1_"), sep = Math.max(chunk.lastIndexOf("\n"), chunk.lastIndexOf(","), chunk.lastIndexOf("."), chunk.lastIndexOf("그리고"));
       var seg = s.slice(segStart, end), segFromSep = sep > -1 ? s.slice(prevEnd + sep + 1, end) : seg;
       ctx = dateIn(s.slice(prevEnd, a.s) + " " + s.slice(a.e, end), ctx);   // 금액(1.5만 등)을 날짜로 읽지 않게 뺀다
       var isIn = IN_RE.test(segFromSep) && !OUT_OVER.test(segFromSep.replace(/결제받|입금받/, ""));
@@ -471,7 +477,7 @@
     bubble("bot", "잘 알아듣지 못했어요. 금액을 넣어 적거나(예: \"택시 12,000원\"), 아래처럼 물어보세요.");
     chipRow(["이번 달 정리해줘", "식비 얼마 썼어?", "얼마 남았어?", "뭐 할 수 있어?"]);
   }
-  function autoGrow() { input.style.height = "auto"; input.style.height = Math.min(160, input.scrollHeight + 2) + "px"; }
+  function autoGrow() { input.style.height = "auto"; input.style.height = Math.min(260, input.scrollHeight + 2) + "px"; }
 
   // 입력 방식(직접 입력 / 말로 하기) 바꾸기 — 마지막에 쓴 방식을 기억한다
   var modes = $("hb-modes"), started = false;

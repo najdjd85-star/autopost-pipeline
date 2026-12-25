@@ -739,3 +739,6 @@ p.hm-sub{margin:6px 0 0}
 .hb.tabbed[data-tab=out] #hb-more{display:none}
 .hm-barout i{background:var(--accent)}
 @media (max-width:760px){.hb-tabs{top:0}}
+/* 말로 하기 입력칸: 넓고 높게(여러 줄 붙여 넣기 편하게), 좁은 화면에서는 보내기 버튼을 아래로 */
+.hb-qrow textarea{min-height:84px;max-height:260px;font-size:16px}
+@media (max-width:560px){.hb-qrow{flex-direction:column;align-items:stretch}.hb-qrow .btn{align-self:flex-end;min-width:110px}}
