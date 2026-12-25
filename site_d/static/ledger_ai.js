@@ -198,7 +198,9 @@
   function stats(p) {
     var out = 0, inc = 0, by = {}, inBy = {}, n = 0, list = [];
     X.rows().forEach(function (r) { if (!inP(r, p)) { return; } list.push(r); if (r.t === "in") { inc += r.a; inBy[r.c] = (inBy[r.c] || 0) + r.a; } else { out += r.a; by[r.c] = (by[r.c] || 0) + r.a; n++; } });
-    return { out: out, inc: inc, by: by, inBy: inBy, n: n, list: list };
+    var fx = window.HBMORE && window.HBMORE.fixedSet ? window.HBMORE.fixedSet() : {}, fo = 0, lby = {};   // 생활비(live) = 고정지출로 낸 기록을 뺀 지출
+    list.forEach(function (r) { if (r.t === "in") { return; } if (fx[r.id]) { fo += r.a; } else { lby[r.c] = (lby[r.c] || 0) + r.a; } });
+    return { out: out, inc: inc, by: by, inBy: inBy, n: n, list: list, fo: fo, live: out - fo, lby: lby };
   }
   function topCats(by, k) { return Object.keys(by).sort(function (a, b) { return by[b] - by[a]; }).slice(0, k || 3); }
   function daysElapsed(p) { var t = ymd(now()), e = p.to < t ? p.to : t, f = parseD(p.f); if (p.f === "0000-01-01") { var first = X.rows().reduce(function (m2, r) { return !m2 || r.d < m2 ? r.d : m2; }, ""); if (!first) { return 1; } f = parseD(first); } return Math.max(1, Math.round((parseD(e) - f) / 86400000) + 1); }
@@ -230,16 +232,24 @@
   // ---------------------------------------------------------------- 답하기
   function lines(arr) { return arr.filter(Boolean).join("\n"); }
   function noData(p) { return p.label + " 기록이 아직 없어요. 예를 들어 \"어제 마트 3만원, 커피 4500원 썼어\"처럼 적어 주세요."; }
+  function fixSplit(s) {   // 고정지출이 섞여 있으면 "(생활비 ○원 · 고정지출 ○원)"
+    var fx = window.HBMORE && window.HBMORE.fixedSet ? window.HBMORE.fixedSet() : {}, fo = 0;
+    s.list.forEach(function (r) { if (r.t !== "in" && fx[r.id]) { fo += r.a; } });
+    return fo ? " (생활비 " + won(s.out - fo) + " · 고정지출 " + won(fo) + ")" : "";
+  }
   function budgetLine() {
     var b = X.budget(), t = now(); if (!b) { return ""; }
-    var p = bp(0), s = stats(p), left = b - s.out, days = Math.round((parseD(p.to) - parseD(ymd(t))) / 864e5) + 1, nm = shortName(p);
+    var p = bp(0), s = stats(p), fx = window.HBMORE && window.HBMORE.fixedSet ? window.HBMORE.fixedSet() : {}, fo = 0;
+    s.list.forEach(function (r) { if (r.t !== "in" && fx[r.id]) { fo += r.a; } });
+    var left = b - (s.out - fo), days = Math.round((parseD(p.to) - parseD(ymd(t))) / 864e5) + 1, nm = shortName(p);
+    nm += fo ? " 생활비" : "";
     return left >= 0 ? nm + " 예산 " + won(b) + " 중 " + won(left) + " 남았어요. 남은 " + days + "일 동안 하루 " + won(Math.floor(left / days)) + "씩 쓰면 돼요." : nm + " 예산 " + won(b) + "을 " + won(-left) + " 넘었어요.";
   }
   function forecast() {
     var t = now(), p = bp(0), s = stats(p), d = Math.round((parseD(ymd(t)) - parseD(p.f)) / 864e5) + 1, L2 = Math.round((parseD(p.to) - parseD(p.f)) / 864e5) + 1;
-    if (!s.out) { return ""; }
-    var est = Math.round(s.out / d * L2 / 1000) * 1000;
-    return "지금 속도(하루 평균 " + won(Math.round(s.out / d)) + ")면 " + shortName(p) + " 지출은 약 " + won(est) + "이 될 것 같아요." + (X.budget() ? (est > X.budget() ? " 예산보다 약 " + won(est - X.budget()) + " 많아요." : " 예산 안이에요.") : "");
+    if (!s.live) { return ""; }
+    var est = Math.round(s.live / d * L2 / 1000) * 1000;
+    return "지금 속도(하루 평균 " + won(Math.round(s.live / d)) + ")면 " + shortName(p) + (s.fo ? " 생활비는" : " 지출은") + " 약 " + won(est) + "이 될 것 같아요." + (X.budget() ? (est > X.budget() ? " 예산보다 약 " + won(est - X.budget()) + " 많아요." : " 예산 안이에요.") : "");
   }
   function catLine(by, tot, k) { return topCats(by, k).map(function (c) { return catEm("out", c) + " " + catName("out", c) + " " + won(by[c]) + " (" + pct(by[c], tot) + "%)"; }).join("\n"); }
   function report(p) {
@@ -248,8 +258,9 @@
     return lines([
       "📊 " + p.label + " 정리",
       "지출 " + won(s.out) + " · 수입 " + won(s.inc) + (s.inc ? " · 남은 돈 " + (s.inc - s.out >= 0 ? won(s.inc - s.out) : "-" + won(s.out - s.inc)) : ""),
-      s.out ? "많이 쓴 곳\n" + catLine(s.by, s.out, 3) : "",
-      s.out && p.kind !== "day" ? "하루 평균 " + won(Math.round(s.out / days)) + " (" + days + "일 기준)" : "",
+      fixSplit(s) ? "└" + fixSplit(s).replace(/^ \(|\)$/g, " ") : "",
+      s.live ? (s.fo ? "생활비 많이 쓴 곳\n" : "많이 쓴 곳\n") + catLine(s.lby, s.live, 3) : "",
+      s.live && p.kind !== "day" ? (s.fo ? "생활비 " : "") + "하루 평균 " + won(Math.round(s.live / days)) + " (" + days + "일 기준)" : "",
       ps.out ? pp.label + "보다 " + won(Math.abs(diff)) + (diff >= 0 ? " 더 썼어요." : " 덜 썼어요.") : "",
       p.kind === "bp" && p.off === 0 ? forecast() : "",
       p.kind === "bp" && p.off === 0 ? budgetLine() : ""
@@ -300,7 +311,7 @@
       return lines([p.label + " 구독료 " + won(tot), ks.map(function (k) { return "· " + k + " " + won(subs[k]); }).join("\n"), "1년이면 약 " + won(tot * (p.kind === "month" ? 12 : 1)) + "이에요. 안 쓰는 구독은 정리해 보세요."]);
     }
     if (/남았|남은|예산|써도|더\s*쓸|쓸\s*수|초과|넘었|넘을|하루에\s*얼마|하루\s*얼마/.test(q) && !/평균/.test(q)) {
-      if (!X.budget()) { var b0 = bp(0), ss = stats(b0); return "아직 예산을 정하지 않았어요. \"예산 150만원으로 해줘\"라고 해 보세요." + (ss.out ? "\n" + b0.label + " 지금까지 " + won(ss.out) + " 썼어요." : ""); }
+      if (!X.budget()) { var b0 = bp(0), ss = stats(b0); return "아직 예산을 정하지 않았어요. \"예산 150만원으로 해줘\"라고 해 보세요." + (ss.out ? "\n" + b0.label + " 지금까지 " + won(ss.out) + " 썼어요." + fixSplit(ss) : ""); }
       return lines([budgetLine(), forecast()]);
     }
     if (/예상|이대로|이\s*속도|말까지|월말|얼마\s*쓸|쓸\s*것\s*같/.test(q)) { return forecast() || "이번 기간 지출 기록이 아직 없어요."; }
@@ -382,7 +393,7 @@
     ["📂 분류·항목별", ["식비 얼마야?", "커피 몇 번 마셨어?", "어디에 제일 많이 썼어?", "제일 큰 지출 뭐야?"]],
     ["💰 예산·저축", ["얼마 남았어?", "하루에 얼마 써도 돼?", "이번 달 얼마 모았어?", "이대로면 이번 달 얼마 쓸까?"]],
     ["📊 정리·비교", ["이번 달 정리해줘", "지난달이랑 비교해줘", "하루 평균 얼마 써?", "구독료 얼마야?"]],
-    ["🧾 납부·자산", ["관리비 냈어", "아직 안 낸 거 뭐야?", "통장 잔액 320만", "순자산 얼마야?"]],
+    ["🧾 고정지출·자산", ["관리비 매달 25일 18만 고정지출 등록", "관리비 냈어", "아직 안 낸 거 뭐야?", "통장 잔액 320만", "순자산 얼마야?"]],
     ["⚙️ 명령", ["예산 150만원으로 해줘", "방금 기록 지워줘", "어떻게 아낄 수 있어?"]]
   ];
   function scrollEnd() { chat.scrollTop = chat.scrollHeight; }

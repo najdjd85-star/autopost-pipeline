@@ -736,9 +736,14 @@ p.hm-sub{margin:6px 0 0}
 .hb.tabbed .hb-sum{margin-bottom:12px}
 .hb.tabbed:not([data-tab=all]):not([data-tab=out]) .hb-sum{display:none}
 .hb.tabbed:not([data-tab=out]) #hb-catsec,.hb.tabbed:not([data-tab=out]) #hb-recs{display:none}
-.hb.tabbed[data-tab=out] #hb-more{display:none}
+/* 지출 탭에서도 #hb-more(고정지출 묶음)를 보여 준다 */
 .hm-barout i{background:var(--accent)}
 @media (max-width:760px){.hb-tabs{top:0}}
 /* 말로 하기 입력칸: 넓고 높게(여러 줄 붙여 넣기 편하게), 좁은 화면에서는 보내기 버튼을 아래로 */
 .hb-qrow textarea{min-height:84px;max-height:260px;font-size:16px}
 @media (max-width:560px){.hb-qrow{flex-direction:column;align-items:stretch}.hb-qrow .btn{align-self:flex-end;min-width:110px}}
+.hm-fxnote{margin:8px 0 0;font-size:13px;color:var(--muted)}
+.hm-h2{margin:0;font-size:19px}
+.hm-flab{display:block;margin:8px 0 3px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.hm-form .hm-flab:first-child{margin-top:0}
+.hb-fxtag{display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;font-size:11px;font-weight:700;vertical-align:middle;background:var(--chip);color:var(--muted)}

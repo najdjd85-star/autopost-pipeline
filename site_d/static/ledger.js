@@ -156,7 +156,7 @@
 
   // ---- 기록 목록 ----
   function drawList(rows) {
-    var box = $("hb-list"); box.textContent = "";
+    var box = $("hb-list"), fxs = window.HBMORE && window.HBMORE.fixedSet ? window.HBMORE.fixedSet() : {}; box.textContent = "";
     if (!rows.length) { box.appendChild(el("p", "hb-empty", L("empty"))); return; }
     rows = rows.slice().sort(function (a, b) { return a.d < b.d ? 1 : a.d > b.d ? -1 : (b.id > a.id ? 1 : -1); });
     var curD = "", grp = null;
@@ -173,7 +173,8 @@
       var c = catOf(r), li = el("li", "hb-row" + (r.id === editId ? " editing" : ""));
       var main = el("button", "hb-rmain"); main.type = "button"; main.setAttribute("aria-label", L("editRow"));
       main.appendChild(el("span", "em", c.e));
-      var tx = el("span", "hb-rtx"); tx.appendChild(el("b", "", c.n)); if (r.m) { tx.appendChild(el("em", "", r.m)); } main.appendChild(tx);
+      var tx = el("span", "hb-rtx"), nb = el("b", "", c.n); tx.appendChild(nb); if (r.m) { tx.appendChild(el("em", "", r.m)); } main.appendChild(tx);
+      if (r.t !== "in" && fxs[r.id]) { nb.appendChild(el("span", "hb-fxtag", "고정")); }   // 고정지출로 낸 기록
       main.appendChild(el("span", "hb-ramt" + (r.t === "in" ? " in" : ""), (r.t === "in" ? "+" : "-") + won(r.a)));
       main.addEventListener("click", function () { startEdit(r); });
       var del = el("button", "hb-del", "✕"); del.type = "button"; del.setAttribute("aria-label", L("delRow"));
@@ -186,8 +187,9 @@
     P = periodAt(off);
     $("hb-mlabel").textContent = pLabel(P);
     $("hb-next").disabled = off >= 0;
-    var rows = db.rows.filter(inView);
-    drawSummary(rows); drawByCat(rows); drawList(rows); drawBackupHint();
+    var rows = db.rows.filter(inView), fx = window.HBMORE && window.HBMORE.fixedSet ? window.HBMORE.fixedSet() : {};
+    var live = rows.filter(function (r) { return r.t === "in" || !fx[r.id]; });   // 고정지출로 낸 기록은 생활비 예산·분류별에서 뺀다(한국어 화면)
+    drawSummary(live); drawByCat(live); drawList(rows); drawBackupHint();
   }
 
   // ---- 입력 ----

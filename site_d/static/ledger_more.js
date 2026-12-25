@@ -12,7 +12,7 @@
   if (!db.assets || !Array.isArray(db.assets.snaps)) { db.assets = { snaps: [] }; }
   var OUT = X.cats.out, IN = X.cats["in"];
   var KINDS = [["bank", "🏦", "통장"], ["save", "💰", "적금·예금"], ["invest", "📈", "투자·연금"], ["cash", "💵", "현금"], ["house", "🏠", "보증금·부동산"], ["debt", "🧾", "갚을 돈(카드·대출)"]];
-  var tab = "all", bOff = 0, payOpen = "", formOpen = "", editAsset = false;
+  var tab = "all", bOff = 0, payOpen = "", formOpen = "", editAsset = false, lastForm = "";
 
   function el(tag, cls, text) { var e = document.createElement(tag); if (cls) { e.className = cls; } if (text != null) { e.textContent = text; } return e; }
   function btn(cls, text, fn) { var b = el("button", cls, text); b.type = "button"; b.addEventListener("click", fn); return b; }
@@ -47,6 +47,17 @@
     if (!v) { return false; }
     return v === "1" || X.rows().some(function (r) { return r.id === v; });
   }
+  function fixedSet() {   // 고정지출로 낸 기록 id 모음(생활비와 따로 센다)
+    var m = {}, d = X.db();
+    (d.fixed || []).forEach(function (f) { if ((f.t || "out") !== "out") { return; } Object.keys(f.paid || {}).forEach(function (k) { var v = f.paid[k]; if (v && v !== "1") { m[v] = 1; } }); });
+    return m;
+  }
+  function fixCat(n) {   // 고정지출 이름으로 분류 짐작(사전보다 먼저)
+    var M = [[/보험|실손|암보험|건강보험|국민연금|연금/, "health"], [/통신|휴대폰|핸드폰|폰요금|인터넷|와이파이|IPTV/i, "phone"], [/넷플릭스|유튜브|티빙|웨이브|쿠팡|디즈니|왓챠|멜론|스포티파이|구독|헬스장|필라테스|요가/, "fun"],
+      [/학원|교육|학습지|과외|학비|등록금|유치원|어린이집/, "edu"], [/월세|관리비|전기|가스|수도|난방|임대료|전세/, "house"], [/주유|주차|자동차|차량|할부|대중교통|교통/, "trans"], [/카드|대출|이자|적금|저축|청약|용돈|회비|기부|후원/, "etc"]];
+    for (var i = 0; i < M.length; i++) { if (M[i][0].test(n)) { return M[i][1]; } }
+    var m = X.dict.match(n, "out", null); return m && m.c ? m.c : "";
+  }
   function josa(w, a, b) { var c = w.charCodeAt(w.length - 1); return (c >= 0xAC00 && c <= 0xD7A3 && (c - 0xAC00) % 28) ? a : b; }   // 받침 있으면 a(은), 없으면 b(는)
   function key(s) { return String(s || "").replace(/\s+/g, ""); }
   // 기록이 들어올 때(말로 하기 등) 메모가 등록한 이름과 같으면 그 달 '냈어요/받았어요'로 자동 체크한다
@@ -76,7 +87,7 @@
   var main = box.closest("main"), sumSec = main && main.querySelector(".hb-sum"), catSec = document.getElementById("hb-catsec");
   var tabs = el("div", "hm-tabs hb-tabs"); tabs.setAttribute("role", "group"); tabs.setAttribute("aria-label", "가계부 보기");
   var anchor = el("div", "hb-tabanchor");
-  [["all", "📋", "한눈에"], ["out", "💸", "지출"], ["in", "💵", "수입"], ["bill", "🧾", "납부"], ["asset", "🏦", "자산"]].forEach(function (x) {
+  [["all", "📋", "한눈에"], ["out", "💸", "지출"], ["in", "💵", "수입"], ["bill", "🧾", "고정지출"], ["asset", "🏦", "자산"]].forEach(function (x) {
     var b = btn("segb", null, function () {
       tab = x[0]; formOpen = ""; payOpen = ""; editAsset = false; draw();
       var y = anchor.getBoundingClientRect().top + window.scrollY;   // 아래로 내려 와 있었으면 탭 바로 아래부터 보이게
@@ -221,8 +232,8 @@
   }
   function fixedForm(t, f) {
     var fm = el("form", "hm-form"), cats = t === "in" ? IN : OUT;
-    var name = el("input"); name.id = "hm-fname"; name.maxLength = 20; name.placeholder = t === "in" ? "이름 (예: 월급)" : "이름 (예: 관리비, 신한카드 대금)"; name.value = f ? f.n : ""; name.setAttribute("aria-label", "이름");
-    var amt = amtInput(f ? f.a : 0, t === "in" ? "3,000,000" : "180,000"); amt.id = "hm-famt"; amt.setAttribute("aria-label", "보통 금액");
+    var name = el("input"); name.id = "hm-fname"; name.maxLength = 20; name.placeholder = "이름 입력"; name.value = f ? f.n : ""; name.setAttribute("aria-label", "이름");
+    var amt = amtInput(f ? f.a : 0, "금액 입력"); amt.id = "hm-famt"; amt.setAttribute("aria-label", "보통 금액");   // 예시 숫자는 이미 적힌 값처럼 보여서 쓰지 않는다
     var day = el("select"); day.id = "hm-fday"; day.setAttribute("aria-label", "매달 며칠");
     for (var i = 1; i <= 31; i++) { var o = el("option", null, i === 31 ? "말일" : i + "일"); o.value = i; day.appendChild(o); }
     day.value = f ? f.day : (t === "in" ? 25 : 25);
@@ -234,14 +245,16 @@
     rec.addEventListener("change", function () { touched = true; });
     name.addEventListener("input", function () {   // 카드값은 이미 쓴 돈을 갚는 것이라 지출로 다시 세지 않는 게 기본
       if (t === "out" && !touched) { rec.checked = !/카드|card/i.test(name.value); }
-      if (t === "out" && !f) { var m = X.dict.match(name.value, "out", null); if (m && m.c) { cat.value = m.c; } }
+      if (t === "out" && !f) { var fc = fixCat(name.value); if (fc) { cat.value = fc; } }
     });
     var r1 = el("div", "hm-frow"); r1.appendChild(name);
     var r2 = el("div", "hm-frow"); r2.appendChild(amt); r2.appendChild(el("span", "hm-sub", "원")); r2.appendChild(day);
     var r3 = el("div", "hm-frow"); r3.appendChild(cat);
     var lb = el("label", "hm-check"); lb.appendChild(rec); lb.appendChild(document.createTextNode(t === "in" ? " 받았다고 누르면 수입으로 기록" : " 냈다고 누르면 지출로 기록"));
     var err = el("p", "hb-err"); err.setAttribute("role", "alert");
-    fm.appendChild(r1); fm.appendChild(r2); fm.appendChild(r3); fm.appendChild(lb);
+    fm.appendChild(el("small", "hm-flab", t === "in" ? "이름 (예: 월급)" : "이름 (예: 관리비, 통신비, 신한카드 대금)")); fm.appendChild(r1);
+    fm.appendChild(el("small", "hm-flab", "보통 금액 · 매달 며칠")); fm.appendChild(r2);
+    fm.appendChild(el("small", "hm-flab", "분류")); fm.appendChild(r3); fm.appendChild(lb);
     if (t === "out") { fm.appendChild(note("카드값은 카드로 쓴 돈을 이미 지출로 적었다면 끄세요(두 번 세지 않게). 관리비·통신비처럼 따로 적지 않는 돈은 켜 두세요.")); }
     fm.appendChild(err);
     var bs = el("div", "hb-btns");
@@ -254,6 +267,7 @@
       }));
     }
     fm.appendChild(bs);
+    if (formOpen !== lastForm) { lastForm = formOpen; setTimeout(function () { fm.scrollIntoView({ block: "center", behavior: "smooth" }); if (!f) { name.focus({ preventScroll: true }); } }, 30); }
     [name, amt].forEach(function (x) { x.addEventListener("input", function () { err.textContent = ""; }); });
     fm.addEventListener("submit", function (e) {
       e.preventDefault();
@@ -279,12 +293,14 @@
   }
   function drawOverview() {
     var P = X.cur(), rows = rowsIn(P), inc = sum(rows, "in"), out = sum(rows, "out"), left = inc - out;
-    card("💸 지출 · " + X.periodLabel(P), "out", function () {
+    var fx = fixedSet(), live = 0, fixOut = 0;
+    rows.forEach(function (r) { if (r.t !== "in") { if (fx[r.id]) { fixOut += r.a; } else { live += r.a; } } });
+    card("🛒 생활비 · " + X.periodLabel(P), "out", function () {
       var by = {};
-      rows.forEach(function (r) { if (r.t !== "in") { by[r.c] = (by[r.c] || 0) + r.a; } });
-      var ks = Object.keys(by).sort(function (a, b) { return by[b] - by[a]; });
-      if (!ks.length) { panel.appendChild(el("p", "hm-sub", "이 기간에 적은 지출이 없어요. 위에 \"점심 9천원\"처럼 적어 보세요.")); return; }
-      panel.appendChild(el("p", "hm-cardsum", "쓴 돈 " + X.won(out)));
+      rows.forEach(function (r) { if (r.t !== "in" && !fx[r.id]) { by[r.c] = (by[r.c] || 0) + r.a; } });
+      var ks = Object.keys(by).sort(function (a, b) { return by[b] - by[a]; }), out = live;
+      if (!ks.length) { panel.appendChild(el("p", "hm-sub", "이 기간에 적은 생활비가 없어요. 위에 \"점심 9천원\"처럼 적어 보세요.")); return; }
+      panel.appendChild(el("p", "hm-cardsum", "쓴 돈 " + X.won(live) + (fixOut ? "" : "")));
       ks.slice(0, 4).forEach(function (k) {
         var r = el("div", "hm-row"), l = el("div", "hm-grow");
         l.appendChild(el("div", null, catName("out", k) || k));
@@ -307,7 +323,7 @@
       panel.appendChild(el("p", "hm-sub", line || "이 기간에 적은 수입이 없어요."));
       if (fixedOf("in").length) { drawFixedList("in", true); }
     });
-    card("🧾 이번 달 납부", "bill", function () {
+    card("🧾 이번 달 고정지출", "bill", function () {
       var ym = ymOf(0), list = fixedOf("out"), lft = 0, pd = 0;
       list.forEach(function (f) { if (isPaid(f, ym)) { pd++; } else { lft += (f.pa && f.pa[ym]) || f.a; } });
       if (list.length) { panel.appendChild(el("p", "hm-cardsum", (lft ? "낼 돈 " + man(lft) + " 남음" : "모두 냈어요") + " · " + list.length + "개 중 " + pd + "개 냄")); }
@@ -327,6 +343,33 @@
     });
   }
 
+  // 예산 카드 아래 한 줄: 고정지출은 따로 센다는 안내
+  function fxNote() {
+    if (!sumSec) { return; }
+    var n = document.getElementById("hm-fxnote");
+    if (!n) { n = el("p", "hm-fxnote"); n.id = "hm-fxnote"; sumSec.appendChild(n); }
+    var lab = document.getElementById("hb-sumlabel");
+    if (lab && !/생활비/.test(lab.textContent)) { lab.textContent = lab.textContent.replace("남은 돈", "생활비 남은 돈").replace("쓴 돈", "생활비"); }
+    var P = X.cur(), fx = fixedSet(), s = 0;
+    rowsIn(P).forEach(function (r) { if (r.t !== "in" && fx[r.id]) { s += r.a; } });
+    n.textContent = s ? "🧾 고정지출 " + X.won(s) + "은 빼고 계산했어요 (고정지출 탭)" : (fixedOf("out").length ? "🧾 고정지출은 따로 세요 (고정지출 탭)" : "");
+    n.hidden = !n.textContent;
+  }
+  function drawOutFixed() {
+    var P = X.cur(), fx = fixedSet(), s = 0, items = {};
+    rowsIn(P).forEach(function (r) { if (r.t !== "in" && fx[r.id]) { s += r.a; items[r.m || catName("out", r.c)] = (items[r.m || catName("out", r.c)] || 0) + r.a; } });
+    var hd = el("div", "hm-cardh"); hd.appendChild(el("h2", "hm-h2", "🧾 고정지출"));
+    hd.appendChild(btn("hm-detail", "관리하기 ›", function () { tabs.querySelector("[data-k=bill]").click(); }));
+    panel.appendChild(hd);
+    if (!fixedOf("out").length) {
+      panel.appendChild(note("관리비·통신비·보험료처럼 매달 나가는 돈은 고정지출로 등록하면 생활비와 따로 볼 수 있어요. 말로 하기에 \"관리비 매달 25일 18만 고정지출 등록\"처럼 적어도 돼요."));
+      drawFixedList("out", true);
+      return;
+    }
+    panel.appendChild(el("p", "hm-cardsum", X.periodLabel(P) + " 낸 고정지출 " + X.won(s)));
+    drawFixedList("out", true);
+  }
+
   // ---- 2. 납부 ----
   function drawBills() {
     var ym = ymOf(bOff), list = fixedOf("out"), left = 0, paid = 0;
@@ -342,8 +385,9 @@
       m.appendChild(l); m.appendChild(el("span", "hm-sub", list.length + "개 중 " + paid + "개 냄"));
       panel.appendChild(m);
     }
-    panel.appendChild(h3("매달 내는 돈"));
+    panel.appendChild(h3("고정지출 (매달 나가는 돈)"));
     drawFixedList("out");
+    panel.appendChild(note("여기서 '냈어요'로 적은 돈은 생활비(예산)와 따로 세요. 생활비 예산은 고정지출을 뺀 나머지 돈으로 정하면 돼요."));
   }
 
   // ---- 3. 자산 ----
@@ -436,7 +480,10 @@
     Array.prototype.forEach.call(tabs.children, function (b) { var on = b.getAttribute("data-k") === tab; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on ? "true" : "false"); });
     panel.textContent = "";
     if (main) { main.setAttribute("data-tab", tab); }
-    if (tab === "out") { return; }   // 지출 탭은 ledger.js 가 그리는 예산·분류별·기록을 그대로 보여 준다
+    if (catSec) { var h2 = catSec.querySelector("h2"); if (h2) { h2.textContent = "🛒 생활비 (분류별)"; } }
+    fxNote();
+    if (formOpen === "") { lastForm = ""; }
+    if (tab === "out") { drawOutFixed(); return; }   // 지출 탭: 위는 ledger.js 의 생활비 예산·분류별, 여기서는 고정지출, 아래는 기록
     if (tab === "all") { drawOverview(); } else if (tab === "in") { drawIncome(); } else if (tab === "bill") { drawBills(); } else { drawAssets(); }
   }
 
@@ -466,9 +513,31 @@
   function chat(q) {
     db = X.db();
     var s = q.replace(/\s+/g, " ").trim(), ym = ymOf(0), out = fixedOf("out"), inn = fixedOf("in");
+    // 고정지출 등록: "관리비 매달 25일 18만 고정지출 등록", "통신비 6만5천 고정비로 추가", "월급 매달 25일 320만 등록"
+    if (/(고정\s*지출|고정\s*비|고정\s*수입|매달|매월|정기)/.test(s) && /(등록|추가|넣어|적어\s*줘|만들어|설정|저장|해\s*줘|해줘)/.test(s) && !/(냈|받았|들어왔|안\s*낸|뭐|\?)/.test(s)) {
+      var ams = amounts(s);
+      if (ams.length !== 1) { return ams.length ? "고정지출은 한 번에 하나씩 등록해 주세요. 예: \"관리비 매달 25일 18만 고정지출 등록\"" : "금액도 같이 적어 주세요. 예: \"관리비 매달 25일 18만 고정지출 등록\""; }
+      var a0 = ams[0].a, rest = s.slice(0, ams[0].s) + " " + s.slice(ams[0].e), dm = rest.match(/(\d{1,2})\s*일/), dayN = /말일/.test(rest) ? 31 : dm ? Math.min(31, Math.max(1, +dm[1])) : todayD().getDate();
+      var isIn = /(월급|급여|수입|들어오|받는|받아|용돈\s*받|입금)/.test(rest) && !/(내는|나가)/.test(rest);
+      var nm = rest.replace(/(\d{1,2})\s*일|말일/g, " ").replace(/[,.!~?]/g, " ").split(/\s+/).map(function (w) {   // 낱말 단위로만 지운다('학원비'의 '원'은 그대로)
+        w = w.replace(/(으로|에서|로|에|은|는|을|를)$/, function (m0) { return w.length - m0.length >= 2 ? "" : m0; });
+        return /^(고정\s*지출|고정비|고정수입|고정|매달|매월|정기적?으로|정기|부터|이번\s*달부터|항목|납부일|날|돈|원|씩|내는|나가는|들어오는|받는|하나|좀|은|는|이|가|을|를|도|에|에서|로|으로)$/.test(w) || /^(등록|추가|넣어|적어|만들어|설정|저장|해|해줘|줘|주세요)(해|해줘|줘|해주세요|주세요|요)?$/.test(w) ? "" : w;
+      }).filter(Boolean).join(" ").slice(0, 20);
+      if (!nm) { return "이름을 같이 적어 주세요. 예: \"관리비 매달 25일 18만 고정지출 등록\""; }
+      var t2 = isIn ? "in" : "out", ex = null;
+      db.fixed.forEach(function (f) { if ((f.t || "out") === t2 && key(f.n) === key(nm)) { ex = f; } });
+      var cat0 = t2 === "in" ? (/(월급|급여)/.test(nm) ? "salary" : IN[IN.length - 1].k) : (fixCat(nm) || "etc");
+      var x = ex || { id: newId(), t: t2, paid: {}, pa: {}, c: cat0, rec: t2 === "in" || !/카드|card/i.test(nm) };
+      x.n = nm; x.a = a0; x.day = dayN; if (ex && t2 === "out" && fixCat(nm)) { x.c = fixCat(nm); }
+      if (!ex) { db.fixed.push(x); }
+      save(); if (tab !== "all") { tab = t2 === "in" ? "in" : "bill"; } draw();
+      var what = t2 === "in" ? "매달 들어오는 돈" : "고정지출", whatTo = t2 === "in" ? "매달 들어오는 돈으로" : "고정지출로";
+      return (ex ? "'" + nm + "' " + what + josa(what, "을", "를") + " 고쳤어요: " : "'" + nm + "'" + josa(nm, "을", "를") + " " + whatTo + " 등록했어요: ") + (dayN >= 31 ? "매달 말일" : "매달 " + dayN + "일") + " " + X.won(a0) + ".\n" +
+        (t2 === "in" ? "들어오면 \"" + nm + " 받았어\"라고 적거나 수입 탭에서 '받았어요'를 누르세요." : "낸 뒤에 \"" + nm + " 냈어\"라고 적거나 고정지출 탭에서 '냈어요'를 누르세요. 생활비와 따로 세요." + (x.rec ? "" : "\n(카드값은 카드로 쓴 돈을 이미 적었다면 두 번 세지 않도록 지출로는 기록하지 않아요.)"));
+    }
     // 아직 안 낸 것
     if (/(안\s*낸|미납|못\s*낸|낼\s*돈|내야\s*(할|하는|돼)|납부\s*(현황|목록|상황|안|뭐|남)|뭐\s*(안|아직)\s*냈)/.test(s) || (/(납부|고정\s*지출|매달\s*내는)/.test(s) && /\?|뭐|알려|얼마|확인/.test(s))) {
-      if (!out.length) { return "매달 내는 돈이 아직 없어요. 아래 '🧾 납부' 탭에서 카드값·관리비 같은 항목을 한 번 등록하면, 달마다 냈는지 알려 드릴게요."; }
+      if (!out.length) { return "고정지출이 아직 없어요. \"관리비 매달 25일 18만 고정지출 등록\"처럼 적거나 '🧾 고정지출' 탭에서 등록하면, 달마다 냈는지 알려 드릴게요."; }
       var un = out.filter(function (f) { return !isPaid(f, ym); });
       if (!un.length) { return "이번 달 매달 내는 돈 " + out.length + "개를 모두 냈어요."; }
       var tot = 0, t = todayD();
@@ -512,6 +581,6 @@
     return null;
   }
 
-  window.HBMORE = { draw: draw, restore: restore, chat: chat };
-  draw();
+  window.HBMORE = { draw: draw, restore: restore, chat: chat, fixedSet: fixedSet };
+  X.redraw();   // 생활비·고정지출을 나눠서 다시 그린다
 })();
