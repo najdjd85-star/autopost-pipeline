@@ -3106,6 +3106,26 @@
    "Adding sliced green onion enhances the aroma."
   ]
  },
+ "danpatjuk": {
+  "desc": "A cozy winter treat made by smoothly blending well-boiled red bean and glutinous rice, then simmering it sweet and rich with sugar and salt.",
+  "h": "ffa285ea51",
+  "name": "Sweet Red Bean Porridge (Danpatjuk)",
+  "steps": [
+   "Wash 3 tbsp glutinous rice well, soak in cold water for 30 minutes, then drain in a sieve.",
+   "Peel 3 chestnut, boil in boiling water for 15 minutes, take out to cool, and slice thinly into 0.3 cm thickness; wipe the folds of 2 jujube, remove the seed, roll them up tightly, and slice thinly to prepare the garnish.",
+   "Pour 1 cup red bean washed clean and 2 cup water into a pot, boil over high heat, boil for 5 minutes once it bubbles, then discard all the first boiling water.",
+   "Pour 5 cup fresh water into the pot with the first water discarded, boil over high heat, and when it bubbles, reduce to medium-low heat, cover with a lid, and boil for 35 minutes.",
+   "Add the soaked 3 tbsp glutinous rice to the pot, stir with a spatula, and simmer thoroughly over low heat for another 15 minutes until the red bean and glutinous rice grains are completely and softly mashed.",
+   "Pour the thoroughly boiled red bean, glutinous rice, and the broth from the pot into a blender and blend smoothly for 1 minute 30 seconds so that no lumps remain.",
+   "Pour the smoothly blended red bean water back into the pot, simmer over low heat for 5 minutes stirring with a spatula so the bottom doesn't burn, then add 5 tbsp sugar and 0.5 tsp salt and stir for another 2 minutes to dissolve.",
+   "Serve the finished sweet red bean porridge in a bowl and place the prepared boiled chestnut and flower-shaped jujube in the center."
+  ],
+  "tips": [
+   "You must discard the first boiling water of the red bean to completely remove the bitter and astringent taste caused by the saponin component.",
+   "You must boil the soaked glutinous rice thoroughly together with the red bean in the pot and then blend it so that there is no grassy or raw starch smell, and the porridge becomes glossy and chewy.",
+   "Since porridge becomes much thicker as it cools, it is best to turn off the heat when it is slightly runnier than the desired consistency while simmering in the pot."
+  ]
+ },
  "dasima-myeolchi-yuksu": {
   "desc": "A basic all-purpose broth used for soups, stews, and noodles.",
   "h": "7e36f0a6fc",
