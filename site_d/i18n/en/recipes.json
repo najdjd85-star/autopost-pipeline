@@ -770,6 +770,24 @@
    "When removing from the mold, dip it briefly in lukewarm water."
   ]
  },
+ "bangeo-mu-jorim": {
+  "desc": "A Japanese home-style dish of fatty winter yellowtail and radish braised in sweet soy sauce.",
+  "h": "be11dfbad7",
+  "name": "Braised Yellowtail and Radish (Bangeo-mu-jorim)",
+  "steps": [
+   "Sprinkle 1/2 tsp of salt over the yellowtail and let it sit for 10 minutes. Peel the Korean radish, cut it into 2 cm thick half-moon shapes, and slice thinly the ginger into thin pieces.",
+   "Remove 1 L of boiling water from the heat, submerge the yellowtail for 10 seconds, and when the surface turns white, transfer to cold water to wash away blood and remaining scales, then wipe dry.",
+   "Put the Korean radish and 400 ml of water in a pot, cover with a lid, and simmer over medium heat for 15 minutes. It is done when a chopstick meets slight resistance when poked into the Korean radish.",
+   "Mix in 3 tbsp of soy sauce, 3 tbsp of mirin, 1 tbsp of sugar, and ginger, and place the yellowtail on top of the Korean radish.",
+   "Cover with an inner lid made of parchment paper and braise over medium-low heat for 15 minutes. The yellowtail flesh should flake along the grain and be opaque all the way through.",
+   "Remove the inner lid and braise over medium heat for 3 to 5 minutes while spooning the sauce over the top, until about 1/3 of the sauce remains and it has a glossy shine."
+  ],
+  "tips": [
+   "Briefly blanching the yellowtail in hot water greatly reduces the fishy smell. Do not skip this step.",
+   "Turning off the heat, letting it sit for 20 minutes, and reheating it allows the flavors to penetrate the Korean radish more deeply.",
+   "You can also use leftover yellowtail chunks or belly meat from sashimi preparation."
+  ]
+ },
  "bean-sprout-soup": {
   "desc": "A refreshing soup that is also great for hangovers.",
   "h": "19d95ac0c7",
@@ -813,6 +831,23 @@
   "tips": [
    "Do not overfill or it will burst, so fill it moderately.",
    "Wrapping it in aluminum foil makes it great for a lunchbox."
+  ]
+ },
+ "beef-celery-stirfry": {
+  "desc": "A Chinese home-style dish of crispy celery and tender beef stir-fried over high heat.",
+  "h": "e91dfeb030",
+  "name": "Beef and Celery Stir-Fry",
+  "steps": [
+   "Cut the beef into long 1 cm wide strips, toss with 1 tbsp of soy sauce, 1 tbsp of mirin, 1/2 tbsp of starch, and black pepper, and let sit for 5 minutes.",
+   "Remove the tough outer fibers of the celery, cut diagonally into 0.5 cm thick pieces, and cut into thin strips the bell pepper.",
+   "Preheat a pan over high heat for 1 minute, drizzle with 1 tbsp of cooking oil, spread out the beef, and stir-fry for 2 minutes. When the redness is almost gone, remove to a plate.",
+   "In the same pan, add the remaining 1/2 tbsp of cooking oil and minced garlic, stir-fry over medium heat for 20 seconds, add the celery and bell pepper, and stir-fry over high heat for 1 minute and 30 seconds. It is ready when the celery color becomes vivid.",
+   "Put the beef back in, drizzle with 1 tbsp of oyster sauce, and stir-fry over high heat for 1 minute until the redness of the meat is completely gone.",
+   "Turn off the heat, add 1 tsp of sesame oil, and mix."
+  ],
+  "tips": [
+   "If you stir-fry the celery for more than 2 minutes, it will release water and lose its crunchiness.",
+   "Do not throw away the celery leaves; adding about 10 g of them at the end will enhance the aroma."
   ]
  },
  "beef-doenjang-jjigae": {
@@ -4965,6 +5000,22 @@
    "Toss just before eating."
   ]
  },
+ "guacamole": {
+  "desc": "A fresh Mexican dip made by mashing ripe avocado with lemon and tomato.",
+  "h": "497b8b9153",
+  "name": "Guacamole",
+  "steps": [
+   "Mince the onion into 0.3 cm pieces, soak in cold water for 3 minutes, and squeeze dry. Core the tomato, dice it into 0.7 cm cubes, and finely mince the Cheongyang chili.",
+   "Cut the avocado in half along the pit by slicing around it and twisting, remove the pit, and scoop out the flesh with a spoon.",
+   "Place the avocado, 1 tbsp lemon juice, and 1/3 tsp salt in a bowl and mash with a fork. Stop when about 1/3 of the chunks remain.",
+   "Add the onion, tomato, Cheongyang chili, 1 tsp olive oil, and black pepper, and mix lightly.",
+   "Cut the flour tortilla into 8 pieces, place them in a dry skillet, and toast over medium-low heat for 2 minutes on each side until crispy, then serve alongside."
+  ],
+  "tips": [
+   "An avocado is ripe when its skin is dark brown and it feels slightly soft when pressed.",
+   "If any is left over, press plastic wrap tightly against the surface, refrigerate, and consume within a day. This helps reduce browning on the surface."
+  ]
+ },
  "gul-bossam": {
   "desc": "A winter delicacy of boiled pork slices wrapped with fresh raw oysters and spicy shredded Korean radish salad.",
   "h": "228499cbf3",
@@ -5040,6 +5091,24 @@
   "tips": [
    "Oysters shrink if boiled too long, so add them at the end.",
    "Omit the Korean red pepper flakes to make a clear soft tofu soup."
+  ]
+ },
+ "gul-twigim": {
+  "desc": "A winter delicacy of deep-fried oysters with a crispy breadcrumb coating and a juicy center.",
+  "h": "3e0a504a63",
+  "name": "Deep-Fried Oysters (Gul-twigim)",
+  "steps": [
+   "Dissolve 1 tsp of salt in 500 ml of water, gently swish and wash the oyster, place them on paper towels to thoroughly pat dry the front and back, and sprinkle with black pepper.",
+   "Finely chop the pickled cucumber and onion, mix with 4 tbsp of mayonnaise to make tartar sauce, and place it in the refrigerator.",
+   "Coat the oyster in flour, beaten egg, and breadcrumbs in that order, lightly pressing the breadcrumbs so they stick.",
+   "Pour 500 ml of cooking oil into a small pot and heat it to 175 degrees over medium heat. It is ready when a drop of breadcrumb floats right back up and spreads.",
+   "Add 5 oyster at a time and fry for 3 to 4 minutes, flipping once. The exterior should turn a deep golden brown, the bubbles should become small, and cutting one open should reveal a hot and firm inside.",
+   "Drain the oil on a wire rack for 2 minutes and serve with tartar sauce and lemon."
+  ],
+  "tips": [
+   "If moisture remains on the oyster, the oil will splatter heavily and the coating will fall off. Drying the moisture is the most important step.",
+   "Even for raw-consumption oysters, there is concern about norovirus, so cook them thoroughly to the center.",
+   "Adding too many at once will drop the oil temperature and make them soggy, so fry them in batches of 5."
   ]
  },
  "gulbi-jorim": {
@@ -8000,6 +8069,40 @@
    "Let them cool slightly and seal them in an airtight container for even more moisture the next day."
   ]
  },
+ "maesaengi-gul-guk": {
+  "desc": "A southern-style winter soup made with ocean-scented raw seaweed and plump oysters.",
+  "h": "2a49c17942",
+  "name": "Raw Seaweed Oyster Soup (Maesaengi-gul-guk)",
+  "steps": [
+   "Place the raw seaweed in a fine mesh strainer, gently swish and wash it in cold water 2 to 3 times, squeeze out the water, and cut 3 to 4 times with scissors. Cut the Korean radish into 0.3 cm thick thin strips.",
+   "Gently swish and wash the oyster in 500 ml of cold water mixed with 1 tsp of salt, pick out shell fragments, and drain in a strainer.",
+   "Coat a pot with 1/2 tbsp of sesame oil and stir-fry the Korean radish and minced garlic over low heat for 2 minutes.",
+   "Pour 600 ml of water, and when it boils over high heat, reduce the heat to medium and simmer for 5 minutes until the Korean radish becomes translucent.",
+   "Add the oyster and simmer over medium heat for 3 minutes. The oyster is cooked to the center when it plumps up and the edges curl inward.",
+   "Add the raw seaweed and 1 tbsp of soup soy sauce, loosen with chopsticks for 1 minute, and turn off the heat when the soup boils again and the raw seaweed turns a bright green. Drizzle with the remaining 1/2 tbsp of sesame oil."
+  ],
+  "tips": [
+   "Raw seaweed soup does not emit much steam even when hot. It is easy to burn your mouth, so let it cool down slightly before eating.",
+   "Raw seaweed will dissolve and fall apart if boiled for too long, so add it at the end. Divide the leftover raw seaweed into single-portion amounts and freeze them."
+  ]
+ },
+ "maesaengi-jeon": {
+  "desc": "A crispy-on-the-outside, soft-on-the-inside green pancake with a winter ocean aroma.",
+  "h": "d37d82b242",
+  "name": "Raw Seaweed Pancake (Maesaengi-jeon)",
+  "steps": [
+   "Place the raw seaweed in a fine mesh strainer, swish and wash it in cold water 2 to 3 times, squeeze out the water, and cut it into 2 cm lengths. Cut the onion into thin strips and slice thinly the Cheongyang chili.",
+   "Put the Korean pancake mix, 100 ml of water, and egg in a bowl and mix until no dry flour is visible.",
+   "Add the raw seaweed, onion, and Cheongyang chili, and mix well with chopsticks, loosening any clumped areas.",
+   "Preheat a pan over medium heat for 1 minute, drizzle with 1 and 1/2 tbsp of cooking oil, scoop the batter by the tablespoon, and spread it out to 6 cm in diameter and 0.7 cm in thickness.",
+   "Cook for 3 minutes until the edges are crispy, flip, and cook for 2 to 3 more minutes. Pan-fry the remaining batter using the remaining oil in the same manner.",
+   "When pressing the center reveals no wet batter, place on a plate and serve with a mixture of 1 tbsp of soy sauce and 1 tsp of vinegar."
+  ],
+  "tips": [
+   "You must squeeze the water out of the raw seaweed tightly so the batter does not become soggy and stays crispy.",
+   "You can also wash 100 g of oyster, drain the water, and place them on top one by one to pan-fry. In this case, cook each side for 1 minute longer until the oyster becomes firm."
+  ]
+ },
  "makguksu": {
   "desc": "Gangwon-style buckwheat noodles tossed in a sweet and sour sauce.",
   "h": "cfa4cf3db2",
@@ -10917,6 +11020,23 @@
    "Adding a few drops of sesame oil makes it nutty."
   ]
  },
+ "spinach-frittata": {
+  "desc": "A thick Italian-style omelet cooked in a pan with sweet winter spinach and cheese.",
+  "h": "59a2d2b20c",
+  "name": "Spinach Frittata",
+  "steps": [
+   "Trim the roots off the spinach, wash in running water, and cut into 4 cm lengths. Cut the onion into thin strips, slice the tomato in half, and slice the mushroom to 0.3 cm thickness.",
+   "In a bowl, combine the egg, 50ml milk, 1/3 tsp salt, and black pepper, and beat for 30 seconds until there are no clumps of egg white.",
+   "Heat 1 tbsp olive oil in a 20 cm non-stick pan, sauté the onion and mushroom over medium heat for 3 minutes, then add the spinach and cook for 1 minute until wilted and moisture has evaporated.",
+   "Pour in the egg mixture and stir with a spatula for 30 seconds, pulling the edges toward the center, then top with the tomato and cheese.",
+   "Cover with a lid and cook over low heat for 9~11 minutes. It is done when shaking the pan shows no jiggling in the center and a toothpick inserted comes out clean without wet egg.",
+   "Turn off the heat, let it steam for 2 minutes with the lid on, then transfer to a plate and cut into 4 pieces."
+  ],
+  "tips": [
+   "If the heat is too high, the bottom will burn while the inside remains uncooked, so be sure to cook over low heat.",
+   "Cool leftovers, store in an airtight container in the refrigerator, and reheat to eat within 2 days."
+  ]
+ },
  "squid-jeon": {
   "desc": "Savory squid pancake made with chewy squid.",
   "h": "9396ceb5ed",
@@ -11590,6 +11710,23 @@
   "tips": [
    "If you have paprika powder, mixing it half-and-half with Korean red pepper flakes will make the color and aroma closer to the original.",
    "Heavy cream will separate if boiled over high heat, so keep the heat low."
+  ]
+ },
+ "toran-guk": {
+  "desc": "A savory, clear soup made with tender taro, beef, and Korean radish.",
+  "h": "6fccbff346",
+  "name": "Beef Taro Soup (Toran-guk)",
+  "steps": [
+   "Wear cooking gloves to peel the taro and cut large pieces in half. Cut the Korean radish into 0.5 cm thick rectangular pieces and slice thinly the green onion.",
+   "Blanch the taro in 1 L of boiling water with 1 tsp of salt over medium heat for 5 minutes, then rinse in cold water to wash away the slimy mucus. Discard the blanching water.",
+   "Coat a pot with 1 tsp of sesame oil and stir-fry the beef over medium heat for 2 minutes until the surface is no longer red.",
+   "Add 1.2 L of water and kombu, turn the heat to high, and when it starts to boil, remove the kombu, skim off the foam, and simmer over medium-low heat for 15 minutes.",
+   "Add the taro, Korean radish, 1 tbsp of soup soy sauce, and minced garlic, and simmer over medium heat for 12 to 15 minutes. It is fully cooked when a chopstick enters the center of the taro smoothly.",
+   "Season with 1/2 tsp of salt, add the green onion and black pepper, and boil for 1 more minute."
+  ],
+  "tips": [
+   "The mucilage of raw taro can cause itching if it touches your skin, so be sure to wear gloves. Do not eat taro raw; it must be cooked thoroughly to the center.",
+   "Dissolving 2 tbsp (about 14 g) of perilla seed powder at the end makes a nutty perilla taro soup."
   ]
  },
  "tortilla-pizza": {

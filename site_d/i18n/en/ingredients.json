@@ -697,6 +697,16 @@
   ],
   "name": "mirin"
  },
+ "매생이": {
+  "aliases": [
+   "maesaengi",
+   "seaweed",
+   "raw sea weed",
+   "dried maesaengi",
+   "kamtae"
+  ],
+  "name": "raw seaweed"
+ },
  "매실청": {
   "aliases": [
    "plum extract",
@@ -887,6 +897,16 @@
    "cooked white rice"
   ],
   "name": "cooked rice"
+ },
+ "방어": {
+  "aliases": [
+   "yellowtail fish",
+   "buri",
+   "amberjack",
+   "bangeo",
+   "raw yellowtail"
+  ],
+  "name": "yellowtail"
  },
  "배": {
   "aliases": [
