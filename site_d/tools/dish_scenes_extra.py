@@ -275,3 +275,24 @@ SCENE_EXTRA.update({
 })
 
 SCENE_OVERRIDE["beef-radish-soup"] = "a white ceramic bowl of clear pale beef and Korean radish soup sogogi muguk, transparent light broth with thick chunky white radish slices, thin slices of beef and a few thin scallion slivers on top, clear soup with no red color, close overhead view"
+
+# 2026-12-28 주간 추가(파트 38)
+SCENE_EXTRA.update({
+    "toran-guk": "a bowl of clear Korean taro soup with small round whole peeled white taro roots, slices of beef, thin radish pieces and chopped green onions",
+    "maesaengi-gul-guk": "a bowl of Korean seaweed soup, thick silky very fine dark green seaweed strands filling the broth, topped with plump cooked shucked oysters without shells",
+    "maesaengi-jeon": "small round pan-fried savory pancakes deep green from fine seaweed, crispy golden edges, stacked on a plate with a small bowl of soy dipping sauce",
+    "bangeo-mu-jorim": "Japanese buri daikon, simmered yellowtail fish pieces and thick half-moon daikon radish slices glazed in brown soy sauce with ginger slices in a ceramic bowl",
+    "gul-twigim": "Japanese kaki furai, deep-fried breaded oysters golden brown and crispy on a plate with tartar sauce and a lemon wedge",
+    "beef-celery-stirfry": "Chinese stir-fried beef strips with sliced green celery stalks and a few red bell pepper strips, glossy sauce, on a white plate",
+    "guacamole": "a bowl of chunky green guacamole with diced tomato and onion, crispy tortilla triangles on the side",
+    "spinach-frittata": "a thick round spinach frittata with halved cherry tomatoes, mushrooms and melted cheese on top, one wedge cut out, on a plate",
+})
+
+# 2026-12-29 첫 사진이 요리와 달라 장면을 구체적으로 고친 것
+SCENE_OVERRIDE.update({
+    "maesaengi-gul-guk": "a ceramic bowl of thick dark green soup made of hair-thin silky seaweed puree, small plump grey-beige oyster meats without any shells floating on top, no shells, no leaves",
+    "bangeo-mu-jorim": "Japanese simmered fish dish, two browned yellowtail fish steaks with dark skin, beside large thick translucent brown-stained half-moon slices of white radish, shallow soy broth, thin ginger strips on top, no eggs",
+    "gopdoritang": "Korean spicy red chicken stew in a wide pot with bone-in chicken pieces, potato chunks, small curled beef intestine pieces and sliced green onions, thick red chili broth",
+    "bossam-kimchi": "Korean napa cabbage kimchi, whole salted napa cabbage leaves wrapped like a bundle around red seasoned radish strips, chestnut and jujube slices, opened in a white bowl",
+    "gochujang-myeolchi-bokkeum": "a small dish of many tiny silver dried anchovies stir-fried in glossy red chili paste sauce, little whole small fish, sprinkled with sesame seeds, no peppers",
+})
